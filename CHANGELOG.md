@@ -4,6 +4,13 @@ All notable changes to this replication package. Versions match `CITATION.cff` v
 
 ## [Unreleased] (2026-11-06)
 
+### B2: the Arbitrum 12-month voting-HHI rows rested on a partial fetch
+
+The Arbitrum Snapshot voting rows were computed from a fetch that kept failed API pages as complete results. A complete re-fetch with the paper's own method (proposals created in [2025-05-22, 2026-05-22) UTC, every page required) corrects two rows; nothing else in the package moves.
+
+- `data/raw/voting_hhi.csv`, ARB snapshot row: voting HHI 0.03755 to 0.037116, Gini 0.9947 to 0.9958, top-1/5/10 shares 9.87/29.8/49.63 to 9.83/29.2/48.95 percent, unique voters 5,491 to 7,252 over all 39 window proposals. The paper's Table 8 value 0.038 is 0.037, and Arbitrum's amplification ratio is 3.0x, not 3.1x.
+- `b2/paper/analysis_n52_2026-05-29/voting_timeseries/voting_hhi_full_history_2026-05-28.csv`, ARB row: pooled Snapshot voting HHI 0.018717 over 61,762 voters to 0.018670 over 62,022, after re-fetching the 26 of 406 proposals the original cache held short. Table 9 prints 0.0187 either way.
+
 ### Statistics the 2026-06-03 insider re-code left behind
 
 The re-code (596ef28: Anyone 0 to 10, Gnosis 0 to 95.82, Aave 0 to 18.75) updated the S0 ledger and the manuscript. The lines below kept their earlier values and are now corrected. No data file changes, and no headline finding moves.
