@@ -42,7 +42,7 @@
    "stat": 166.0,
    "p_asymptotic": 0.0279,
    "n": 30,
-   "cohens_d": 0.6541,
+   "cohens_d": 0.653,
    "n1_depin": 15,
    "n2_defi": 15,
    "statistic": "mann_whitney_U_passthrough",

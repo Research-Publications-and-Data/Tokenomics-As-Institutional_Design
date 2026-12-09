@@ -13,9 +13,12 @@ triple, with no /tmp dependency and no cross-clone or live-API call:
               permutation is marginal (p approximately 0.08), the heavy-tail
               signature of the single concentrated DeFi-side vote-escrow bloc (CRV)
   - ROBUSTNESS uniform staking-aggregation exclusion: Cohen's d = 0.75, Mann-Whitney
-              p = 0.018, label-permutation p = 0.009, all 30 leave-one-out folds
-              significant (per-fold p 0.006 to 0.031, d 0.68 to 0.92), bootstrap d
-              95% interval [0.40, 1.52]
+              p = 0.020, label-permutation p = 0.009, all 30 leave-one-out folds
+              significant (per-fold p 0.006 to 0.034, d 0.68 to 0.92), bootstrap d
+              95% interval [0.40, 1.52]. The permutation p and the interval are the
+              balanced-30 procedure's, and the article as published prints p = 0.018
+              and per-fold p 0.006 to 0.031, from the earlier Hyperliquid row: see
+              package_note_hyperliquid_hhi_values.md
   - INFLATED  earlier inconsistent (complete-CEX) treatment, reported as inflated
               rather than as the headline: Cohen's d = 1.05, Mann-Whitney p = 0.011
 
@@ -46,7 +49,7 @@ CSV = os.path.join(HERE, "sector_contrast_hhi_vectors_2026-06-02.csv")
 
 TREATMENTS = [
     ("hhi_passthrough", "HEADLINE  voter-inclusive pass-through", "d=0.65 p=0.028 perm~0.08"),
-    ("hhi_uniform_exclusion", "ROBUSTNESS uniform staking-agg exclusion", "d=0.75 p=0.018 perm=0.009"),
+    ("hhi_uniform_exclusion", "ROBUSTNESS uniform staking-agg exclusion", "d=0.75 p=0.020 perm=0.009"),
     ("hhi_inflated_completecex", "INFLATED  complete-CEX (not the headline)", "d=1.05 p=0.011"),
 ]
 

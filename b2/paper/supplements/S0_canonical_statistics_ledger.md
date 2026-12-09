@@ -58,9 +58,9 @@ Single source of truth for all statistics cited in the B2 main text. Update this
 
 - Mean HHI: DePIN 0.067 vs DeFi 0.026 (ratio approximately 2.6)
 - **Headline test (balanced sector contrast, of record; voter-inclusive staking pass-through treatment):** Mann-Whitney p = 0.028, Cohen's d = 0.65, N = 15/15; marginal mean-based label-permutation p approximately 0.08 (heavy-tail signature of a single DeFi-side vote-escrow bloc, so the rank-based Mann-Whitney is the primary inference)
-- **Uniform staking-aggregation exclusion (robustness check):** Mann-Whitney p = 0.018 (U = 174), Cohen's d = 0.75; significant on every test
+- **Uniform staking-aggregation exclusion (robustness check):** Mann-Whitney p = 0.020 (U = 169), Cohen's d = 0.75; significant on every test. The article as published prints p = 0.018 (U = 174): its p came from the earlier Hyperliquid row, and its U is the complete-CEX treatment's (`b2/paper/analysis_n52_2026-05-29/package_note_hyperliquid_hhi_values.md`)
 - **Prior inconsistent-treatment specification (reframed, NOT the headline):** Mann-Whitney p = 0.011, Cohen's d = 1.05, reported as inflated by an inconsistent cross-sector staking treatment
-- LOO (uniform-exclusion robustness): significant in 30/30 iterations; per-iteration p 0.006 to 0.031, Cohen's d 0.68 to 0.92
+- LOO (uniform-exclusion robustness): significant in 30/30 iterations; per-iteration p 0.006 to 0.034, Cohen's d 0.68 to 0.92 (the article as published prints p 0.006 to 0.031, from the earlier Hyperliquid row)
 - Permutation test (100,000 reassignments, uniform exclusion): p = 0.009
 - Bootstrap (10,000 resamples, uniform exclusion): 95% mean-difference CI [0.010, 0.081] HHI points; Cohen's d 95% CI [0.40, 1.52], strictly excluding zero
 - **Full-frame (15 DePIN vs all 24 DeFi):** directionally consistent; significance is sensitive to the staking-aggregation treatment (Section 4.6.2)
@@ -109,7 +109,7 @@ Single source of truth for all statistics cited in the B2 main text. Update this
 
 - Use **associative** language: "is associated with," "is consistent with," not "predicts" or "causes" unless in the falsifiable forward-prediction section.
 - When citing insider findings: lead with **rho = 0.44, N = 39**; note the tautology check (rho = 0.544) as secondary confirmation.
-- When citing sector tests: lead with **Cohen's d = 0.65, Mann-Whitney p = 0.028** for the balanced DePIN-vs-DeFi contrast under the voter-inclusive staking pass-through treatment of record; report the uniform staking-aggregation exclusion (**d = 0.75, p = 0.018**) as the robustness check and the prior inconsistent-treatment **d = 1.05** as reframed-inflated, not the headline; report the powered-model anchor as **log-HHI p = 0.0107 (N = 50)**.
+- When citing sector tests: lead with **Cohen's d = 0.65, Mann-Whitney p = 0.028** for the balanced DePIN-vs-DeFi contrast under the voter-inclusive staking pass-through treatment of record; report the uniform staking-aggregation exclusion (**d = 0.75, p = 0.020**, printed as p = 0.018 in the article as published) as the robustness check and the prior inconsistent-treatment **d = 1.05** as reframed-inflated, not the headline; report the powered-model anchor as **log-HHI p = 0.0107 (N = 50)**.
 - When citing subsidy: always pair the Livepeer-inclusive result with the exclusion null.
 - When citing the LPT governance disperser: "most pronounced DePIN governance disperser," not "first"; HNT is also a DePIN disperser.
 - Insider classification of record: v4_traced (Section 3.4).

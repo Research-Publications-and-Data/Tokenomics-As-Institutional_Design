@@ -4,6 +4,16 @@ All notable changes to this replication package. Versions match `CITATION.cff` v
 
 ## [Unreleased] (2026-11-06)
 
+### B2: the Hyperliquid row of the sector-contrast vector
+
+The HYPE row of `b2/paper/analysis_n52_2026-05-29/sector_contrast_hhi_vectors_2026-06-02.csv` carried 0.004555 (pass-through and uniform exclusion) and 0.004526 (complete-CEX), values from earlier data. It now carries 0.005282 in all three columns: Hyperliquid's holding HHI at the 2026-04-01 close, rebuilt from complete native-ledger histories with spot purchases and staking rewards counted, under the article's five-address exclusion. `b2/paper/analysis_n52_2026-05-29/package_note_hyperliquid_hhi_values.md` lists every Hyperliquid value the article and this package carry, and what each sector-contrast test returns with each.
+
+- The headline sector test does not move (Mann-Whitney p = 0.028, Cohen's d = 0.65).
+- The uniform staking-aggregation exclusion gives Mann-Whitney p = 0.020 (U = 169), where the article prints p = 0.018 (U = 174), and leave-one-out p 0.006 to 0.034, where it prints 0.006 to 0.031. Cohen's d stays 0.75, and the check stays significant on every test.
+- `b2/paper/figures/fig9_loo_forest` (PNG and PDF) is redrawn from the regenerated file.
+- `b2/paper/analysis_n52_2026-05-29/reproduce_results_2026-05-29.json`, the file `reproduce.py` writes, carries the regenerated sector-contrast values. `exhibits/romano_wolf_results_sector_mw.json`, the family-wise correction's variant B, which reads the same vector, carries the sector member's Cohen's d as 0.653 (was 0.6541); none of its p-values moves. Variant A and Figures 3 and 4 read the regression dataset, which this entry does not change.
+- Section 4 of `b2/paper/supplements/S0_canonical_statistics_ledger.md`, the docstring of `b2/paper/analysis_n52_2026-05-29/b2_sector_contrast_reproduce_2026-06-02.py`, three lines of `README.md` and the summary `reproduce.py` prints state the regenerated values. The U = 174 printed beside p = 0.018 is the complete-CEX treatment's U. The label-permutation p (0.009) and the two bootstrap intervals (mean difference [0.010, 0.081], Cohen's d [0.40, 1.52]) stay as printed: the computation that prints them gives the same values over the regenerated row (`b2/paper/analysis_n52_2026-05-29/package_note_hyperliquid_hhi_values.md`).
+
 ### B2: the delegation-amplification statistics in S0 section 6
 
 Table 8's thirteen amplifying ratios were recomputed from the unrounded HHIs they were built from. Several printed ratios had been computed from rounded inputs (for example Compound, 0.089 over 0.009 = 9.9x, where the unrounded holding HHI 0.0086 gives 10.3x), so the summary statistics move:

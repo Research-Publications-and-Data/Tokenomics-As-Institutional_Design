@@ -297,7 +297,7 @@ def reconcile():
     print("\n  HEADLINE NOTE (final version, post A1/A3/A6 + DEC-209): the retention-spec DePIN p reproduces at "
           f"{rs['depin_p']:.4f} under the v4_traced classification of record (post-CEX-audit 2026-05-31; below the pre-audit 0.014-0.016 lock);")
     print("  the maturity-spec anchor is 0.0107; the of-record sector-contrast headline is the voter-inclusive staking")
-    print("  pass-through Cohen's d=0.65 (Mann-Whitney p=0.028), with uniform-exclusion d=0.75 (p=0.018) as the robustness")
+    print("  pass-through Cohen's d=0.65 (Mann-Whitney p=0.028), with uniform-exclusion d=0.75 (p=0.020) as the robustness")
     print("  check and the complete-CEX d=1.05 reframed as inflated (see STAGE 9 and DEC-209).")
     print("  Finding holds in BOTH specs and across all six insider vectors (all < 0.02); insider-retention n.s. = channel-shift.")
 

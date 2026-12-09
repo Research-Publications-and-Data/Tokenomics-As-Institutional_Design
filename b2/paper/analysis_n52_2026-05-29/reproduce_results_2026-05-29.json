@@ -118,23 +118,23 @@
  "sector_contrast_of_record": {
   "hhi_passthrough": {
    "mann_whitney_p": 0.0279,
-   "cohens_d": 0.654
+   "cohens_d": 0.653
   },
   "hhi_uniform_exclusion": {
-   "mann_whitney_p": 0.0181,
-   "cohens_d": 0.749
+   "mann_whitney_p": 0.0202,
+   "cohens_d": 0.748
   },
   "hhi_inflated_completecex": {
    "mann_whitney_p": 0.0114,
-   "cohens_d": 1.049
+   "cohens_d": 1.048
   }
  },
  "headline_sector_contrast": {
   "treatment": "voter_inclusive_staking_pass_through",
-  "cohens_d": 0.654,
+  "cohens_d": 0.653,
   "mann_whitney_p": 0.0279,
-  "robustness_uniform_exclusion_cohens_d": 0.749,
-  "inflated_completecex_cohens_d": 1.049
+  "robustness_uniform_exclusion_cohens_d": 0.748,
+  "inflated_completecex_cohens_d": 1.048
  },
  "depin_defi_contrast_fullframe_diagnostic": {
   "p": 0.0172,
