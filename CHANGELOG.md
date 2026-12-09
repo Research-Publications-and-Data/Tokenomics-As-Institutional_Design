@@ -4,6 +4,13 @@ All notable changes to this replication package. Versions match `CITATION.cff` v
 
 ## [Unreleased] (2026-11-06)
 
+### B2: the delegation-amplification statistics in S0 section 6
+
+Table 8's thirteen amplifying ratios were recomputed from the unrounded HHIs they were built from. Several printed ratios had been computed from rounded inputs (for example Compound, 0.089 over 0.009 = 9.9x, where the unrounded holding HHI 0.0086 gives 10.3x), so the summary statistics move:
+
+- `b2/paper/supplements/S0_canonical_statistics_ledger.md`, section 6: amplifying ratios 2.5x to 25.6x become 2.4x to 25.9x; mean approximately 6.8x becomes 6.9x; median 4.4x becomes 4.5x.
+- The same section's ve-token line: Curve approximately 15x becomes 18x (veCRV voting HHI 0.26 over a holding HHI of 0.015), the value the paper's correction of the vote-escrow figure already carries.
+
 ### B2: the Arbitrum 12-month voting-HHI rows rested on a partial fetch
 
 The Arbitrum Snapshot voting rows were computed from a fetch that kept failed API pages as complete results. A complete re-fetch with the paper's own method (proposals created in [2025-05-22, 2026-05-22) UTC, every page required) corrects two rows; nothing else in the package moves.

@@ -79,9 +79,9 @@ Single source of truth for all statistics cited in the B2 main text. Update this
 ### 6. Delegation amplification (Table 8)
 
 - Sample: **18 protocols** (Table 8); thirteen amplify
-- Amplifying protocols: ratios 2.5x to 25.6x; mean approximately 6.8x, median 4.4x
+- Amplifying protocols: ratios 2.4x to 25.9x; mean approximately 6.9x, median 4.5x
 - **Five dispersion exceptions:** ENS 0.48x; GMX 0.87x; HNT 0.26x to 0.39x; JUP 0.12x (most-extreme dispersion outlier); **LPT 0.27x (the most pronounced DePIN governance disperser; orchestrator bloc-voting HHI 0.0535 vs holding HHI 0.198868, the cross-section maximum)**
-- ve-token class (separate from Table 8): Curve approximately 15x; Balancer approximately 21x; Frax approximately 11.4x
+- ve-token class (separate from Table 8): Curve approximately 18x; Balancer approximately 21x; Frax approximately 11.4x
 
 ### 7. PCA exclusion methodology
 
