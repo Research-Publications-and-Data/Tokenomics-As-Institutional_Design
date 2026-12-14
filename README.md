@@ -21,7 +21,7 @@ A 52-protocol cross-section documents that initial token allocation design does 
 - **Sector contrast.** DePIN protocols are more concentrated than DeFi protocols, a directionally robust, medium effect (Cohen's d positive across every protocol-controlled-address exclusion specification and all thirty leave-one-out folds). Under the headline voter-inclusive staking pass-through treatment the contrast is medium and rank-significant (Cohen's d = 0.65, Mann-Whitney p = 0.028), with marginal mean-based significance (label-permutation p approximately 0.08) that is the heavy-tail signature of a single concentrated DeFi-side vote-escrow bloc; a uniform staking-aggregation exclusion gives a comparable effect significant on every test (Cohen's d = 0.75, Mann-Whitney p = 0.020, permutation p = 0.009; the article as published prints p = 0.018), while an earlier inconsistent-treatment specification (Cohen's d = 1.05) is reported as inflated rather than as the headline. The powered multivariate model keeps the DePIN coefficient positive and significant (+0.87, p = 0.02, N = 44).
 - **Insider retention.** Protocols with more insider wallets in their top-holder sets exhibit higher concentration among non-insider holders (Spearman rho = 0.54, p = 0.001, N = 34), indicating insider-heavy protocols develop concentrated governance ecosystems, not merely concentrated insider positions.
 - **Subsidy disconnect.** On-chain subsidy correlates with concentration in levels (r = 0.62, p = 0.002, N = 23) but entirely through Livepeer (88.5x subsidy); excluding Livepeer, the correlation collapses to a null (r = 0.07, p = 0.76, N = 22).
-- **Delegation amplification.** Voting-power HHI exceeds holding HHI by factors of 2.5x to 25.6x across thirteen of eighteen protocols sampled (mean approximately 6.8x, median 4.4x), with five structural exceptions showing dispersion (ENS 0.48x, GMX 0.87x, HNT 0.26x to 0.39x, JUP 0.12x, and LPT 0.27x), reflecting mature delegate programs where holders systematically delegate to broad community-delegate sets. Three vote-escrowed protocols (Curve, Balancer, Frax) form a distinct class showing extreme amplification (15x, 21x, and 11.4x respectively) under ve-token lock-duration weighting.
+- **Delegation amplification.** Voting-power HHI exceeds holding HHI by factors of 2.4x to 25.9x across thirteen of eighteen protocols sampled (mean approximately 6.9x, median 4.5x), with five structural exceptions showing dispersion (ENS 0.48x, GMX 0.87x, HNT 0.26x to 0.39x, JUP 0.12x, and LPT 0.27x), reflecting mature delegate programs where holders systematically delegate to broad community-delegate sets. Three vote-escrowed protocols (Curve, Balancer, Frax) form a distinct class showing extreme amplification (18x, 21x, and 11.4x respectively) under ve-token lock-duration weighting.
 - **Inequality versus concentration.** Token inequality is severe in every protocol (Gini 0.65 to 0.98) while governance concentration varies across two orders of magnitude (HHI 0.005 to 0.199); the moderate correlation between them (Pearson r = 0.52, N = 48) indicates inequality metrics cannot substitute for direct concentration measurement.
 
 **Methodology contribution.** The exclusion methodology applies 133 address exclusions across 38 protocols (125 unique addresses; five recur across multiple protocols, including Binance 8 hot wallet across four tokens) controlled by protocols themselves (staking contracts, exchange custodians, vesting locks, and treasuries) that appear on holder lists but cannot vote. Correcting for these changes affected protocols' HHI by up to 18x (RENDER at 17.9x, where Wormhole Token Bridge custody dominated naive top-1000 holdings; median 2.3x across 32 protocols with complete pre-exclusion and post-exclusion HHI logged; see `b2/paper/supplements/hhi_inflation_factors_2026-05-19.md`). Prior studies computing token HHI without this correction measured protocol architecture, not governance concentration.
@@ -90,7 +90,7 @@ A 52-protocol cross-section documents that initial token allocation design does 
 | Subsidy correlation (Livepeer-driven) | r = 0.62, p = 0.002 (full) / r = 0.07, p = 0.76 (ex-Livepeer; null) | N = 23 / N = 22 |
 | Gini inequality range | 0.65 to 0.98 | N = 50 |
 | HHI concentration range | 0.005 to 0.199 | N = 52 |
-| Delegation amplification (universal, non-ve-token) | 2.5x to 25.6x; mean approximately 6.8x, median 4.4x | N = 18 (13 amplify; 5 dispersers: ENS 0.48x, GMX 0.87x, HNT 0.26x-0.39x, JUP 0.12x, LPT 0.27x) |
+| Delegation amplification (universal, non-ve-token) | 2.4x to 25.9x; mean approximately 6.9x, median 4.5x | N = 18 (13 amplify; 5 dispersers: ENS 0.48x, GMX 0.87x, HNT 0.26x-0.39x, JUP 0.12x, LPT 0.27x) |
 | Helium S2R (companion B3) | 1.84 (Feb 2026) | 34-month trajectory |
 
 ## Reproduction
@@ -137,7 +137,7 @@ python b2/paper/analysis_n52_2026-05-29/b2_strengthen_compute_2026-06-02.py
 ### Prerequisites
 
 - **R** (>= 4.2) with packages: `sandwich` (HC3 robust SE), `car`, `lmtest`
-- **Python** (>= 3.10): `pip install pandas scipy numpy matplotlib statsmodels`
+- **Python** (>= 3.10): `pip install pandas scipy numpy matplotlib statsmodels adjustText`
 - **Dune Analytics** account (free tier sufficient)
 
 ### Steps

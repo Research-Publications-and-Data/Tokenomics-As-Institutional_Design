@@ -2,7 +2,12 @@
 
 All notable changes to this replication package. Versions match `CITATION.cff` version field.
 
-## [Unreleased] (2026-11-06)
+## [1.0.7] (2026-12-14)
+
+### Package: adjustText in the install line, and variant B's version label
+
+- `README.md`'s Python install line names adjustText. The Figure 7 block of `b2/paper/figures/regenerate_b2_figures.py` imports it unconditionally, so without it that script stops at Figure 7. `gen_exhibits_v2.py` uses it when it is installed.
+- `CODEBOOK.md` still labelled sector-member variant B "pending v1.0.3". It shipped in v1.0.3 (2026-07-01), and the label now says so.
 
 ### B2: the Hyperliquid row of the sector-contrast vector
 
@@ -13,6 +18,7 @@ The HYPE row of `b2/paper/analysis_n52_2026-05-29/sector_contrast_hhi_vectors_20
 - `b2/paper/figures/fig9_loo_forest` (PNG and PDF) is redrawn from the regenerated file.
 - `b2/paper/analysis_n52_2026-05-29/reproduce_results_2026-05-29.json`, the file `reproduce.py` writes, carries the regenerated sector-contrast values. `exhibits/romano_wolf_results_sector_mw.json`, the family-wise correction's variant B, which reads the same vector, carries the sector member's Cohen's d as 0.653 (was 0.6541); none of its p-values moves. Variant A and Figures 3 and 4 read the regression dataset, which this entry does not change.
 - Section 4 of `b2/paper/supplements/S0_canonical_statistics_ledger.md`, the docstring of `b2/paper/analysis_n52_2026-05-29/b2_sector_contrast_reproduce_2026-06-02.py`, three lines of `README.md` and the summary `reproduce.py` prints state the regenerated values. The U = 174 printed beside p = 0.018 is the complete-CEX treatment's U. The label-permutation p (0.009) and the two bootstrap intervals (mean difference [0.010, 0.081], Cohen's d [0.40, 1.52]) stay as printed: the computation that prints them gives the same values over the regenerated row (`b2/paper/analysis_n52_2026-05-29/package_note_hyperliquid_hhi_values.md`).
+- Section 4 of the S0 ledger also named p = 0.018 as the uniform exclusion's of-record value in its five-specification robustness line. That line now gives p = 0.020, printed as p = 0.018 in the article as published.
 
 ### B2: the delegation-amplification statistics in S0 section 6
 
@@ -20,6 +26,7 @@ Table 8's thirteen amplifying ratios were recomputed from the unrounded HHIs the
 
 - `b2/paper/supplements/S0_canonical_statistics_ledger.md`, section 6: amplifying ratios 2.5x to 25.6x become 2.4x to 25.9x; mean approximately 6.8x becomes 6.9x; median 4.4x becomes 4.5x.
 - The same section's ve-token line: Curve approximately 15x becomes 18x (veCRV voting HHI 0.26 over a holding HHI of 0.015), the value the paper's correction of the vote-escrow figure already carries.
+- `README.md`, in its summary of findings and its table of headline statistics, and the `CITATION.cff` abstract state the same range, mean and median. The README's vote-escrow sentence gives Curve as 18x.
 
 ### B2: the Arbitrum 12-month voting-HHI rows rested on a partial fetch
 
@@ -42,6 +49,8 @@ The re-code (596ef28: Anyone 0 to 10, Gnosis 0 to 95.82, Aave 0 to 18.75) update
 Correction to the message of commit 8d230c8. It says r = 0.10, p = 0.49 in the README table was the protocol-maturity correlation under the wrong label. It was the insider allocation result before the re-code (r = 0.0993, p = 0.4928; Spearman rho = 0.159, p = 0.270). Maturity rounds to the same pair (r = 0.1003, p = 0.4881) by coincidence. The values that commit wrote are right.
 
 The [1.5.0-frontiers-r2-revision] entry below is left as written: its allocation-null, omnibus and endpoint values were correct for the data of that date. Tags v1.0.4 and v1.0.5 keep the earlier wording, and the data files at both already give the corrected values. `B2_Replication_Package.zip` predates the re-code and is left as a dated bundle.
+
+Released as git tag v1.0.7; CITATION.cff version set to 1.0.7 and date-released 2026-12-14.
 
 ## [1.8.0-b3-v18-dimo-erratum] (2026-10-26)
 

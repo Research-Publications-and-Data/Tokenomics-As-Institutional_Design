@@ -23,7 +23,7 @@ abstract: >-
   multivariate model retaining a significant DePIN coefficient.
   Delegation amplifies governance concentration
   across thirteen of eighteen protocols in the voting-layer subsample
-  (range 2.5x to 25.6x; mean approximately 6.8x, median 4.4x), with five
+  (range 2.4x to 25.9x; mean approximately 6.9x, median 4.5x), with five
   structural exceptions showing dispersion (ENS 0.48x, GMX 0.87x, HNT
   0.26x to 0.39x, JUP 0.12x, and LPT 0.27x); magnitude varies by
   institutional design within sector. The exclusion methodology
@@ -48,5 +48,5 @@ license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 repository-code: "https://github.com/Research-Publications-and-Data/Tokenomics-As-Institutional_Design"
 url: "https://tokenization.systems"
-date-released: "2026-09-14"
-version: "1.0.5"
+date-released: "2026-12-14"
+version: "1.0.7"
