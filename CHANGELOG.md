@@ -2,6 +2,23 @@
 
 All notable changes to this replication package. Versions match `CITATION.cff` version field.
 
+## [1.9.0-b3-v21-one-basis] (2026-12-23)
+
+### B3 version 21 (December 22, 2026): Helium's series on one basis, and payers instead of customers
+
+The paper now computes Helium's S2R from HNT burn and mint events by calendar month. Versions up to 19 summed weeks that start on a Monday and took the last month from the Helium Foundation's table. The peak reads 1.81 instead of 1.84, and the twelve months to February 2026 read 0.52 instead of 0.51. Four of the last five months are above 1.0 on both. The paper also says that a burn signer is a payer and need not be the customer, that part of the burn was a temporary program, and that no row of its former price table had both prices confirmed, so the table is withdrawn.
+
+- `b3/helium_monthly_series/`: the daily burn and mint events, the script that builds Table B1 from them, its output, and the monthly shares of the largest burn signers. `make_table_b1.py --check` tests the values that the text quotes.
+- `b3/grass_holder_list/`: Grass's 1,000 largest holders on March 31, 2026, the addresses that the paper removes, and the script that computes its index (0.103 before, 0.023 after). Up to release v1.0.7 the file named for Grass in `data/raw/holder_lists/` was another token's.
+- `b3/figures/`: Figures 1 to 4 as printed in version 21. Figures 1 and 2 are new here. The scripts of Figures 3 and 4 wrote to a folder that this package does not have; all four now write beside themselves.
+- `b3/paper/`: `B3_GeoDePIN_Final_v21.pdf` and `.docx`.
+- `data/processed/exclusions_log.csv`: GEOD wallet 0x2006b446... is the Wormhole NTT bridge contract from Polygon to Solana, as GEODNET's documentation says, and not a likely treasury wallet. It was and stays excluded, so no index changes.
+- `README.md` and `CODEBOOK.md`: the B3 summary, the file list and the headline row.
+
+`data/raw/helium_s2r_cleaned.csv` stays as the record of versions up to 19.
+
+Released as git tag b3-v1.9.0-v21-one-basis.
+
 ## [1.0.7] (2026-12-14)
 
 ### Package: adjustText in the install line, and variant B's version label

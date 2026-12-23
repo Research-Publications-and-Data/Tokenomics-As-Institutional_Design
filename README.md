@@ -28,9 +28,11 @@ A 52-protocol cross-section documents that initial token allocation design does 
 
 ## Companion paper: Who Burns the Tokens? (B3)
 
-**Demand concentration is an independent failure mode, observable on-chain only for direct-payment protocols.** A 34-month longitudinal analysis of Helium documents the first net-deflationary monthly readings observed among GeoDePIN protocols (peak monthly S2R 1.84, February 2026; on a trailing-twelve-month basis the network remained net inflationary, S2R approximately 0.51), and there demand is highly concentrated: roughly five purchasers account for about 90% of burns (burn-signer HHI 0.27). Direct-payer concentration is a valid demand-concentration measure only where customers pay the protocol directly on-chain: Helium's Data Credit burns and Livepeer's transcoding fees (fee-payer HHI 0.31) qualify, and both are highly concentrated. Buy-and-burn (GEODNET, S2R 0.219) and single-relayer (Hivemapper) architectures route payment through a foundation or a relayer, relocating the demand base off-chain, so their customer concentration is not observable on-chain. DIMO's on-chain burn series is almost entirely bridge transfers (99.987 percent of volume), so B3 v18 reports no DIMO S2R; the classification is in `b3/dimo_burn_classification/`. (Prior revisions reported GEODNET HHI 0.055, a four-to-five-times cross-model comparison and a DIMO S2R of 4.24; all three are retired. See CHANGELOG 1.6.0 and 1.8.0.)
+**Payment architecture determines what a burn record can show about who pays.** A 34-month analysis of Helium finds a monthly S2R (HNT burned over HNT minted) that rose from 0.013 to a peak of 1.81 in February 2026 and stood above 1.0 in four of the five months from October 2025, with help from a temporary burn program; over twelve months it was 0.52. Burn and fee records name many payers only for Helium (five addresses sign about 90% of burns, burn-signer HHI 0.27) and Livepeer (fee-payer HHI 0.31), and in both the payers are highly concentrated. A payer need not be the customer: a June 2026 governance proposal attributes most recent Helium burns to the company behind the network. In buy-and-burn (GEODNET, S2R 0.219) and single-relayer (Hivemapper) designs a treasury or a relayer stands in the record. DIMO's on-chain burn series is almost entirely bridge transfers (99.987 percent of volume), so B3 reports no DIMO S2R; the classification is in `b3/dimo_burn_classification/`. (Prior revisions reported GEODNET HHI 0.055, a four-to-five-times cross-model comparison and a DIMO S2R of 4.24; all three are retired. See CHANGELOG 1.6.0 and 1.8.0. Versions up to 19 gave Helium's peak as 1.84, on a series of weeks; see `b3/helium_monthly_series/`.)
 
-- Manuscript: `b3/paper/B3_GeoDePIN_Final_v18.pdf` (and `.docx`), frozen at tag `b3-v1.8.0-v18-dimo-erratum`
+- Manuscript: `b3/paper/B3_GeoDePIN_Final_v21.pdf` (and `.docx`), frozen at tag `b3-v1.9.0-v21-one-basis`
+- Helium's monthly series (Table B1): `b3/helium_monthly_series/`, with `make_table_b1.py --check`
+- Grass's holder list and index: `b3/grass_holder_list/`, with `recompute_index.py --check`
 - SSRN: [https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6483619](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6483619)
 
 ## Repository Structure
@@ -42,9 +44,11 @@ A 52-protocol cross-section documents that initial token allocation design does 
 │       └── supplements/                    # Supplementary Files S1-S8
 ├── b3/                             # B3 manuscript + data
 │   ├── dimo_burn_classification/   # DIMO null-address transfers, classified (v18)
-│   ├── figures/                    # Figures 3 and 4 with their producers
+│   ├── figures/                    # Figures 1 to 4 with their producers
+│   ├── helium_monthly_series/      # daily HNT burns and mints, and Table B1 (v20)
+│   ├── grass_holder_list/          # Grass's 1,000 largest holders and its index (v20)
 │   └── paper/
-│       └── B3_GeoDePIN_Final_v18.pdf  # and .docx; v10 and v12 to v17 retained
+│       └── B3_GeoDePIN_Final_v21.pdf  # and .docx; v10 and v12 to v18 retained
 ├── data/
 │   ├── processed/                  # Master datasets
 │   │   ├── regression_data_april2026.csv    # 52 protocols, 39 variables
@@ -54,7 +58,7 @@ A 52-protocol cross-section documents that initial token allocation design does 
 │   │   └── scoring_sheet.csv                # 12-protocol scoring
 │   ├── raw/                        # Source data
 │   │   ├── holder_lists/                    # Per-protocol top-1000 holders
-│   │   ├── helium_s2r_cleaned.csv           # 34-month S2R trajectory
+│   │   ├── helium_s2r_cleaned.csv           # S2R by weeks, used up to B3 v19
 │   │   └── [burn/emission data per protocol]
 │   └── dune_queries/               # DuneSQL templates + saved query IDs
 ├── exhibits/                       # Publication figures (300 DPI)
@@ -91,7 +95,7 @@ A 52-protocol cross-section documents that initial token allocation design does 
 | Gini inequality range | 0.65 to 0.98 | N = 50 |
 | HHI concentration range | 0.005 to 0.199 | N = 52 |
 | Delegation amplification (universal, non-ve-token) | 2.4x to 25.9x; mean approximately 6.9x, median 4.5x | N = 18 (13 amplify; 5 dispersers: ENS 0.48x, GMX 0.87x, HNT 0.26x-0.39x, JUP 0.12x, LPT 0.27x) |
-| Helium S2R (companion B3) | 1.84 (Feb 2026) | 34-month trajectory |
+| Helium S2R (companion B3) | 1.81 (Feb 2026); 0.52 over twelve months | 34 calendar months |
 
 ## Reproduction
 

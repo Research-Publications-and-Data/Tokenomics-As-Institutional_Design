@@ -1,18 +1,20 @@
-"""B3 Figure 3 v12: GEODNET burn absorption on the CONSTRUCT-CORRECT burn flow.
+#!/usr/bin/env python3
+"""Figure 3 of "Who Burns the Tokens?": GEODNET's monthly burn absorption, September 2024 to February 2026.
 
-v11 plotted the Solana SPL burn series (Dune q6917159), which a 2026-06 Blockworks
-reconciliation showed predominantly measures Wormhole NTT bridge outflow, not the
-Foundation buy-and-burn. This v12 plots the Foundation buy-and-burn measured on the
-Polygon burn address 0x...dEaD (Dune 7541498 v2 logic; reproduced from Etherscan v2
-to 0.2%), divided by net miner issuance (Console methodology, Dune 7542071).
+The Foundation's buy-and-burn on the Polygon burn address (0x...dEaD; Dune query 7541498, reproduced from Etherscan to 0.2%)
+as a share of net miner issuance, the net flow out of the Polygon mining wallets (Dune query 7542071). Both series are also in
+data/raw/ (geodnet_monthly_burns.csv, geodnet_net_issuance.csv). Versions up to 10 plotted Solana burns, which mostly measure
+bridge outflow.
 
-Real shape: gentle ~9-13% through mid-2025, a ramp from Jul 2025 (28.5%) to a
-52.5% peak (Oct 2025), then easing to 21.9% (Feb 2026, the corrected S2R 0.219).
-No "collapse" months (those were Solana-bridge artifacts).
+Run: python3 B3_figure3_geodnet_burn_absorption.py
 """
+from pathlib import Path
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = Path(__file__).resolve().parent
 
 MONTHS = [
     "Sep\n2024", "Oct\n2024", "Nov\n2024", "Dec\n2024",
@@ -27,7 +29,7 @@ BURNS = [
     1440000, 1590000, 2170000, 2210000, 2763000,
     1895000, 1415000, 1395000, 1305000,
 ]
-# Net miner issuance (of-record, Console net-flow methodology), unchanged from v11.
+# Net miner issuance: net flow out of the Polygon mining wallets.
 NET_ISSUANCE = [
     5431990, 6108600, 6383043, 7023933,
     7732760, 7123939, 8197685, 10375036, 9816738,
@@ -45,9 +47,9 @@ x = range(len(MONTHS))
 ax.fill_between(x, rate, color="#aec6e8", alpha=0.45, zorder=1)
 ax.plot(x, rate, color="#1a5276", marker="o", markersize=4.5, linewidth=1.6, zorder=3)
 
-# 50% absorption threshold (now actually reached at the Oct 2025 peak)
+# 50% reference line
 ax.axhline(50, color="#999999", linestyle="--", linewidth=0.9, zorder=2)
-ax.text(0.1, 51.5, "50% absorption threshold", color="#777777", fontsize=7.5, style="italic")
+ax.text(0.1, 51.5, "50% of net issuance", color="#777777", fontsize=7.5, style="italic")
 
 # Annual halving marker (June 30, 2025): between Jun 2025 (idx 9) and Jul 2025 (idx 10)
 ax.axvline(9.5, color="#c87f2a", linestyle=":", linewidth=1.1, zorder=2)
@@ -77,11 +79,11 @@ ax.tick_params(axis="y", labelsize=8)
 
 fig.text(
     0.5, 0.005,
-    "Source: Dune Analytics. GEODNET Foundation buy-and-burn (Polygon burn address) vs net miner issuance (Console methodology).",
+    "Source: Dune Analytics. Foundation buy-and-burn (Polygon burn address) against net flows out of the Polygon mining wallets.",
     ha="center", fontsize=6.5, style="italic", color="#666666",
 )
 fig.tight_layout(rect=(0, 0.03, 1, 1))
-fig.savefig("B3_figure3_geodnet_burn_absorption.png", dpi=160)
+fig.savefig(HERE / "B3_figure3_geodnet_burn_absorption.png", dpi=160)
 print("rendered. series:")
 for m, r in zip(MONTHS, rate):
     print(" ", m.replace("\n", " "), f"{r:.1f}%")

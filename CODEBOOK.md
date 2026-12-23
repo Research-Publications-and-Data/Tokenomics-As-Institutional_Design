@@ -264,6 +264,12 @@ Key column groups:
 
 ---
 
+## b3/helium_monthly_series/ (B3 version 21)
+
+Helium's S2R from HNT burn and mint events by calendar month. The columns are described in the README of that folder. It replaces `helium_s2r_cleaned.csv` as the paper's series; the older file stays as the record of versions up to 19.
+
+---
+
 ## helium_s2r_cleaned.csv / geodnet_monthly_burns.csv / geodnet_monthly_emissions.csv
 **Location:** `data/raw/`
 

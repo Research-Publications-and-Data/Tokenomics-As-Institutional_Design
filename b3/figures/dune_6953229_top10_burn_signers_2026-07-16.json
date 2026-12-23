@@ -1,0 +1,108 @@
+{
+  "query_id": 0,
+  "state": "QUERY_STATE_COMPLETED",
+  "submitted_at": "2026-07-16T04:27:59.303255Z",
+  "expires_at": "2026-10-14T04:56:45.176421Z",
+  "execution_started_at": "2026-07-16T04:28:00.885169Z",
+  "execution_ended_at": "2026-07-16T04:56:45.176415Z",
+  "result": {
+    "metadata": {
+      "column_names": [
+        "rank",
+        "tx_signer",
+        "total_burned_hnt",
+        "tx_count",
+        "share_pct",
+        "cumulative_share_pct"
+      ],
+      "result_set_bytes": 920,
+      "row_count": 10,
+      "total_result_set_bytes": 836,
+      "total_row_count": 10,
+      "datapoint_count": 60
+    },
+    "rows": [
+      {
+        "cumulative_share_pct": 41.4534,
+        "rank": 1,
+        "share_pct": 41.4534,
+        "total_burned_hnt": 324831080972323,
+        "tx_count": 180,
+        "tx_signer": "Bi5JuJDjan77e6bDB7bENdi3RHEZUGru2AGRTT6ERo8g"
+      },
+      {
+        "cumulative_share_pct": 70.138,
+        "rank": 2,
+        "share_pct": 28.6846,
+        "total_burned_hnt": 224773888346731,
+        "tx_count": 43601,
+        "tx_signer": "tasky4vvRkVDT1vqsf37wb2auJ9aMyD4MaokZz94ZQ8"
+      },
+      {
+        "cumulative_share_pct": 79.3777,
+        "rank": 3,
+        "share_pct": 9.2397,
+        "total_burned_hnt": 72403108815059,
+        "tx_count": 24571,
+        "tx_signer": "TUKvijKsEnMusYKPgA8itNYAaCtkxSuSKp2weTppK7y"
+      },
+      {
+        "cumulative_share_pct": 87.6886,
+        "rank": 4,
+        "share_pct": 8.3109,
+        "total_burned_hnt": 65124652530528,
+        "tx_count": 342195,
+        "tx_signer": "cronjz7v2xsWdXr8BVz38ihi5DTWPihGZKuRr6vSPEU"
+      },
+      {
+        "cumulative_share_pct": 89.6021,
+        "rank": 5,
+        "share_pct": 1.9134,
+        "total_burned_hnt": 14993858696496,
+        "tx_count": 32666,
+        "tx_signer": "Gu86ERAK3Ba6XuPxjZUnqRPFVeMisryzM1LgRxuTWGD1"
+      },
+      {
+        "cumulative_share_pct": 90.623,
+        "rank": 6,
+        "share_pct": 1.0209,
+        "total_burned_hnt": 8000000000000,
+        "tx_count": 3,
+        "tx_signer": "mobMc6Q18xT78cRiExgVbhadEKHiTUm6ZDnSZn2cU8h"
+      },
+      {
+        "cumulative_share_pct": 91.1104,
+        "rank": 7,
+        "share_pct": 0.4874,
+        "total_burned_hnt": 3819244666041,
+        "tx_count": 10,
+        "tx_signer": "4VHs6TzfobKzR1Jb5qc1fCnRQwiMPRYcs9hctTSQBkHi"
+      },
+      {
+        "cumulative_share_pct": 91.5744,
+        "rank": 8,
+        "share_pct": 0.4641,
+        "total_burned_hnt": 3636496340919,
+        "tx_count": 63,
+        "tx_signer": "3G41vVrfs2FhCiUjUm1GKpsWMcrFBcUtM3Q63J673hpe"
+      },
+      {
+        "cumulative_share_pct": 92.0174,
+        "rank": 9,
+        "share_pct": 0.4429,
+        "total_burned_hnt": 3470969838639,
+        "tx_count": 33,
+        "tx_signer": "8BdSx4QUCvJ7AVn8coankmgkPP4MSyhVGCMNkkyNBRrk"
+      },
+      {
+        "cumulative_share_pct": 92.4021,
+        "rank": 10,
+        "share_pct": 0.3847,
+        "total_burned_hnt": 3014388802398,
+        "tx_count": 279,
+        "tx_signer": "DsFNiXRR93bpgF6z1cjmfsHi36YwRp1NaM7j4DSeyCub"
+      }
+    ]
+  },
+  "is_execution_finished": true
+}
