@@ -3,9 +3,11 @@ Phase 5 of B2 R3 data-collection omnibus: Solana PCA classification audit.
 
 Closes §5.7 limitation #3 (PCA classification weaker coverage for Solana-native protocols).
 
-Inputs (sibling clone /Users/zach/Tokenomics-As-Institutional_Design):
+Inputs (this repository):
 - data/raw/holder_lists/<TOKEN>_holders.csv: top-1000 holder snapshots (varying schemas)
-- data/processed/exclusions_log.csv: existing PCA exclusions (134 rows; 8 Solana rows currently)
+- b2/paper/supplements/solana_exclusions_before_the_audit_2026-05-27.csv: the 8 Solana rows that the exclusions log had before
+  this audit. The log itself holds the results of the audit by now, so a run from it would compare them with themselves.
+io.net has no row: its list was saved four days later.
 
 Outputs:
 - b2/paper/supplements/solana_pca_audit_2026-05-27.csv: per-protocol pre/post-exclusion HHI
@@ -35,7 +37,8 @@ while _RR != _os_anchor.path.dirname(_RR) and not _os_anchor.path.exists(_os_anc
     _RR = _os_anchor.path.dirname(_RR)
 REPO = Path(_RR)
 HOLDERS_DIR = REPO / "data/raw/holder_lists"
-EXCLUSIONS = REPO / "data/processed/exclusions_log.csv"
+EXCLUSIONS = REPO / "b2/paper/supplements/solana_exclusions_before_the_audit_2026-05-27.csv"
+SAVED_LATER = {"IO"}
 OUT_DIR = REPO / "b2/paper/supplements"
 
 # Map B2 protocol -> holder file (token symbol)
@@ -55,7 +58,7 @@ SOLANA_PROTOCOLS = {
 def load_holders(token):
     """Load holder file; normalize schema to (address, balance, share)."""
     path = HOLDERS_DIR / f"{token}_holders.csv"
-    if not path.exists():
+    if not path.exists() or token in SAVED_LATER:
         return None
     out = []
     with path.open() as f:

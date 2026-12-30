@@ -16,7 +16,7 @@
    "token": "MKR",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": -647422049.27,
+   "ttm_newsupply_value_usd": "",
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -311,7 +311,7 @@
    "token": "WLFI",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": 411717870.35,
+   "ttm_newsupply_value_usd": "",
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -319,7 +319,7 @@
    "token": "ENA",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": 990580924.74,
+   "ttm_newsupply_value_usd": 1059492236.38,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -327,7 +327,7 @@
    "token": "PUMP",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": 833449226.55,
+   "ttm_newsupply_value_usd": "",
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -335,7 +335,7 @@
    "token": "JTO",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": 141469310.01,
+   "ttm_newsupply_value_usd": 157887906.09,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -343,7 +343,7 @@
    "token": "BONK",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": 104686918.2,
+   "ttm_newsupply_value_usd": 107413706.85,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -351,7 +351,7 @@
    "token": "KMNO",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": 130363247.32,
+   "ttm_newsupply_value_usd": 169545330.03,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -367,7 +367,7 @@
    "token": "SNX",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": 144452.47,
+   "ttm_newsupply_value_usd": 3360911.54,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -375,7 +375,7 @@
    "token": "GNO",
    "sector": "DeFi",
    "covered": true,
-   "ttm_newsupply_value_usd": 14210.84,
+   "ttm_newsupply_value_usd": 6416281.59,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -383,7 +383,7 @@
    "token": "ALGO",
    "sector": "L1",
    "covered": true,
-   "ttm_newsupply_value_usd": 55486997.12,
+   "ttm_newsupply_value_usd": 63398236.38,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -391,7 +391,7 @@
    "token": "DOT",
    "sector": "L1",
    "covered": true,
-   "ttm_newsupply_value_usd": 391093430.85,
+   "ttm_newsupply_value_usd": 387972245.83,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   },
@@ -399,14 +399,14 @@
    "token": "TAO",
    "sector": "L1",
    "covered": true,
-   "ttm_newsupply_value_usd": 316999580.33,
+   "ttm_newsupply_value_usd": 348327690.46,
    "tt_incentives_annual_usd": null,
    "calib_ratio": ""
   }
  ],
  "by_sector_ttm_positive": {
-  "DeFi": 3907399659.1,
-  "L1": 2299024924.67,
+  "DeFi": 2799089871.1,
+  "L1": 2335143089.04,
   "DePIN": 796436854.28
  }
 }

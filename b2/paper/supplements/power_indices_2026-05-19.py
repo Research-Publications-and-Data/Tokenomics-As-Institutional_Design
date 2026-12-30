@@ -87,6 +87,10 @@ def shapley_shubik_montecarlo(weights, n_perms=10000, quorum=0.5):
     return (pivotal_counts / n_perms).tolist()
 
 
+# the five protocols of Supplementary File S11. The delegate file also holds ENS and GMX, which were added to it later.
+S11_PROTOCOLS = ("AAVE", "ARB", "COMP", "OP", "UNI")
+
+
 def main():
     delegates = load_tally_delegates()
     voting_hhi = load_voting_hhi()
@@ -97,7 +101,7 @@ def main():
 
     results = []
     rows = []
-    for protocol in sorted(delegates.keys()):
+    for protocol in S11_PROTOCOLS:
         delegs = sorted(delegates[protocol], key=lambda x: -x[1])
         # Use top-100 (Tally's typical N)
         delegs_top = delegs[:100]
@@ -110,8 +114,10 @@ def main():
         # HHI of SS powers (concentration of power)
         ss_arr = np.array(ss_powers)
         ss_hhi = float(np.sum(ss_arr ** 2))
-        # Voting HHI for comparison
-        src, vhhi, vtop1 = voting_hhi.get(protocol, ("none", 0.0, 0.0))
+        # Voting HHI and largest share for comparison: of the same delegates whose weights went into the power index
+        src = voting_hhi.get(protocol, ("none", 0.0, 0.0))[0]
+        shares = np.array(weights, dtype=float) / sum(weights)
+        vhhi, vtop1 = float((shares ** 2).sum()), float(100 * shares.max())
         results.append((protocol, src, vhhi, vtop1, top1_ss, ss_hhi))
         print(f"{protocol:6s} | voting HHI (top-100, {src}): {vhhi:.4f}; top-1 weight: {vtop1:.2f}% | SS-HHI: {ss_hhi:.4f}; top-1 SS: {top1_ss*100:.2f}%")
 

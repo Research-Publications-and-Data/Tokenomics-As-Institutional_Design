@@ -2,6 +2,63 @@
 
 All notable changes to this replication package. Versions match `CITATION.cff` version field.
 
+## [Unreleased]
+
+### B2: repairs after a second outside check (December 30, 2026)
+
+An outside reader computed the package again with its own programs. Every value of the first publication came back. These changes follow from what it found. No published number of the main text changes.
+
+**Programs**
+- `b2_strengthen_compute_2026-06-02.py` runs to its end again (a call lacked an argument since December 29). Its partial rank correlation now counts the three sector indicators in the degrees of freedom: p = 0.007, not 0.005. It says that the quarterly panel is withdrawn.
+- `reproduce.py` ends with exit code 1 when the committed vector of the sector contrast disagrees with the holder lists, and when a result is no number. Its last line says which version of the paper the values belong to.
+- `analysis/05_09_regressions.py` refuses a result that is no number, and prints the HHI-Gini correlation a second time with both measures from one list: 0.49 on the 48 rows. With the stored Ginis, 30 of which come from the lists before the exchange audit, it is 0.51.
+- `analysis/04_assemble_dataset.py` pins the stored value of each known exception (`known_exceptions.json`) and compares the other cells within 2 percent of their value. Before, a known cell could hold any value, and a small ratio could be off by 0.02.
+- `analysis/03_insider_classification.py` takes the list behind the HHI (Polkadot's is beside its exhibit), one row for each owner, and writes the addresses as the chain spells them.
+- `analysis/b2_voting_hhi_refresh.py` takes midnight UTC on every computer and stops when a page of an answer is missing or an error. Before, it took a failed page for the last one.
+- `b2_s10_ofrecord_recompute_2026-06-01.py` classes a wallet by its identity before the words of its reason. Uniswap's Timelock is no burn address, Helium's treasury no migration contract, and Aave's V3 contract no treasury. Three rows of Supplementary File S10 move (C: p 0.147, D: 0.561, E: 0.320), and none becomes significant.
+- `analysis/s9_measures_from_one_list.py` is new. It computes Supplementary File S9 with one list for each protocol.
+- `a2_attribution_hhi_recompute_2026-05-30.py` separates a share of the listed balance from a share of the supply.
+- `b2_subsidy_n35_reproduce_2026-06-02.py` shows the result without the two rows whose revenue is zero as well.
+
+**Data, documented and not changed**
+- DIMO's on-chain revenue (510,045 US dollars, ratio 5.04) is almost all the project paying itself. Others paid 7,368, which gives a ratio of 349. The value of the first publication stays in the dataset, and README, CODEBOOK, S6, and the subsidy program say what it is. With 349 the published correlation of 0.62 would have been 0.08.
+
+**Texts**
+- README: a table at the top says which results the corrected version no longer supports. New notes on the figures and the voting data.
+- CODEBOOK: the logarithms, the two placeholders among the subsidy ratios, the revenue term of Model 4 with its zeros, and the five revenues without a source.
+- S1 (one denominator for every token), S5 (chains, the small vote collector, typed values of the participation figure: without Optimism its correlation stays at -0.10, N = 12, and with the 142 voters measured for Aave it is -0.11, p = 0.73; with the corrected holder lists it is -0.13), S8 (the 20 rows have mixed sources), S9 (written again: it had counted Aethir twice, and Render and Maple three times), S10, S12 (Compound's Foundation leads the Snapshot pool too), S14 (five shares of the largest voter were those of another pool; DIMO's jump at a quota of 0.75 is exact and no sampling error), S15 (Bittensor's denominator), S16 (Polkadot's shares), S21 (three addresses were called a cluster by a prefix that none has), S22 (the two dates of the insider counts).
+- `exclusions_log.csv`: two wallets on Hivemapper's list have the names of their labels (a distributor and a Coinbase deposit wallet). Both stay out. In the table of S10 one wallet changes its class with that, so rows B, C, and D exclude 79, 72, and 62 wallets.
+- `exclusions_log_signer.csv`: Balancer's largest voter is Aura Finance's voting wallet. S25 has a note on the order of the delegates.
+
+### B2: repairs after an outside check of this package (December 29, 2026)
+
+An outside check ran every program of the B2 part and compared its results with the texts. These changes follow from it. The data of the first publication stay as they are, but for one doubled line of the exclusions log, the names of two of Hyperliquid's wallets in it, and the side tables named below.
+
+**Checks that passed on wrong data now refuse it** (`tests/test_checks_refuse_wrong_data.py` gives each of them wrong data)
+
+- `reproduce.py` computes the HHI of 50 of the 52 protocols from their raw lists (nine before), runs the models and the complete-CEX contrast on these HHIs, reads its reference values from `reference_values.json`, prints its closing sentences from the computed values, and ends with exit code 1 when a value differs. `b2_sector_contrast_reproduce_2026-06-02.py` does the same. Three p-values move in the third or fourth decimal, because the committed dataset rounds Polkadot's HHI (0.0052 for 0.005156).
+- The gates of `exhibits/romano_wolf_stepdown.py` and `romano_wolf_stepdown_sector_mw.py` test the adjusted p-values and the decisions.
+- `gen_sector_3class_n52.py` tests which tokens are holder-measured and the size of every class. It also writes its two files again (a call of an undefined name had stopped it), and it needs no display.
+- `a3_pca_tighten_apply_2026-05-30.py` and `b2_apply_cex_audit_2026-05-31.py` look up every address. A second run adds nothing.
+
+**The numbered pipeline runs again.** In release v1.0.7 four of its five programs stopped: `analysis/01_compute_hhi.py` lacked an input file, `04_assemble_dataset.py` and `05_09_regressions.py` expected fewer protocols than the data have, and `10_delegation_analysis.py` looked for its table in the root folder. The first three and `03_insider_classification.py` now run on the committed 52-protocol data, over the new module `analysis/holder_hhi.py`. They compare and do not overwrite. The fifth asks live services. S5 names the scripts by their real paths.
+
+**New results beside the published ones**
+
+- `exhibits/romano_wolf_whole_rows.py`: the family-wise correction with one permutation of whole rows per draw. The two drivers sort shared keys within each test's own sample, so a protocol could receive the values of different protocols in different tests. The adjusted p-values differ by less than 0.01, and no decision changes: under variant B the subsidy association is at 0.0453 (0.0488 before; S26). The program takes 1,000,000 draws, because with 20,000 this value can come out on either side of 0.05.
+- `analysis/insider_shares_of_the_kept_balance.py`: for eight protocols the stored insider balance share is one of the whole saved list. On the kept balance the test without insiders gives rho 0.53 by count and 0.47 (p = 0.006) by balance; with the stored columns it is 0.54 and 0.33 (p = 0.060).
+- S10: io.net and Render are computed in every specification, and GEODNET's bridge and Hyperliquid's address for the HyperEVM are bridges (Class 4). Rows B to E are 0.062, 0.125, 0.507 and 0.213.
+- `nansen_reclass_2026-05-29/safe_signers_2026-12-29/`: who signs for every Safe among the ten largest holders and for the projects' own Safes, read from the chains at May 29, 2026, 03:00 UTC, the day of the entity labels, and once more at the block of each holder list (March 30 to April 1, 2026), with the same verdicts. S22 had called eleven Safes independent because no signer had a public label, and it counted five others by default. Nine of the eleven and two of the five have enough signers in common with a Safe of the project to move one of the two, so they are the project's. With the new counts for seven protocols the retention model of the first publication gives p = 0.0083 for the sector (0.0050 before) and 0.38 for the insiders.
+- `b2/paper/supplements/hhi_factors_from_raw_lists.py`: the HHI of each saved raw list over the published HHI is 3.2 at the median and 42 at most (Hyperliquid) over 49 lists. The article prints 2.3 and 18 over 32 protocols, from values in the exclusions log that for seven protocols start from a partly cleaned list. README, CITATION, and S0 give both.
+
+**Two of Hyperliquid's five excluded wallets had the wrong name** (`data/processed/exclusions_log.csv`). 0x43e9abea... is the core contributors' allocation and not a community rewards treasury: Hyperliquid's ledger service gives it exactly 238,000,000 HYPE at genesis, their published 23.8 percent. 0x2222...2222 is no burn address: Hyperliquid's documentation names it as the address that holds the HYPE moved to the HyperEVM. Both stay excluded, so no HHI of the first publication changes. `b2/paper/supplements/burn_rule_audit_findings.csv` keeps its line about 0x2222...2222 as the record of the audit of May 2026.
+
+**Side tables and exploratory programs that did not give their stored values:** S11 (voting HHI of the same 100 delegates), the burn table (Polygon 32.9 million dollars, not 90.2), the net subsidies (ratio, revenue and emissions of a protocol from one source), S3 and the scores (HHIs of the dataset; the correlation with concentration is -0.19, p = 0.25; Aave 1.70), the Solana audit (`solana_exclusions_before_the_audit_2026-05-27.csv` holds its starting point), the yearly token supply (one common year), the three-sector scripts (each protocol once), `b2_n52_merge.py`, `pw_full_attribution.py` (328 of 600 Polkadot validators with 58.2 percent of the stake have a name, not 300 with 53.0).
+
+**Earlier work and three words:** S11 and S12 had called HHI and the counting of every delegate the standard of the delegation literature. Fritsch et al. (2024) use Gini and Nakamoto coefficients, and Feichtinger et al. (2023) remove smart-contract and exchange accounts first. S7 and S23 had called a decay "monotonic" that rests on two dates for each protocol. S14 now says that WeatherXM's largest voter took part in one of three proposals.
+
+**Texts:** README (counts, sources of the insider vector, steps, programs kept as a record), CODEBOOK (the subsidy rule, percent and not fractions, row counts), S5, S6, S9, S15, S16, S17 (predictions 3, 4, and 5 can be refuted by the opposite result), S19, S20, S22 (the Safes by their signers), S24, S25, S26. `data/processed/ALGO_pca_exclusions.csv` is added, taken from the consolidated list. `voting_hhi_phase3_dot.py` writes the accounts that only delegated and marks every delegate, but the saved file has not been fetched again.
+
 ## [1.9.0-b3-v21-one-basis] (2026-12-23)
 
 ### B3 version 21 (December 22, 2026): Helium's series on one basis, and payers instead of customers

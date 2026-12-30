@@ -39,6 +39,7 @@ Requires: env var SUBSCAN_API_KEY (auto-loaded in the author shell).
 
 Writes:
   data/raw/voting_hhi_phase3_dot_raw.csv          (per-effective-voter pooled weights)
+  data/raw/voting_hhi_phase3_dot_own_weights.csv  (the own weight of every account, those included that only delegated)
   data/raw/voting_hhi_phase3_dot_per_referendum.csv (per-referendum diagnostic)
 """
 
@@ -257,6 +258,8 @@ def main():
                     ppl = node.get("people") or {}
                     disp = (ppl.get("display") or "") if isinstance(ppl, dict) else ""
                 voter_meta[effective] = {"is_delegate": bool(deleg_addr), "display": disp}
+            elif deleg_addr:          # first seen with a vote of its own, later with the tokens of others
+                voter_meta[effective]["is_delegate"] = True
 
             raw_vote_records.append({
                 "referendum_index": idx,
@@ -340,6 +343,20 @@ def main():
                 w, ("%.6f" % self_w) if self_w != "" else "",
                 1 if rank <= 100 else 0,
             ))
+
+    # 1b) The own weight of every account. An account that only delegated is no effective voter, so the file above does not have
+    #     it; without this file the own weights do not add up to the votes counted.
+    delegated = {}
+    for rec in raw_vote_records:
+        if rec["delegate_account"]:
+            delegated[rec["self_account"]] = delegated.get(rec["self_account"], 0.0) + rec["weight_dot_subscan"]
+    own_csv = os.path.join(raw_dir, "voting_hhi_phase3_dot_own_weights.csv")
+    with open(own_csv, "w") as f:
+        f.write("account,own_pooled_conviction_weighted_dot,of_it_through_a_delegate_dot,is_effective_voter\n")
+        for addr, w in sorted(pooled_self.items(), key=lambda kv: -kv[1]):
+            f.write("%s,%.6f,%.6f,%d\n" % (addr, w, delegated.get(addr, 0.0), 1 if addr in pooled_effective else 0))
+    if abs(sum(pooled_self.values()) - sum(pooled_effective.values())) > 1e-6 * max(1.0, sum(pooled_effective.values())):
+        sys.exit("the own weights do not add up to the votes counted")
 
     # 2) Per-referendum diagnostic.
     perref_csv = os.path.join(raw_dir, "voting_hhi_phase3_dot_per_referendum.csv")

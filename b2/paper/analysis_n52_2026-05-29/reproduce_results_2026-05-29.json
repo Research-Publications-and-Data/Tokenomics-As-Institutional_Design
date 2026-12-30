@@ -1,30 +1,328 @@
 {
  "stage_hhi": {
-  "FXS": {
-   "recomputed": 0.032411,
-   "documented": 0.032411,
+  "COMP": {
+   "recomputed": 0.008642,
+   "documented": 0.008642,
    "match": true,
+   "source": "list",
    "n_excluded": 7,
    "n_survivors": 993
   },
-  "SNX": {
-   "recomputed": 0.017075,
-   "documented": 0.017075,
+  "MKR": {
+   "recomputed": 0.040408,
+   "documented": 0.040408,
    "match": true,
-   "n_excluded": 10,
-   "n_survivors": 990
+   "source": "list",
+   "n_excluded": 2,
+   "n_survivors": 998
   },
-  "GNO": {
-   "recomputed": 0.042485,
-   "documented": 0.042485,
+  "AAVE": {
+   "recomputed": 0.012821,
+   "documented": 0.012821,
    "match": true,
-   "n_excluded": 13,
-   "n_survivors": 987
+   "source": "list",
+   "n_excluded": 4,
+   "n_survivors": 996
+  },
+  "UNI": {
+   "recomputed": 0.009784,
+   "documented": 0.009784,
+   "match": true,
+   "source": "list",
+   "n_excluded": 2,
+   "n_survivors": 998
+  },
+  "CRV": {
+   "recomputed": 0.014628,
+   "documented": 0.014628,
+   "match": true,
+   "source": "list",
+   "n_excluded": 11,
+   "n_survivors": 989
+  },
+  "RPL": {
+   "recomputed": 0.040643,
+   "documented": 0.040643,
+   "match": true,
+   "source": "list",
+   "n_excluded": 3,
+   "n_survivors": 997
+  },
+  "JUP": {
+   "recomputed": 0.044977,
+   "documented": 0.044977,
+   "match": true,
+   "source": "list",
+   "n_excluded": 8,
+   "n_survivors": 992
+  },
+  "MPL_SYRUP": {
+   "recomputed": 0.02369,
+   "documented": 0.02369,
+   "match": true,
+   "source": "list",
+   "n_excluded": 4,
+   "n_survivors": 996
+  },
+  "GMX": {
+   "recomputed": 0.064722,
+   "documented": 0.064722,
+   "match": true,
+   "source": "list",
+   "n_excluded": 4,
+   "n_survivors": 996
+  },
+  "DRIFT": {
+   "recomputed": 0.026458,
+   "documented": 0.026458,
+   "match": true,
+   "source": "list",
+   "n_excluded": 6,
+   "n_survivors": 993
+  },
+  "ETHFI": {
+   "recomputed": 0.041725,
+   "documented": 0.041725,
+   "match": true,
+   "source": "list",
+   "n_excluded": 2,
+   "n_survivors": 998
+  },
+  "GRT": {
+   "recomputed": 0.021357,
+   "documented": 0.021357,
+   "match": true,
+   "source": "list",
+   "n_excluded": 6,
+   "n_survivors": 994
+  },
+  "OP": {
+   "recomputed": 0.009362,
+   "documented": 0.009362,
+   "match": true,
+   "source": "list",
+   "n_excluded": 8,
+   "n_survivors": 992
+  },
+  "POL": {
+   "recomputed": 0.035779,
+   "documented": 0.035779,
+   "match": true,
+   "source": "list",
+   "n_excluded": 3,
+   "n_survivors": 997
+  },
+  "ARB": {
+   "recomputed": 0.012181,
+   "documented": 0.012181,
+   "match": true,
+   "source": "list",
+   "n_excluded": 9,
+   "n_survivors": 991
+  },
+  "ENS": {
+   "recomputed": 0.046292,
+   "documented": 0.046292,
+   "match": true,
+   "source": "list",
+   "n_excluded": 6,
+   "n_survivors": 994
+  },
+  "DIMO": {
+   "recomputed": 0.024943,
+   "documented": 0.024943,
+   "match": true,
+   "source": "list",
+   "n_excluded": 2,
+   "n_survivors": 998
+  },
+  "IOTX": {
+   "recomputed": 0.080958,
+   "documented": 0.080958,
+   "match": true,
+   "source": "list",
+   "n_excluded": 8,
+   "n_survivors": 992
+  },
+  "WXM": {
+   "recomputed": 0.147854,
+   "documented": 0.147854,
+   "match": true,
+   "source": "list",
+   "n_excluded": 1,
+   "n_survivors": 999
+  },
+  "ANYONE": {
+   "recomputed": 0.012999,
+   "documented": 0.012999,
+   "match": true,
+   "source": "list",
+   "n_excluded": 5,
+   "n_survivors": 995
+  },
+  "GRASS": {
+   "recomputed": 0.035201,
+   "documented": 0.035201,
+   "match": true,
+   "source": "list",
+   "n_excluded": 0,
+   "n_survivors": 1000
+  },
+  "LPT": {
+   "recomputed": 0.198868,
+   "documented": 0.198868,
+   "match": true,
+   "source": "list",
+   "n_excluded": 2,
+   "n_survivors": 998
+  },
+  "HNT": {
+   "recomputed": 0.098807,
+   "documented": 0.098807,
+   "match": true,
+   "source": "list",
+   "n_excluded": 7,
+   "n_survivors": 993
+  },
+  "GEOD": {
+   "recomputed": 0.060457,
+   "documented": 0.060457,
+   "match": true,
+   "source": "list",
+   "n_excluded": 4,
+   "n_survivors": 996
+  },
+  "FIL": {
+   "recomputed": 0.022086,
+   "documented": 0.022086,
+   "match": true,
+   "source": "list",
+   "n_excluded": 1,
+   "n_survivors": 999
+  },
+  "RENDER": {
+   "recomputed": 0.027345,
+   "documented": 0.027345,
+   "match": true,
+   "source": "list",
+   "n_excluded": 2,
+   "n_survivors": 998
+  },
+  "POKT": {
+   "recomputed": 0.089859,
+   "documented": 0.089859,
+   "match": true,
+   "source": "list",
+   "n_excluded": 1,
+   "n_survivors": 999
+  },
+  "ZRO": {
+   "recomputed": 0.014321,
+   "documented": 0.014321,
+   "match": true,
+   "source": "list",
+   "n_excluded": 2,
+   "n_survivors": 998
+  },
+  "W": {
+   "recomputed": 0.011868,
+   "documented": 0.011868,
+   "match": true,
+   "source": "list",
+   "n_excluded": 4,
+   "n_survivors": 995
+  },
+  "MOR": {
+   "recomputed": 0.046366,
+   "documented": 0.046366,
+   "match": true,
+   "source": "list",
+   "n_excluded": 3,
+   "n_survivors": 997
+  },
+  "AXL": {
+   "recomputed": 0.02307,
+   "documented": 0.02307,
+   "match": true,
+   "source": "list",
+   "n_excluded": 6,
+   "n_survivors": 994
+  },
+  "META": {
+   "recomputed": 0.015178,
+   "documented": 0.015176,
+   "match": true,
+   "source": "list",
+   "n_excluded": 1,
+   "n_survivors": 998
+  },
+  "LDO": {
+   "recomputed": 0.007669,
+   "documented": 0.007669,
+   "match": true,
+   "source": "list",
+   "n_excluded": 11,
+   "n_survivors": 989
+  },
+  "GTC": {
+   "recomputed": 0.021504,
+   "documented": 0.021504,
+   "match": true,
+   "source": "list",
+   "n_excluded": 4,
+   "n_survivors": 996
+  },
+  "TEC": {
+   "recomputed": 0.027769,
+   "documented": 0.027769,
+   "match": true,
+   "source": "list",
+   "n_excluded": 0,
+   "n_survivors": 742
+  },
+  "ATH": {
+   "recomputed": 0.100101,
+   "documented": 0.100101,
+   "match": true,
+   "source": "list",
+   "n_excluded": 11,
+   "n_survivors": 989
+  },
+  "HONEY": {
+   "recomputed": 0.020352,
+   "documented": 0.020352,
+   "match": true,
+   "source": "list",
+   "n_excluded": 5,
+   "n_survivors": 95
+  },
+  "IO": {
+   "recomputed": 0.040248,
+   "documented": 0.040248,
+   "match": true,
+   "source": "list",
+   "n_excluded": 24,
+   "n_survivors": 976
+  },
+  "HYPE": {
+   "recomputed": 0.005158,
+   "documented": 0.005158,
+   "match": true,
+   "source": "b2/paper/analysis_n52_2026-05-29/package_note_hyperliquid_hhi_values.md"
+  },
+  "BAL": {
+   "recomputed": 0.029037,
+   "documented": 0.029037,
+   "match": true,
+   "source": "list",
+   "n_excluded": 4,
+   "n_survivors": 989
   },
   "WLFI": {
    "recomputed": 0.081244,
    "documented": 0.081244,
    "match": true,
+   "source": "list",
    "n_excluded": 14,
    "n_survivors": 986
   },
@@ -32,6 +330,7 @@
    "recomputed": 0.04267,
    "documented": 0.04267,
    "match": true,
+   "source": "list",
    "n_excluded": 7,
    "n_survivors": 993
   },
@@ -39,6 +338,7 @@
    "recomputed": 0.031642,
    "documented": 0.031642,
    "match": true,
+   "source": "list",
    "n_excluded": 11,
    "n_survivors": 989
   },
@@ -46,6 +346,7 @@
    "recomputed": 0.026567,
    "documented": 0.026567,
    "match": true,
+   "source": "list",
    "n_excluded": 4,
    "n_survivors": 996
   },
@@ -53,6 +354,7 @@
    "recomputed": 0.022611,
    "documented": 0.022611,
    "match": true,
+   "source": "list",
    "n_excluded": 5,
    "n_survivors": 995
   },
@@ -60,26 +362,78 @@
    "recomputed": 0.026914,
    "documented": 0.026914,
    "match": true,
+   "source": "list",
    "n_excluded": 4,
    "n_survivors": 996
+  },
+  "FXS": {
+   "recomputed": 0.032411,
+   "documented": 0.032411,
+   "match": true,
+   "source": "list",
+   "n_excluded": 7,
+   "n_survivors": 993
+  },
+  "SNX": {
+   "recomputed": 0.017075,
+   "documented": 0.017075,
+   "match": true,
+   "source": "list",
+   "n_excluded": 10,
+   "n_survivors": 990
+  },
+  "GNO": {
+   "recomputed": 0.042485,
+   "documented": 0.042485,
+   "match": true,
+   "source": "list",
+   "n_excluded": 13,
+   "n_survivors": 987
+  },
+  "ALGO": {
+   "recomputed": 0.059096,
+   "documented": 0.059096,
+   "match": true,
+   "source": "data/processed/ALGO_holding_hhi_2026-04-30.json"
+  },
+  "DOT": {
+   "recomputed": 0.005156,
+   "documented": 0.0052,
+   "match": true,
+   "source": "list",
+   "n_excluded": 13,
+   "n_survivors": 987
+  },
+  "TAO": {
+   "recomputed": 0.007486,
+   "documented": 0.007486,
+   "match": true,
+   "source": "list",
+   "n_excluded": 6,
+   "n_survivors": 994
   }
+ },
+ "hhi_from_lists": {
+  "rows": 52,
+  "from_a_list": 50,
+  "matching": 50
  },
  "maturity_spec": {
   "N": 50,
   "depin_b": 0.7325,
   "depin_p": 0.0107,
-  "revint_p": 0.8943,
-  "maturity_p": 0.6009,
+  "revint_p": 0.8947,
+  "maturity_p": 0.6016,
   "obs_per_pred": 12.5
  },
  "retention_spec": {
   "N": 50,
-  "depin_b": 0.7679,
+  "depin_b": 0.768,
   "depin_p": 0.005,
-  "L1_p": 0.352,
-  "revint_p": 0.8009,
-  "retention_b": 0.7828,
-  "retention_p": 0.3283,
+  "L1_p": 0.3513,
+  "revint_p": 0.8013,
+  "retention_b": 0.7836,
+  "retention_p": 0.3278,
   "obs_per_pred": 12.5,
   "sectors": {
    "DePIN": 15,
@@ -87,6 +441,49 @@
    "L1": 11
   },
   "dropped": []
+ },
+ "insider_vectors": {
+  "baseline (v3 and new12)": {
+   "N": 49,
+   "depin_b": 0.7686,
+   "depin_p": 0.0073,
+   "retention_p": 0.7095
+  },
+  "v4 keyword rule": {
+   "N": 50,
+   "depin_b": 0.8421,
+   "depin_p": 0.0013,
+   "retention_p": 0.0373
+  },
+  "v4 reviewed": {
+   "N": 50,
+   "depin_b": 0.7414,
+   "depin_p": 0.0054,
+   "retention_p": 0.1992
+  },
+  "v4 reviewed, reliable matches only": {
+   "N": 50,
+   "depin_b": 0.7662,
+   "depin_p": 0.0037,
+   "retention_p": 0.1428
+  },
+  "v4 resolved": {
+   "N": 50,
+   "depin_b": 0.7139,
+   "depin_p": 0.0082,
+   "retention_p": 0.278
+  },
+  "v4 traced (of record)": {
+   "N": 50,
+   "depin_b": 0.768,
+   "depin_p": 0.005,
+   "retention_p": 0.3278
+  }
+ },
+ "insider_vectors_summary": {
+  "n": 6,
+  "smallest_depin_b": 0.7139,
+  "largest_depin_p": 0.0082
  },
  "de_tautology": {
   "full_hhi_rho": 0.441,
@@ -96,7 +493,24 @@
   "deTautology_spearman_p": 0.0009,
   "deTautology_ols_beta": 0.1951,
   "deTautology_ols_p": 0.0024,
+  "deTautology_ols_p_plain_errors": 0.0028,
   "deTautology_N": 34
+ },
+ "de_tautology_by_share_basis": {
+  "stored": {
+   "count_rho": 0.544,
+   "count_p": 0.0009,
+   "balance_rho": 0.326,
+   "balance_p": 0.0596,
+   "N": 34
+  },
+  "kept_balance": {
+   "count_rho": 0.53,
+   "count_p": 0.0012,
+   "balance_rho": 0.465,
+   "balance_p": 0.0056,
+   "N": 34
+  }
  },
  "distribution": {
   "DePIN": {

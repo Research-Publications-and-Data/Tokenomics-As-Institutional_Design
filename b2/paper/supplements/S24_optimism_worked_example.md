@@ -85,7 +85,7 @@ The bicameral structure exercises multiple philosophical lenses simultaneously, 
 
 Per-lens scores: Publicity 3 + Fairness 3 + Contestation 3 + Polycentricity 3 + Knowledge-use 2 = total 14.
 
-**Synergy Index = 14 / 5 = 2.8.** Among the highest scores in the protocol sample.
+**Synergy Index = 14 / 5 = 2.8.** This example scores each lens as a whole. On the twenty criteria of Supplementary File S3, by which all protocols are compared, Optimism has 1.90, the third highest of forty.
 
 The Synergy Index aggregates per-dimension Exemplary (3) scores on publicity, fairness, contestability, and polycentricity with a Partial (2) score on knowledge-use; the per-dimension scoring above documents the observable institutional features driving each score.
 
@@ -112,7 +112,7 @@ The two-layer framing also surfaces the Hayek Knowledge-use score: at Layer 2 (o
 
 3. **Two-layer framing prevents conflation.** Without the two-layer distinction, a high Synergy Index would imply the philosophical goal-states are achieved; the framework's design prevents this conflation by scoring only operational mechanisms while flagging goal-state achievement as a separate empirical question (Section 3.5 voting-HHI evidence; Section 4.1 hypothesis evidence).
 
-4. **Cross-protocol comparability is preserved.** Optimism's score is on the same 0-3 scale as the other 39 protocols in the cross-section (Table 4 + Supplementary File S3), enabling direct cross-protocol Synergy Index comparison.
+4. **Compare protocols by Supplementary File S3.** The 2.8 of this worked example comes from one score for each lens and is not on the same footing as the scores of the other protocols. S3 scores Optimism on the same twenty criteria as the others and gives 1.90, after Filecoin (2.05) and Gitcoin (1.95).
 
 ---
 

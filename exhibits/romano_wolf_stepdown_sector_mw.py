@@ -21,7 +21,7 @@ import pandas as pd, numpy as np, math, json, warnings
 from scipy import stats as ss
 from pathlib import Path
 from romano_wolf_stepdown import (rw_stepdown, holm, bonferroni, right_tail_p,
-                                  minp_stepdown, corr_p, pearson_stat, spearman_stat)
+                                  minp_stepdown, corr_p, pearson_stat, spearman_stat, gate_on_registered)
 warnings.filterwarnings("ignore")
 
 SEED = 2026
@@ -129,6 +129,10 @@ def draw_extremity(ps, kind):
     return abs(ps) if kind in ('pearson', 'spearman') else ps  # perm_stat returns extremity for mw
 
 
+# adjusted p-value and decision of each member, as Supplementary File S26 prints them (variant B)
+REGISTERED = {"allocation": (0.5431, False), "retention": (0.0196, True), "subsidy": (0.0488, True), "sector": (0.0513, False)}
+
+
 def main():
     rng = np.random.default_rng(SEED)
     master = build_master()
@@ -188,6 +192,7 @@ def main():
     g['rw_le_holm'] = bool(np.all(rw <= hlm + 1e-9))
     g['rw_le_bonferroni'] = bool(np.all(rw <= bonf + 1e-9))
     g['rw_monotone'] = bool(np.all(np.diff(rw[np.argsort(p_obs)]) >= -1e-12))
+    g.update(gate_on_registered(out['members'], REGISTERED))
     g['ALL_PASS'] = all(g.values())
     out['acceptance_gate'] = g
 
@@ -199,7 +204,8 @@ def main():
     json.dump(out, open(HERE / "romano_wolf_results_sector_mw.json", "w"), indent=1, default=str)
     print("\nromano_wolf_results_sector_mw.json written; ALL_PASS =", g['ALL_PASS'],
           "; HALT-2 triggered =", out['halt2']['triggered'])
+    return 0 if g['ALL_PASS'] else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

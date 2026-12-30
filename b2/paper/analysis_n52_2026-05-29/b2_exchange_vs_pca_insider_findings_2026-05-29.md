@@ -40,6 +40,11 @@ log post-exclusion HHI:
 | total PCA-excluded % | yes | mixed | +0.401 | 0.004 | 0.420 |
 | insider_pct ALLOCATION | no | yes (launch %) | +0.233 | 0.10 | 35.3 |
 
+Run again on December 29, 2026, with the exclusions that the package has now and on 49 protocols (it has no holder list for
+Algorand), the same program gives +0.279 (p = 0.052) for foundation/team, +0.483 (p < 0.001) for the total, -0.074 (p = 0.62)
+for CEX, +0.018 (p = 0.90) for bridges, and +0.143 (p = 0.33) for staking. The foundation/team association is not significant
+at 0.05 on these data.
+
 The predictive power of total-PCA-excluded share comes from its foundation/team
 (insider-overlapping) component. The pure-infrastructure PCA buckets (CEX, bridge, staking)
 are flat or negative.

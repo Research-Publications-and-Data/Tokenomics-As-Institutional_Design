@@ -5,9 +5,10 @@ Applies the full 52-protocol missing-exchange audit (author-approved 2026-05-31)
   - appends Nansen-confirmed CEX custody wallets to exclusions_log.csv + the
     consolidated CSV across 21 protocols + IO (fresh repull),
   - fixes the AC5RDfQF JUP row's blank hhi_before/hhi_after,
-  - replaces the truncated IO_holders.csv with the 2026-05-31 Helius top-1000 pull,
+  - used the 2026-05-31 Helius top-1000 pull of io.net, which stands in data/raw/holder_lists/IO_holders.csv since then,
   - recomputes hhi/top1/top5/top10 for every affected protocol into the frame,
-  - writes .pre_cex_audit backups; idempotent (refuses to re-append).
+  - writes .pre_cex_audit backups; adds only the wallets that the log does not have for their token, and changes nothing
+    when it has them all.
 
 CEX detection = Nansen entity label (token_current_top_holders / v4 reclass CSV),
 NOT the token-count heuristic or the brand-keyword list (both under-detect; see the
@@ -25,8 +26,6 @@ FRAME = os.path.join(SIB, "data/processed/regression_data_april2026.csv")
 EXCL = os.path.join(SIB, "data/processed/exclusions_log.csv")
 CONSOL = os.path.join(SIB, "b2/paper/analysis_n52_2026-05-29/b2_pca_exclusions_consolidated_2026-05-29.csv")
 HLD = os.path.join(SIB, "data/raw/holder_lists")
-IO_REPULL = "/tmp/IO_holders_repull_2026-05-31.csv"
-GUARD = "cex_audit_2026-05-31"
 
 # ---- CEX additions: token -> [(address, identity)] (Nansen-confirmed) ----
 SOL_CEX = {
@@ -109,17 +108,26 @@ def frame_rows():
 def chain_of(frame_map, tok):
     return frame_map[tok][3]
 
-def main():
-    # idempotency guard
+def missing_wallets():
+    """{token: [(address, identity)]} of the audit's wallets that the log does not have for their token. (The guard before
+    2026-12-29 looked for a word that no row carries, so each run added all 64 rows again.)"""
     with open(EXCL) as f:
-        if GUARD in f.read():
-            print(f"GUARD '{GUARD}' present in exclusions_log.csv -> already applied; aborting."); return
+        have = {(r["token"].strip().upper(), r["address"].strip().lower()) for r in csv.DictReader(f)}
+    out = {}
+    for d in (SOL_CEX, EVM_CEX, {"IO": IO_CEX}):
+        for t, v in d.items():
+            new = [(a, i) for a, i in v if (t, a.lower()) not in have]
+            if new:
+                out.setdefault(t, []).extend(new)
+    return out
+
+def main():
+    ALL = missing_wallets()
+    if not ALL:
+        print("every wallet of the audit is in exclusions_log.csv already: nothing changed"); return
     # backups
-    for p in (FRAME, EXCL, CONSOL, os.path.join(HLD, "IO_holders.csv")):
+    for p in (FRAME, EXCL, CONSOL):
         if os.path.exists(p): shutil.copy2(p, p + ".pre_cex_audit")
-    # replace truncated IO holder list with fresh repull
-    shutil.copy2(IO_REPULL, os.path.join(HLD, "IO_holders.csv"))
-    print("IO_holders.csv replaced with 2026-05-31 Helius top-1000 (truncated 20-row version backed up .pre_cex_audit)")
 
     h, rows = frame_rows()
     frame_map = {row[1]: row for row in rows}
@@ -132,11 +140,6 @@ def main():
         for r in csv.DictReader(open(path)):
             t=(r.get(tc)or"").strip().upper(); a=(r.get(ac)or"").strip().lower()
             if t and a: cur.setdefault(t,set()).add(a)
-
-    ALL = {}
-    for d in (SOL_CEX, EVM_CEX):
-        for t,v in d.items(): ALL.setdefault(t,[]).extend(v)
-    ALL["IO"] = list(IO_CEX)
 
     def load_h(tok):
         p=os.path.join(HLD,f"{tok}_holders.csv")

@@ -33,8 +33,7 @@ import numpy as np
 import scipy.stats as ss
 
 A = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-SIB = "/Users/zach/b2-governance-data"
-HL = [os.path.join(A, "data/raw/holder_lists"), os.path.join(SIB, "data/raw/holder_lists")]
+HL = [os.path.join(A, "data/raw/holder_lists")]
 SEC = {"DePIN": "DePIN", "DeFi": "DeFi", "L1_L2_Infra": "L1"}
 BAL = ["balance", "amount_algo", "amount", "value"]
 

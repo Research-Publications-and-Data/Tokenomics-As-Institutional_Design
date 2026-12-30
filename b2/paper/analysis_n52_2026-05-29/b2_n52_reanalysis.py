@@ -19,8 +19,13 @@ def fnum(x):
     except: return None
 
 # --- base-40 (governance_token) + phase6-6 (holder), all from clone A ---
+# The six protocols below are rows of the dataset since 2026-05-29. They are left out here and enter once, with the value of
+# each scenario.
+ADDED = {"Frax Finance", "Synthetix", "Algorand", "Gnosis", "Polkadot", "Bittensor"}
 base = []
 for r in rows:
+    if r["protocol"] in ADDED:
+        continue
     base.append({
         "protocol": r["protocol"],
         "cat": r["category"],
@@ -48,6 +53,7 @@ def build(filpokt_in, gno, tao_cat, dot_hhi=DOT_HHI):
     pool.append({"protocol": "Gnosis",   "cat": "DeFi", "hhi": gno, "insider": 0.0})
     pool.append({"protocol": "Polkadot", "cat": "L1_L2_Infra", "hhi": dot_hhi, "insider": 11.4})
     pool.append({"protocol": "Bittensor","cat": tao_cat, "hhi": TAO_HHI, "insider": None})
+    assert len({p["protocol"] for p in pool}) == len(pool) == (52 if filpokt_in else 50), "a protocol is missing or stands twice"
     return pool
 
 def cohend(a, b):

@@ -19,7 +19,8 @@ gap); the headline strengthens either way (maturity-spec DePIN anchor 0.0435 -> 
 Mutates: data/processed/regression_data_april2026.csv (5 rows: hhi+top1+top5+top10);
 b2/paper/analysis_n52_2026-05-29/new12_unified_exclusions_2026-05-29.csv (append tighten rows);
 b2/paper/analysis_n52_2026-05-29/new12_retention_vector_2026-05-29.csv (5 rows re-derived).
-Writes backups (.pre_a3_tighten). Idempotent guard: refuses to re-append if tighten rows present.
+Writes backups (.pre_a3_tighten). Every address is looked up in the exclusion file, and only the ones that are missing are
+added, so a second run adds nothing and an interrupted first run is completed.
 """
 import csv, io, os, json
 
@@ -29,7 +30,7 @@ while _RR != _os_anchor.path.dirname(_RR) and not _os_anchor.path.exists(_os_anc
     _RR = _os_anchor.path.dirname(_RR)
 A = _RR
 ADIR = os.path.join(A, "b2/paper/analysis_n52_2026-05-29")
-HLD = [os.path.join(A, "data/raw/holder_lists"), "/Users/zach/b2-governance-data/data/raw/holder_lists"]
+HLD = [os.path.join(A, "data/raw/holder_lists")]
 FRAME = os.path.join(A, "data/processed/regression_data_april2026.csv")
 EXCL = os.path.join(ADIR, "new12_unified_exclusions_2026-05-29.csv")
 RETV = os.path.join(ADIR, "new12_retention_vector_2026-05-29.csv")
@@ -110,6 +111,13 @@ def recompute(tok):
             "insider_count": len(ins), "insider_count_frac": round(icf, 4), "insider_balance_frac": round(ibf, 4)}
 
 
+def missing_exclusions():
+    """The addresses of TIGHTEN that the exclusion file does not name for their token. One marker of a finished run says
+    nothing about the single addresses."""
+    have = {(r["token"].strip().upper(), r["address"].strip().lower()) for r in csv.DictReader(open(EXCL))}
+    return [(tok, a, cls, label) for tok, addrs in TIGHTEN.items() for a, cls, label in addrs if (tok, a.lower()) not in have]
+
+
 def main():
     rc = {t: recompute(t) for t in TIGHTEN}
     json.dump(rc, open(os.path.join(os.path.dirname(EXCL), "nansen_reclass_2026-05-29", "staking_audit",
@@ -133,15 +141,13 @@ def main():
         buf = io.StringIO(); csv.writer(buf, lineterminator="").writerow(f); lines[i] = buf.getvalue()
     open(FRAME, "w", newline="").write("\n".join(lines))
 
-    # ---- 2. EXCLUSIONS: append tighten rows (idempotent guard) ----
-    existing = open(EXCL).read()
-    if "a3_pca_tighten_2026-05-30" not in existing:
-        open(EXCL + ".pre_a3_tighten", "w").write(existing)
+    # ---- 2. EXCLUSIONS: append the tighten rows that the file does not have, address by address ----
+    missing = missing_exclusions()
+    if missing:
+        open(EXCL + ".pre_a3_tighten", "w").write(open(EXCL).read())
         with open(EXCL, "a", newline="") as fh:
-            w = csv.writer(fh)
-            for tok, addrs in TIGHTEN.items():
-                for a, cls, label in addrs:
-                    w.writerow([tok, a, cls, label, "a3_pca_tighten_2026-05-30"])
+            csv.writer(fh, lineterminator="\n").writerows([tok, a, cls, label, "a3_pca_tighten_2026-05-30"] for tok, a, cls, label in missing)
+    print(f"[exclusions] {len(missing)} of {sum(len(v) for v in TIGHTEN.values())} addresses added")
 
     # ---- 3. RETENTION VECTOR: update the 5 rows ----
     rv = list(csv.DictReader(open(RETV)))

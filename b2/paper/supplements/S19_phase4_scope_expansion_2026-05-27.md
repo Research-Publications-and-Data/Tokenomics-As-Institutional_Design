@@ -32,12 +32,12 @@ Scan top-1000 holder lists of all 40 existing protocols in `data/raw/holder_list
 
 ### Findings
 
-**Total: 89 cross-protocol CEX hot wallet hits across 21 existing protocols.**
+**Total: 68 cross-protocol hits of the five wallets across 20 existing protocols.** (The file has 89 rows: 70 of the five new wallets, two of them for Maple's second token name, and 19 of four wallets that were known before.)
 
 | CEX hot wallet | Protocols affected | Notable highest-share appearances |
 |---|---:|---|
-| Bitpanda 18 | 20 | Spans ARB, ATH, AXL, BAL, COMP, CRV, ENS, ETHFI, GMX, GRT, GTC, IOTX, LDO, MPL_SYRUP, OP, +5 |
-| Bitvavo Hot Wallet | 17 | AAVE, ARB, ATH, AXL, COMP, CRV, ENS, ETHFI, GMX, GRT, GTC, LDO, MPL_SYRUP, RPL, SYRUP, +2 |
+| Bitpanda 18 | 19 | Spans ARB, ATH, AXL, BAL, COMP, CRV, ENS, ETHFI, GMX, GRT, GTC, IOTX, LDO, MPL_SYRUP, OP, +4 |
+| Bitvavo Hot Wallet | 16 | AAVE, ARB, ATH, AXL, COMP, CRV, ENS, ETHFI, GMX, GRT, GTC, LDO, MPL_SYRUP, RPL, SYRUP, +2 |
 | Crypto.com 22 | 14 | AAVE, ATH, AXL, COMP, CRV, ENS, ETHFI, GRT, GTC, LDO, POL, RPL, UNI, ZRO |
 | Bitvavo | 12 | AAVE, ATH, AXL, COMP, CRV, ENS, ETHFI, LDO, POL, RPL, UNI, ZRO |
 | Luno Wallet | 7 | AAVE, CRV, ENS, GRT, LDO, UNI, ZRO |
@@ -61,9 +61,9 @@ Per S12 sensitivity-threshold convention (|HHI shift| > 0.0005), 8 protocols hav
 
 ### CONFIRMED scope across the sweep
 
-The hit rates suggest the 5 newly-confirmed CEX hot wallets are SYSTEMIC across mature DeFi protocols (Bitpanda 18 alone in 20 of 40 = 50%). This is consistent with the cross-protocol CEX-custody pattern documented as Finding C in S18 audit addendum: mature DeFi tokens are listed on a small set of CEXs that collectively custody a substantial fraction of top-1000 supply across protocols.
+The hit rates suggest the 5 newly-confirmed CEX hot wallets are SYSTEMIC across mature DeFi protocols (Bitpanda 18 alone in 19 of 40 = 48%). This is consistent with the cross-protocol CEX-custody pattern documented as Finding C in S18 audit addendum: mature DeFi tokens are listed on a small set of CEXs that collectively custody a substantial fraction of top-1000 supply across protocols.
 
-**Implication for B2 §4.5.5:** the cross-protocol custody concentration is structurally amplified when measured at CEX-level rather than per-protocol-CEX-wallet level. The 5 newly-confirmed CEX hot wallets aggregate to approximately 5-15% of additional cross-protocol custody depending on protocol; sister to PGov + Tane + Arana voting-side cluster but at the custody-axis.
+**Implication for B2 §4.5.5:** the cross-protocol custody concentration is structurally amplified when measured at CEX-level rather than per-protocol-CEX-wallet level. The 5 newly-confirmed CEX hot wallets together hold at most 2.2% of a protocol's top-1000 balance (The Graph; then Curve 2.1% and Gitcoin 1.9%); sister to PGov + Tane + Arana voting-side cluster but at the custody-axis.
 
 ### Output artifacts
 
@@ -85,7 +85,7 @@ The Polkadot governance architecture's actual concentration axis is the **valida
 `https://polkadot.api.subscan.io/api/scan/staking/validators` with `X-API-Key` header.
 
 - Pulled 3,000 records across 10 pages of 100 → after deduplication by stash address: **N=600 unique validators**.
-- Total bonded across all validators: **4,185,098,492 DOT** (~$5.3B at $1.27/DOT; or $20B+ at typical $5/DOT pricing).
+- Total bonded across all validators: **837,019,698 DOT** (~$1.06B at $1.27/DOT; or $4.2B at typical $5/DOT pricing).
 
 ### Concentration measurements
 
@@ -95,8 +95,10 @@ The Polkadot governance architecture's actual concentration axis is the **valida
 | top1_pct (largest validator) | 0.248% |
 | top5_pct | 1.240% |
 | top10_pct | 2.480% |
-| Operator-level HHI (by validator-slot count) | 0.002378 |
-| Operator-level HHI (by total bonded stake) | 0.003153 |
+| Operator-level HHI, names on the chain alone (by validator-slot count) | 0.002378 |
+| Operator-level HHI, names on the chain alone (by total bonded stake) | 0.003153 |
+| Operator-level HHI, with Polkawatch's operator list (by slot; by stake) | 0.0073; 0.0079 |
+| Operator-level HHI, with the names of all five attribution methods (by slot; by stake) | 0.0087; 0.0102 |
 | Number of unique validators | 600 |
 | Number of unique operators (deduplicated by display name) | ~570 |
 
@@ -104,7 +106,7 @@ The Polkadot governance architecture's actual concentration axis is the **valida
 
 **Finding F.1: Polkadot NPoS deliberately flattens validator-stake distribution.** Phragmen-based NPoS election algorithm equalizes stake across active validators to maximize fairness; stake-level HHI of 0.001692 is approximately 10x lower than any DeFi or DePIN protocol in B2's current N=40 sample.
 
-**Finding F.2: CEX-validator concentration at operator level.** Binance operator controls 15 of 600 validator slots (2.50%) and 3.72% of total bonded stake — the largest single-operator concentration in the validator set. Smaller CEX operators: Figment (7 slots; 1.36% of stake), RockX Polkadot (2 slots), ChainSafe Polkadot Validator (2 slots).
+**Finding F.2: CEX-validator concentration at operator level.** The largest single operator is pos.dog with 35 of 600 validator slots (5.83%) and 6.14% of total bonded stake. Binance controls 15 slots (2.50%) and 3.72%, the largest CEX share, followed by P2P.ORG (19 slots, 3.34%) and Blockdaemon (16 slots, 2.81%). By the names on the chain alone, Binance comes first, because pos.dog's validators carry no such name. Smaller CEX operators: Figment (7 slots; 1.36% of stake), RockX Polkadot (2 slots), ChainSafe Polkadot Validator (2 slots).
 
 **Finding F.3: Methodology-innovation case (HALT-4.1).** DOT's validator-stake distribution is not directly comparable to EVM top-1000 token-holder HHI used in B2 §3.7. Inclusion in the regression sample requires §3.8 typology extension to address:
 
@@ -175,7 +177,7 @@ Populate the 4 regression rows with the HHI + Gini + top-N + maturity_years + to
 
 | Item | Status | Artifacts |
 |---|---|---|
-| Universal CEX-sweep (5 hot wallets × N=40) | SHIPPED | universal_cex_sweep_phase4_new_2026-05-27.csv (89 hits); phase4_exclusions_log_extension_2026-05-27.csv (70 rows for universal sweep) |
+| Universal CEX-sweep (5 hot wallets × N=40) | SHIPPED | universal_cex_sweep_phase4_new_2026-05-27.csv (89 rows, 68 hits of the five wallets); phase4_exclusions_log_extension_2026-05-27.csv (70 rows for universal sweep) |
 | DOT staking-concentration analysis | SHIPPED (methodology-innovation HALT) | dot_holders.json; dot_validators.json; dot_alternatives.py |
 | TAO holder pull | DELEGATED to parallel session | (none this cycle) |
 | FXS / SNX / GNO / DOT regression rows | SHIPPED (regression_ready=False) | phase4_minibatch_regression_rows_2026-05-27.csv (4 rows) |

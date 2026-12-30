@@ -66,6 +66,8 @@ def table6b():
     rows = {r["symbol"]: r for r in csv.DictReader(open(os.path.join(HERE, "voting_hhi_full_history_2026-05-28.csv")))}
     print("=" * 78)
     print("TABLE 6b: full-history pooled voting HHI vs 12-month (same surface)")
+    print("(first publication: twelve rows, among them delegate registers set beside ballots. The article's next version compares nine rows,")
+    print(" each with the full history of its own venue: Spearman rho 0.77, mean absolute change 0.050. Those histories are not in this package.)")
     print("=" * 78)
     print(f"  {'protocol':10} {'surface':15} {'12mo':>8} {'full-hist':>10} {'delta':>8}  class")
     twelve, full = [], []
@@ -90,6 +92,7 @@ def table6b():
 def trajectory():
     print("\n" + "=" * 78)
     print("SECTION 4.5.4.2: per-period voting-HHI trajectories")
+    print("(Algorand: Period 14 ends on March 31, 2025, Period 15 runs from June 30 to July 15, 2025. Helium: incomplete records of the first publication, without the votes cast through proxies)")
     print("=" * 78)
     algo = [r["hhi_commitment_weight"] for r in json.load(open(os.path.join(HERE, "ALGO_voting_hhi_series.json")))["per_period_hhi_series"]]
     geod = [r["hhi"] for r in json.load(open(os.path.join(HERE, "GEOD_voting_hhi_series.json")))["per_proposal_hhi_series"]]

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Merge the 6 new protocols into clone-A regression_data at N=52.
+The rows are in the dataset since 2026-05-29. Where they are, the program computes them again, compares them with the dataset,
+changes nothing, and ends with exit code 1 when a value differs.
 Backs up first. Verified HHIs (this cycle). FXS/SNX/GNO from S18 phase4 rows;
 ALGO from holding-HHI json; DOT new holder-HHI row (0.0052, NOT the validator-set row);
 TAO new principal-excluded row (0.0075). All measurement_type=governance_token so the
@@ -21,11 +23,12 @@ def hhi_topN(bals):
     return (sum((b/tot)**2 for b in bals), tot,
             s[0]/tot*100, sum(s[:5])/tot*100, sum(s[:10])/tot*100)
 
+rows = list(csv.DictReader(open(CSV)))
+MERGED = {"Frax Finance", "Synthetix", "Gnosis", "Algorand", "Polkadot", "Bittensor"} <= {r["protocol"] for r in rows}
 # --- backup ---
-if not os.path.exists(BAK):
+if not MERGED and not os.path.exists(BAK):
     shutil.copy2(CSV, BAK)
     print(f"backup -> {BAK}")
-rows = list(csv.DictReader(open(CSV)))
 header = list(rows[0].keys())
 existing = {r["protocol"] for r in rows}
 print(f"clone-A before merge: {len(rows)} rows")
@@ -63,7 +66,7 @@ new_rows.append(r)
 
 # 3) DOT new holder-HHI row (0.0052 primary; NOT the validator-set 0.0017 row)
 dot_excl = {x["address"] for x in csv.DictReader(open(
-    f"/Users/zach/Tokenization_Systems_Website/research_content/papers/B2_governance_concentration/exhibits/dot_holder_hhi/dot_pca_exclusions_2026-05-27.csv"))}
+    f"{DATA}/b2/paper/exhibits/dot_holder_hhi/dot_pca_exclusions_2026-05-27.csv"))}
 dot_h = list(csv.DictReader(open(f"{DATA}/data/raw/holder_lists/DOT_holders.csv")))
 dot_kept = [float(x["balance"]) for x in dot_h if x["address"] not in dot_excl]
 _, _, d1, d5, d10 = hhi_topN(dot_kept)
@@ -95,6 +98,17 @@ r.update({
     "notes": "N=52 expansion (L1); principal-excluded holder-HHI 0.0075 (6 registry CEX/bridge excluded, 12.6% top-1000) / 0.014 raw. Opentensor-foundation + subnet-staking long-tail deferred (Substrate CEX-attribution gap). category L1 primary; TAO-as-DePIN sensitivity reported. covariates absent -> not regression-ready",
 })
 new_rows.append(r)
+
+if MERGED:
+    stored, off = {r["protocol"]: r for r in rows}, 0
+    dot_hhi, tao_hhi = hhi_topN(dot_kept)[0], hhi_topN(tao_kept)[0]
+    for r in new_rows:
+        for k in ("hhi", "top1_pct", "top5_pct", "top10_pct", "n_holders"):
+            if r[k] and abs(float(r[k]) - float(stored[r["protocol"]][k])) > 1e-6:
+                off += 1
+                print(f"DIFFERS {r['protocol']} {k}: computed {r[k]}, dataset {stored[r['protocol']][k]}")
+    print(f"already merged: {len(new_rows)} rows compared, {off} values differ; HHI from the lists: DOT {dot_hhi:.6f}, TAO {tao_hhi:.6f}")
+    raise SystemExit(1 if off else 0)
 
 # --- guard: no dup protocols ---
 for r in new_rows:

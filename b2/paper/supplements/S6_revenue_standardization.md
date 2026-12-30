@@ -25,7 +25,7 @@ Subsidy ratio is associated with concentration only when Livepeer is included (P
 | Aave | $135.4M | $50.2M | **0.37x** | 0.020 |
 | Compound | $23.0M | $36.5M | **1.59x** | 0.027 |
 | Curve | $92.7M | $277.7M | **3.00x** | 0.171 |
-| Uniswap | ~$3.0M | $36.5M | **N/A** | 0.032 |
+| Uniswap | $10.6M (regression period) | $36.5M | **3.44x** | 0.032 |
 
 **Formula:** All values use `incentives / revenue` (incentives-over-revenue convention), allowing values > 1.0x
 for subsidy-dominant protocols (e.g., Livepeer 88.5x). Aave values sourced from regression_data_april2026.csv
@@ -36,8 +36,9 @@ regression-period values for internal consistency.
 Source: Token Terminal daily data, regression measurement period (Token Terminal live, April 2026 pull).
 
 **Uniswap note:** The fee switch has never been permanently activated. Protocol revenue is
-near-zero because all trading fees accrue to liquidity providers. The subsidy ratio is
-undefined (near-zero denominator) and Uniswap is excluded from subsidy ratio regressions.
+small against its fees because nearly all trading fees accrue to liquidity providers. The dataset has
+a subsidy ratio of 3.44 for Uniswap (Token Terminal), and the subsidy correlation and models count it
+(Supplementary File S8).
 
 **Mechanism:** Subsidized protocols attract mercenary capital seeking token rewards.
 This capital concentrates governance power without long-term alignment, driving the
@@ -47,7 +48,7 @@ positive correlation between subsidy ratio and HHI.
 
 ## Cross-Validation: Token Terminal vs DefiLlama
 
-Six of seven protocols pass the <20% threshold between sources.
+All seven protocols pass the <20% threshold between sources; Curve's difference is the largest.
 
 | Protocol | TT 30d fees | DL 30d fees | Delta | Status |
 |----------|-------------|-------------|-------|--------|
@@ -56,7 +57,7 @@ Six of seven protocols pass the <20% threshold between sources.
 | Aave | $42.6M | $46.1M | −7.5% | PASS |
 | MakerDAO | $42.8M | $46.7M | −8.2% | PASS |
 | Uniswap | $37.1M | $40.6M | −8.6% | PASS |
-| Curve | $4.6M | $4.0M | +12.6% | WARN |
+| Curve | $4.6M | $4.0M | +12.6% | PASS |
 | Compound | $1.6M | $1.5M | +6.6% | PASS |
 
 TT systematically runs 5–8% below DL for most protocols, reflecting different reporting
@@ -75,14 +76,12 @@ understates revenue by 27–35%.
 ```python
 import pandas as pd
 
-df = pd.read_csv("data/regression_data_april2026.csv")
+df = pd.read_csv("data/processed/regression_data_april2026.csv")
 
-# Subsidy ratio: incentives / revenue (incentives-over-revenue convention)
-# Protocols with revenue ≈ 0 (Uniswap) are excluded
-df["subsidy_ratio"] = df["incentives_annual_usd"] / df["revenue_annual_usd"]
-
-# Flag Uniswap (fee switch inactive, revenue ≈ 0)
-df.loc[df["token"] == "UNI", "subsidy_ratio"] = float("nan")
+# Subsidy ratio: incentives / revenue (incentives-over-revenue convention). The Token Terminal
+# value where it is positive, otherwise the on-chain value where that is positive (S8)
+ratio = df["subsidy_ratio"].where(df["subsidy_ratio"] > 0, df["subsidy_ratio_onchain"])
+ratio = ratio.where(ratio > 0)          # 23 protocols, Uniswap (3.44) among them
 ```
 
 For DePIN protocols without Token Terminal coverage, `subsidy_ratio` is derived from
@@ -102,10 +101,10 @@ The regression dataset (`regression_data_april2026.csv`) carries two subsidy fie
   directly from `emissions_onchain_usd` / `revenue_onchain_usd` fields.
 
 The subsidy multivariate analysis (Section 3.4 / 3.7) uses sub_TT first; falls
-back to sub_OC for protocols without TT coverage. All 23 protocols in the
-subsidy sample have non-null sub_TT and use the TT value. The sub_OC field is
-metadata (replicable from raw on-chain fields) and not used by the regression
-when TT is available.
+back to sub_OC for protocols without TT coverage. Of the 23 protocols in the
+subsidy sample, 17 have a positive sub_TT and use it; the other six (DIMO,
+Livepeer, Helium, GEODNET, Render, and Morpheus AI) take sub_OC, which is not
+used by the regression when TT is available.
 
 **Convention shift, 2026-05-19.** Prior to this date, the sub_OC field for
 Aethir and io.net was set to the TT value rather than computed from raw on-chain
@@ -166,7 +165,8 @@ methodology documentation is provided in the replication package.
 | HYPE | 780,000,000 | 0 | 0.001 | on-chain-direct (pre-cycle; Assistance Fund) |
 
 **Substantive impact on regression: none.** The subsidy multivariate uses
-sub_TT for all 23 protocols by default; sub_OC sensitivity (per
+sub_TT for the 17 protocols that have a positive one, among them all that this
+batch filled; sub_OC sensitivity (per
 `subsidy_multivariate_oc_sensitivity_2026-05-19.py`) gives Spec 4 subsidy
 p = 0.96 (essentially identical to TT-preferred p = 0.88). The DeFi-batch
 population brings rev_OC + emit_OC field replicability (so the field name is
@@ -240,7 +240,7 @@ Priority 5 per-protocol extraction was executed in this cycle of the multi-cycle
 
 | Protocol | rev_OC | emit_OC | sub_OC | sub_OC (prior value) | Source |
 |---|---:|---:|---:|---:|---|
-| DIMO | $7,667,598 | $2,570,643 | 0.335 | 0.33 (canonical) | Dune query 7541442 (TTM Q1 2026; full reconstruction) |
+| DIMO | $7,667,598 (superseded: $510,045 on May 24, 2026, of which others than the project paid $7,368) | $2,570,643 | 0.335 (5.04; 349 without what the project paid itself) | 0.33 (canonical) | Dune query 7541442 (TTM Q1 2026; full reconstruction) |
 | MOR | $8,815,669 | $14,361,440 | 1.63 | 1.54 (pre-cycle) | Dune query 7541457 (TTM Q1 2026; validates canonical) |
 | RENDER | $3,000,000 | $29,500,000 | 9.83 | 7.63 (canonical) | Foundation dashboard mined 2026-05-19 (BME emissions excluding bridge mints) |
 | HNT | $14,638,522 | $31,525,538 | 2.15 | 1.05 (34-month average) | Dune query 7541454 (TTM Q1 2026; MATERIAL CHANGE; different time window vs pre-cycle 34-month average) |

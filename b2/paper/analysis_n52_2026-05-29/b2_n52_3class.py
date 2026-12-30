@@ -3,8 +3,8 @@
 Kruskal-Wallis omnibus + Dunn post-hoc (Holm) across governance-token
 {DePIN, DeFi, L1} ; keeps the published balanced-30 binary as of-record.
 Read-only; writes nothing to canonical state.
-Verified inputs: DOT=0.0052 (primary; per dot_pca_refined.py README),
-GNO=0.042485 (S18 Safe-excluded primary), TAO=0.014 (raw, PCA pending; L1, non-headline).
+The six protocols that were added on 2026-05-29 are rows of the dataset since then. They are taken out of the base
+sample here and enter once, as NEW, with the dataset's values (DOT 0.0052, GNO 0.042485, TAO 0.007486).
 """
 import csv, numpy as np
 from scipy import stats
@@ -17,18 +17,18 @@ def fnum(x):
 
 # governance-token protocols by category, from clone A (the measurement-consistent class)
 G = {"DePIN": [], "DeFi": [], "L1_L2_Infra": [], "Social_Dead": []}
+NEW_NAMES = {"DeFi": ("Frax Finance", "Synthetix", "Gnosis"), "L1_L2_Infra": ("Polkadot", "Algorand", "Bittensor")}
 for r in rows:
     if r.get("measurement_type") != "governance_token":  # 6 holder phase6 stay out of the contrast
         continue
     c = r["category"]
-    if c in G:
+    if c in G and r["protocol"] not in NEW_NAMES.get(c, ()):
         G[c].append((r["protocol"], fnum(r["hhi"])))
 
 # new governance-token additions per the decided design
-NEW = {
-    "DeFi": [("Frax Finance", 0.032411), ("Synthetix", 0.017075), ("Gnosis", 0.042485)],
-    "L1_L2_Infra": [("Polkadot", 0.0052), ("Algorand", 0.059096), ("Bittensor", 0.014)],
-}
+HHI = {r["protocol"]: fnum(r["hhi"]) for r in rows}
+NEW = {c: [(p, HHI[p]) for p in names] for c, names in NEW_NAMES.items()}
+assert len(rows) == len(HHI) == 52 and [len(G[c]) for c in ("DePIN", "DeFi", "L1_L2_Infra")] == [15, 15, 8], "a protocol is missing or stands twice"
 
 def cohend(a, b):
     a, b = np.array(a), np.array(b); na, nb = len(a), len(b)
@@ -106,16 +106,16 @@ run("PRIMARY: DePIN15 / DeFi18 / L1-11 (TAO in L1; DOT=0.0052; GNO=0.0425; FIL/P
 
 # sensitivity: TAO -> DePIN
 run("SENS-A: TAO moved to DePIN (16) / DeFi18 / L1-10",
-    depin_full + [("Bittensor",0.014)], defi18,
-    G["L1_L2_Infra"] + [("Polkadot",0.0052),("Algorand",0.059096)])
+    depin_full + [("Bittensor",HHI["Bittensor"])], defi18,
+    G["L1_L2_Infra"] + [("Polkadot",HHI["Polkadot"]),("Algorand",HHI["Algorand"])])
 
 # sensitivity: FIL/POKT out
 run("SENS-B: FIL/POKT excluded from DePIN (13) / DeFi18 / L1-11",
     depin_xfp, defi18, l1_11)
 
 # sensitivity: DOT=0.0093, GNO=0.0769
-defi18_hi = G["DeFi"] + [("Frax",0.032411),("Synthetix",0.017075),("Gnosis",0.076863)]
-l1_11_hi  = G["L1_L2_Infra"] + [("Polkadot",0.0093),("Algorand",0.059096),("Bittensor",0.014)]
+defi18_hi = G["DeFi"] + [("Frax",HHI["Frax Finance"]),("Synthetix",HHI["Synthetix"]),("Gnosis",0.076863)]
+l1_11_hi  = G["L1_L2_Infra"] + [("Polkadot",0.0093),("Algorand",HHI["Algorand"]),("Bittensor",HHI["Bittensor"])]
 run("SENS-C: DOT=0.0093 (Class5-rejected) + GNO=0.0769 (Safe kept)",
     depin_full, defi18_hi, l1_11_hi)
 

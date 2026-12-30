@@ -1,5 +1,7 @@
 # HALT-B verification: DIMO Path B canonical methodology (DEC-194; 2026-05-24)
 
+**Note (December 30, 2026).** The value that this file tests, 5.04, counts what the project paid itself. With payments from outside the project alone DIMO's ratio is 349 (`CODEBOOK.md`, revenue_onchain_usd).
+
 **Cycle:** B2 R3-prep arc Phase A Tier 3 replication-clone cascade per workflow commit `77d1ff5e` (DEC-194 codification) + sibling workflow commit `999ab3a5` (LFU memo + methodology MDs).
 
 **Test:** Spec 4 multivariate regression (HHI ~ subsidy_ratio + DePIN_dummy; excluding Livepeer outlier) with DIMO sub_OC = 5.04 (Path B canonical; supersedes cycle 3 sub_OC = 0.335 dead-burn methodology).

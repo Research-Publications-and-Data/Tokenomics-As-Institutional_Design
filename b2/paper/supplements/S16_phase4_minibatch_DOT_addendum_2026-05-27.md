@@ -23,7 +23,7 @@ Two reportable values bracket methodology completeness, depending on whether the
 | Metric | Refined baseline (Classes 2+3) | Primary (with Class 5 Binance cluster) |
 |---|---:|---:|
 | Total AssetHub holders | 1,781,108 | 1,781,108 |
-| Top-1000 captured | 1,418,857,215 DOT (~92% of supply) | 1,418,857,215 DOT |
+| Top-1000 captured | 1,418,857,215 DOT (84% of supply) | 1,418,857,215 DOT |
 | Raw holder-HHI (no exclusion) | 0.0090 | 0.0090 |
 | **Post-PCA-exclusion holder-HHI** | **0.0093** | **0.0052** |
 | PCAs identified | 10 (5 Class 2 + 5 Class 3) | 13 (5 Class 2 + 5 Class 3 + 3 Class 5) |
@@ -73,7 +73,7 @@ Class 3 (staking-aggregation) classification extends to Substrate-native institu
 | 4 | `13vg3Mrxm3GL...` | 16,956,385 | Binance hot wallet | Governance-forum testimony (SubSquare hydration forum, user zengsw, 2025) plus on-chain extrinsic `0x51bc6c...` (block 8156083) verifying a `balances.transfer_keep_alive` from this address matching the narrative (5-minute auto-rotation; exact-amount test transfer 1.355049 DOT) |
 | 8 | `12YfMjjeRPVH...` | 14,000,258 | Binance staking position | 100 percent bonded; 2 extrinsics; only inbound DOT ever was 4M from the cluster cold wallet (rank 1) |
 
-**Total Binance cluster: 125,059,802 DOT (~9.2 percent of top-1000 supply).** The cluster was surfaced by outflow-graph analysis combined with cold/hot/staking activity-pattern triangulation: the three addresses converge on a single custodian architecture (cold storage rank 1, hot wallet rank 4, staking position rank 8), confirmed by governance-forum ground-truth and independent on-chain extrinsic verification. The Class 5 classification follows the Section 3.8 typology.
+**Total Binance cluster: 125,059,802 DOT (8.8 percent of the balance of the 1,000 listed accounts).** The cluster was surfaced by outflow-graph analysis combined with cold/hot/staking activity-pattern triangulation: the three addresses converge on a single custodian architecture (cold storage rank 1, hot wallet rank 4, staking position rank 8), confirmed by governance-forum ground-truth and independent on-chain extrinsic verification. The Class 5 classification follows the Section 3.8 typology.
 
 ### Class 1 and Class 4 in top-1000
 

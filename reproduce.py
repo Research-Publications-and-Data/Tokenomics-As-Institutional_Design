@@ -7,29 +7,40 @@ B2 governance-concentration: ONE-COMMAND REPRODUCTION of the headline regression
 Regenerates, from persisted raw + re-fetched + documented inputs (no /tmp dependency,
 no live-API calls), the paper's HEADLINE numbers:
 
-  - post-exclusion holder-HHI per protocol (raw top-1000 holder lists + the unified
-    PCA-exclusion set), with the column-bug fix and the corrected ENA / WLFI exclusions
+  - post-exclusion holder-HHI per protocol (raw top-1000 holder lists + the committed
+    exclusion sets, analysis/holder_hhi.py): 50 of the 52 rows from their lists, ALGO and HYPE
+    from the files that hold their values. Every later stage that needs a protocol's HHI takes
+    the computed one
   - the RETENTION-spec powered model (the elected PRIMARY): log-HHI ~ sector +
-    insider-retention + revenue-intensity (N=49, HC3 robust SE)
+    insider-retention + revenue-intensity (N=50, HC3 robust SE), and the same model under the
+    five other insider vectors of the package
   - the MATURITY-spec powered model (the robustness anchor / documented fallback):
     log-HHI ~ sector + revenue-intensity + maturity (N=50, HC3 robust SE)
   - the insider-retention de-tautology (original sample), reporting BOTH the Spearman rho
-    and the OLS p, both confirming the paper's original rho ~ 0.48
+    and the OLS p, from the committed table insider_analysis_results_v3.csv
   - the control null-sweep (revenue-intensity / maturity / retention all n.s.)
   - the sector HHI distribution and the of-record DePIN-vs-DeFi contrast (DEC-209): the
     voter-inclusive staking pass-through headline (Cohen's d = 0.65, Mann-Whitney p = 0.028),
-    the uniform-exclusion robustness check (d = 0.75), and the inflated complete-CEX d = 1.05
+    the uniform-exclusion robustness check (d = 0.75), and the inflated complete-CEX d = 1.05.
+    The complete-CEX treatment uses the computed HHIs. The other two read the committed vectors,
+    because the addresses that they leave out rest on a provider's labels that this package may
+    not carry (sector_contrast_hhi_vectors_2026-06-02.csv)
 
-Outputs a results file (reproduce_results_2026-05-29.json) and prints a reconciliation
-table against the VERIFIED_NUMBERS document
-(b2/paper/analysis_n52_2026-05-29/b2_explanatory_model_VERIFIED_NUMBERS_2026-05-29.md).
+Compares every result with b2/paper/analysis_n52_2026-05-29/reference_values.json, the one file
+that holds the reference values and their tolerances, writes reproduce_results_2026-05-29.json,
+and ends with exit code 1 when a value differs. The closing sentences are made from the computed
+values.
 
 INPUTS (all persisted; none in /tmp):
   data/raw/holder_lists/<TOK>_holders.csv                 raw top-1000 holder lists
+  data/processed/exclusions_log.csv                       exclusion sets, see analysis/holder_hhi.py
   b2/paper/analysis_n52_2026-05-29/
-      new12_unified_exclusions_2026-05-29.csv             unified PCA-exclusion set (new cohort)
+      new12_unified_exclusions_2026-05-29.csv
+      b2_pca_exclusions_consolidated_2026-05-29.csv
       new12_retention_vector_2026-05-29.csv               re-fetched new-12 insider retention
-  data/processed/exclusions_log.csv                       original-cohort PCA exclusions
+      nansen_reclass_2026-05-29/insider_retention_vector_v4_*.csv   the later insider vectors
+      sector_contrast_hhi_vectors_2026-06-02.csv          the three staking treatments
+      reference_values.json                               the reference values
   data/processed/regression_data_april2026.csv            documented frame (HHI + covariates)
   data/processed/insider_analysis_results_v3.csv          original-sample retention + de-tautology
 
@@ -38,23 +49,21 @@ CODEBOOK NOTES (re-use hazards documented so a replicator does not hit them):
     `_top10` column in insider_analysis_results_v3.csv is buggy for insider_count=0 rows
     (it does not equal full_hhi though it must, e.g. BAL/IO/ARB); using it gives a spurious
     rho ~ 0.27. The `_approx` column is correct (insider=0 -> equals full_hhi).
-  * Sibling holder lists: some raw holder lists live in the sibling data clone
-    (/Users/zach/b2-governance-data/data/raw/holder_lists); this script reads from both.
   * Covariates (revenue / FDV / maturity) are SOURCED documented inputs (Token Terminal /
     DefiLlama / on-chain), read as-is; the script does not re-call live APIs.
 """
-import csv, json, math, os
+import csv, json, math, os, sys
 import numpy as np
 import scipy.stats as ss
 
 A = os.path.dirname(os.path.abspath(__file__))
-B = "/Users/zach/b2-governance-data"
+sys.path.insert(0, os.path.join(A, "analysis"))
+import holder_hhi
 ADIR = os.path.join(A, "b2/paper/analysis_n52_2026-05-29")
 VDIR = os.path.join(ADIR, "nansen_reclass_2026-05-29")  # A1: v4_traced insider vector of record
-HL_DIRS = [os.path.join(A, "data/raw/holder_lists"), os.path.join(B, "data/raw/holder_lists")]
+REFERENCE = os.path.join(ADIR, "reference_values.json")
 
 SEC = {"DePIN": "DePIN", "DeFi": "DeFi", "L1_L2_Infra": "L1"}
-NEW_COHORT = ["FXS", "SNX", "GNO", "WLFI", "ENA", "PUMP", "JTO", "BONK", "KMNO"]  # recompute-from-raw cohort
 results = {}
 
 
@@ -65,51 +74,32 @@ def f(x):
         return None
 
 
-def load_holders(tok):
-    for d in HL_DIRS:
-        p = os.path.join(d, f"{tok}_holders.csv")
-        if os.path.exists(p):
-            return list(csv.DictReader(open(p)))
-    return None
-
-
 # ============================================================== STAGE 1-3
-# Recompute new-cohort post-exclusion HHI from raw holder lists + the unified exclusion set,
-# and verify against the documented frame. Demonstrates "reproducible by construction".
+# The post-exclusion HHI of every protocol from the raw holder lists and the exclusion sets, beside the published dataset.
 def stage_hhi():
-    excl = {}
-    for r in csv.DictReader(open(os.path.join(ADIR, "new12_unified_exclusions_2026-05-29.csv"))):
-        excl.setdefault(r["token"].upper(), set()).add(r["address"].strip().lower())
-    doc = {r["token"]: f(r.get("hhi")) for r in csv.DictReader(open(os.path.join(A, "data/processed/regression_data_april2026.csv")))}
     print("=" * 70)
-    print("STAGE 1-3: post-exclusion HHI recomputed from raw holder lists + unified PCA exclusions")
+    print("STAGE 1-3: post-exclusion HHI recomputed from raw holder lists + committed exclusion sets")
     print("=" * 70)
-    print(f"  {'token':6}{'recomputed_HHI':>16}{'documented_HHI':>16}{'match':>9}")
+    print(f"  {'token':10}{'recomputed_HHI':>16}{'documented_HHI':>16}{'match':>8}")
+    rows = holder_hhi.all_protocols()
     out = {}
-    n_match = 0
-    for tok in NEW_COHORT:
-        rows = load_holders(tok)
-        if not rows:
-            print(f"  {tok:6}{'NO RAW LIST':>16}")
-            continue
-        ex = excl.get(tok, set())
-        bals = [float(r["balance"]) for r in rows if r["address"].strip().lower() not in ex]
-        tot = sum(bals)
-        hhi = sum((b / tot) ** 2 for b in bals)
-        dv = doc.get(tok)
-        match = dv is not None and abs(hhi - dv) < 1e-4
-        n_match += int(match)
-        out[tok] = {"recomputed": round(hhi, 6), "documented": dv, "match": match,
-                    "n_excluded": len(ex), "n_survivors": len(bals)}
-        print(f"  {tok:6}{hhi:>16.6f}{(dv if dv is not None else float('nan')):>16.6f}{('OK' if match else 'DIFF'):>9}")
-    print(f"  --> {n_match}/{len(NEW_COHORT)} new-cohort HHIs reproduce from raw to 1e-4 "
-          f"(column-bug-free; corrected ENA/WLFI in the unified set)")
+    for tok, m in rows.items():
+        match = abs(m["hhi"] - m["published"]) < 1e-4
+        out[tok] = {"recomputed": round(m["hhi"], 6), "documented": m["published"], "match": match, "source": m["source"]}
+        if m["source"] == "list":
+            out[tok].update(n_excluded=m["n_excluded"], n_survivors=m["n_holders"])
+        print(f"  {tok:10}{m['hhi']:>16.6f}{m['published']:>16.6f}{('OK' if match else 'DIFF'):>8}"
+              + ("" if m["source"] == "list" else f"   not from a list: {m['source']}"))
+    from_list = [t for t in out if out[t]["source"] == "list"]
+    n_match = sum(out[t]["match"] for t in from_list)
+    print(f"  --> {n_match} of {len(from_list)} HHIs with a committed list reproduce to 1e-4; {len(out) - len(from_list)} of {len(out)} rows have no such list")
     results["stage_hhi"] = out
-    return out
+    results["hhi_from_lists"] = {"rows": len(out), "from_a_list": len(from_list), "matching": n_match}
+    return {t: m["hhi"] for t, m in rows.items()}
 
 
 # ============================================================== retention assembly + models
-def load_frame_and_retention():
+def load_frame_and_retention(computed):
     v3 = {r["token"]: f(r.get("insider_count_frac")) for r in csv.DictReader(open(os.path.join(A, "data/processed/insider_analysis_results_v3.csv")))}
     v3 = {k: v for k, v in v3.items() if v is not None}
     new12 = {r["token"]: f(r["insider_count_frac"]) for r in csv.DictReader(open(os.path.join(ADIR, "new12_retention_vector_2026-05-29.csv")))}
@@ -123,7 +113,7 @@ def load_frame_and_retention():
     for r in csv.DictReader(open(os.path.join(A, "data/processed/regression_data_april2026.csv"))):
         if r.get("category") not in SEC:
             continue
-        hhi = f(r["hhi"]); rev = f(r.get("revenue_annual_usd"))
+        hhi = computed[r["token"]]; rev = f(r.get("revenue_annual_usd"))
         fdv = f(r.get("fdv_usd")) or f(r.get("market_cap_usd")); mat = f(r.get("maturity_years"))
         if None in (hhi, rev, fdv, mat) or fdv <= 0:
             continue
@@ -131,6 +121,7 @@ def load_frame_and_retention():
              "ri": math.log10(rev / fdv + 1e-7), "mat": mat}
         base = new12.get(r["token"], v3.get(r["token"]))
         d["ret"] = v4trc.get(r["token"], base)  # v4_traced of record; None -> drops in retention-spec
+        d["base"] = base
         frame.append(d)
     return frame, v3, new12
 
@@ -184,6 +175,34 @@ def stage_models(frame):
                                  "obs_per_pred": round(len(Dr) / 4, 1), "sectors": secs, "dropped": dropped}
 
 
+def stage_insider_vectors(frame):
+    """The retention-spec model under every insider vector of the package. "reviewed, reliable matches only" keeps the
+    baseline value where fewer than seven of a token's ten holders were found under the later labels."""
+    def vec(name):
+        return {r["token"]: r for r in csv.DictReader(open(os.path.join(VDIR, name)))}
+    kw = vec("insider_retention_vector_v4_nansen_2026-05-29.csv")
+    rev = vec("insider_retention_vector_v4_reviewed_2026-05-29.csv")
+    vectors = {
+        "baseline (v3 and new12)": {},
+        "v4 keyword rule": kw,
+        "v4 reviewed": rev,
+        "v4 reviewed, reliable matches only": {t: r for t, r in rev.items() if int(kw[t]["n_matched_in_nansen"] if t in kw else 10) >= 7},
+        "v4 resolved": vec("insider_retention_vector_v4_resolved_2026-05-30.csv"),
+        "v4 traced (of record)": vec("insider_retention_vector_v4_traced_2026-05-30.csv"),
+    }
+    print("\n  DePIN coefficient of the retention-spec under each insider vector:")
+    out = {}
+    for name, v in vectors.items():
+        D = [dict(d, ret=f(v[d["tok"]]["insider_count_frac"]) if d["tok"] in v else d["base"]) for d in frame]
+        D = [d for d in D if d["ret"] is not None]
+        b, _, p, _ = ols_hc3(D, [("sec", "DePIN"), ("sec", "L1"), "ri", "ret"])
+        out[name] = {"N": len(D), "depin_b": round(b[1], 4), "depin_p": round(p[1], 4), "retention_p": round(p[4], 4)}
+        print(f"    {name:36} N={len(D)}  b={b[1]:+.4f}  p={p[1]:.4f}   insider-retention p={p[4]:.4f}")
+    results["insider_vectors"] = out
+    results["insider_vectors_summary"] = {"n": len(out), "smallest_depin_b": min(x["depin_b"] for x in out.values()),
+                                          "largest_depin_p": max(x["depin_p"] for x in out.values())}
+
+
 # ============================================================== de-tautology
 def stage_detautology():
     print("\n" + "=" * 70)
@@ -211,14 +230,31 @@ def stage_detautology():
     se = np.sqrt(np.diag(cov)); p_ols = 2 * (1 - ss.t.cdf(abs(b[1] / se[1]), n - k))
     print(f"  retention vs NON-INSIDER-HHI (de-tautology, non_insider_hhi_approx):")
     print(f"    Spearman rho={rho_de:.3f} p={p_de:.4f} N={len(rn)}   |   OLS beta={b[1]:+.4f} p={p_ols:.4f}")
-    print(f"    => DE-TAUTOLOGY SURVIVES: retention is not a mechanical artifact of insiders being IN the HHI")
+    p_plain = ss.pearsonr(frn, nih)[1]
+    print(f"    OLS with plain errors p={p_plain:.4f}")
+    print("    => the association " + ("stays without the insiders' own balances (rho positive, p below 0.05)" if rho_de > 0 and p_de < 0.05 else "does NOT stay without the insiders' own balances"))
     results["de_tautology"] = {"full_hhi_rho": round(rho_full, 3), "full_hhi_p": round(p_full, 4), "full_N": len(rec),
                                "deTautology_spearman_rho": round(rho_de, 3), "deTautology_spearman_p": round(p_de, 4),
-                               "deTautology_ols_beta": round(b[1], 4), "deTautology_ols_p": round(p_ols, 4), "deTautology_N": len(rn)}
+                               "deTautology_ols_beta": round(b[1], 4), "deTautology_ols_p": round(p_ols, 4),
+                               "deTautology_ols_p_plain_errors": round(float(p_plain), 4), "deTautology_N": len(rn)}
+
+    # the same two checks with shares of the kept balance. For eight protocols the stored share is one of the whole saved list
+    # (analysis/insider_shares_of_the_kept_balance.py), which changes both the share and the HHI without the insiders
+    kept = {r["token"]: r for r in csv.DictReader(open(os.path.join(A, "data/processed/insider_shares_of_the_kept_balance.csv")))}
+    s = [r for r in v3 if f(r.get("insider_count_frac")) is not None and f(r.get("non_insider_hhi_approx")) is not None]
+    pick = lambda r, stored, own: f(kept[r["token"]][own]) if kept[r["token"]]["stored_share_is_of"] == "whole list" else f(r[stored])
+    count = [f(r["insider_count_frac"]) for r in s]
+    out = {}
+    for name, share, rest in (("stored", [f(r["insider_balance_frac"]) for r in s], [f(r["non_insider_hhi_approx"]) for r in s]),
+                              ("kept_balance", [pick(r, "insider_balance_frac", "insider_balance_frac_kept") for r in s], [pick(r, "non_insider_hhi_approx", "non_insider_hhi_kept") for r in s])):
+        a, b2 = ss.spearmanr(count, rest), ss.spearmanr(share, rest)
+        out[name] = {"count_rho": round(float(a[0]), 3), "count_p": round(float(a[1]), 4), "balance_rho": round(float(b2[0]), 3), "balance_p": round(float(b2[1]), 4), "N": len(s)}
+        print(f"    {'stored shares' if name == 'stored' else 'shares of the kept balance'}: by count rho={a[0]:.3f} p={a[1]:.4f}, by balance rho={b2[0]:.3f} p={b2[1]:.4f}, N={len(s)}")
+    results["de_tautology_by_share_basis"] = out
 
 
 # ============================================================== distribution + sector contrast
-def stage_distribution(frame):
+def stage_distribution(frame, computed):
     print("\n" + "=" * 70)
     print("STAGE 9: sector HHI distribution + DePIN-vs-DeFi contrast")
     print("=" * 70)
@@ -239,6 +275,13 @@ def stage_distribution(frame):
     vec_csv = os.path.join(ADIR, "sector_contrast_hhi_vectors_2026-06-02.csv")
     rows = {"DePIN": {}, "DeFi": {}}
     for r in csv.DictReader(open(vec_csv)):
+        # the complete-CEX treatment is the HHI after the committed exclusions: computed above. HYPE is the one row that
+        # the vector carries from another rebuild (package_note_hyperliquid_hhi_values.md)
+        if r["token"] not in holder_hhi.NOT_FROM_A_LIST:
+            if abs(float(r["hhi_inflated_completecex"]) - computed[r["token"]]) >= 1e-4:
+                print(f"    DIFF {r['token']}: vector {r['hhi_inflated_completecex']}, computed {computed[r['token']]:.6f}")
+                input_differences.append(f"{r['token']}: the committed vector and the holder list disagree")
+            r["hhi_inflated_completecex"] = computed[r["token"]]
         rows[r["sector"]][r["token"]] = r
     treatments = [
         ("hhi_passthrough", "HEADLINE  voter-inclusive staking pass-through"),
@@ -275,46 +318,55 @@ def stage_distribution(frame):
                                                            "n_depin": len(dep), "n_defi": len(defi)}
 
 
-# ============================================================== reconciliation vs VERIFIED_NUMBERS
-def reconcile():
+input_differences = []          # committed inputs that contradict each other; each one is a difference for the exit code
+
+
+# ============================================================== comparison with the reference values
+def reconcile(reference=REFERENCE):
+    """Compare the results with the reference file. Returns the number of values that differ."""
+    ref = json.load(open(reference))
     print("\n" + "=" * 70)
-    print("RECONCILIATION vs VERIFIED_NUMBERS (b2_explanatory_model_VERIFIED_NUMBERS_2026-05-29.md)")
+    print("COMPARISON with " + os.path.relpath(reference, A))
     print("=" * 70)
-    ms = results["maturity_spec"]; rs = results["retention_spec"]; dt = results["de_tautology"]
-    rows = [
-        ("maturity-spec DePIN p", f"{ms['depin_p']:.4f}", "0.0107", "EXACT" if abs(ms["depin_p"] - 0.0107) < 1e-3 else "CHECK"),
-        ("maturity-spec obs/pred", f"{ms['obs_per_pred']}", "12.5", "OK" if ms["obs_per_pred"] == 12.5 else "CHECK"),
-        ("retention-spec DePIN p", f"{rs['depin_p']:.4f}", "0.0050 (v4_traced; post-CEX-audit 2026-05-31)", "EXACT" if abs(rs["depin_p"] - 0.0050) < 1e-3 else "CHECK"),
-        ("retention-spec retention p", f"{rs['retention_p']:.4f}", "n.s. (channel-shift)", "n.s. -> channel-shift holds" if rs["retention_p"] > 0.10 else "CHECK"),
-        ("retention-spec obs/pred", f"{rs['obs_per_pred']}", "12.5", "OK" if rs["obs_per_pred"] == 12.5 else "CHECK"),
-        ("de-tautology Spearman rho", f"{dt['deTautology_spearman_rho']:.3f}", "0.544", "OK" if abs(dt["deTautology_spearman_rho"] - 0.544) < 5e-3 else "CHECK"),
-        ("de-tautology OLS p", f"{dt['deTautology_ols_p']:.4f}", "0.0028", "OK" if abs(dt["deTautology_ols_p"] - 0.0028) < 5e-3 else "CHECK"),
-        ("de-tautology full-HHI rho", f"{dt['full_hhi_rho']:.3f}", "0.441", "OK" if abs(dt["full_hhi_rho"] - 0.441) < 5e-3 else "CHECK"),
-    ]
-    print(f"  {'quantity':32}{'reproduced':>14}{'VERIFIED_NUMBERS':>20}   note")
-    for q, rep, vn, note in rows:
-        print(f"  {q:32}{rep:>14}{vn:>20}   {note}")
-    print("\n  HEADLINE NOTE (final version, post A1/A3/A6 + DEC-209): the retention-spec DePIN p reproduces at "
-          f"{rs['depin_p']:.4f} under the v4_traced classification of record (post-CEX-audit 2026-05-31; below the pre-audit 0.014-0.016 lock);")
-    print("  the maturity-spec anchor is 0.0107; the of-record sector-contrast headline is the voter-inclusive staking")
-    print("  pass-through Cohen's d=0.65 (Mann-Whitney p=0.028), with uniform-exclusion d=0.75 (p=0.020) as the robustness")
-    print("  check and the complete-CEX d=1.05 reframed as inflated (see STAGE 9 and DEC-209).")
-    print("  Finding holds in BOTH specs and across all six insider vectors (all < 0.02); insider-retention n.s. = channel-shift.")
+    print(f"  {'quantity':52}{'computed':>12}{'reference':>14}   note")
+    off = 0
+    for c in ref["values"]:
+        x = results
+        for k in c["path"]:
+            x = x[k]
+        ok = math.isfinite(x) and (x > c["above"] if "above" in c else abs(x - c["reference"]) <= c["tolerance"] + 1e-12)
+        off += not ok
+        shown = f"above {c['above']}" if "above" in c else str(c["reference"])
+        print(f"  {c['quantity']:52}{x:>12}{shown:>14}   {'OK' if ok else 'DIFFERS'}")
+    ms, rs, sc, iv = results["maturity_spec"], results["retention_spec"], results["sector_contrast_of_record"], results["insider_vectors_summary"]
+    both = ms["depin_b"] > 0 and rs["depin_b"] > 0 and max(ms["depin_p"], rs["depin_p"]) < 0.05
+    print(f"\n  DePIN coefficient: maturity-spec {ms['depin_b']:+.4f} (p={ms['depin_p']:.4f}), retention-spec {rs['depin_b']:+.4f} (p={rs['depin_p']:.4f}): "
+          + ("positive and below 0.05 in both" if both else "NOT positive and below 0.05 in both"))
+    print(f"  Under the {iv['n']} insider vectors: smallest coefficient {iv['smallest_depin_b']:+.4f}, largest p {iv['largest_depin_p']:.4f}")
+    print(f"  Insider-retention in the powered model: p={rs['retention_p']:.4f} ({'not significant' if rs['retention_p'] >= 0.05 else 'SIGNIFICANT'} at 0.05)")
+    h = sc["hhi_passthrough"]
+    print(f"  Sector contrast, headline treatment: Cohen's d={h['cohens_d']:+.3f}, Mann-Whitney p={h['mann_whitney_p']:.4f} ({'below' if h['mann_whitney_p'] < 0.05 else 'NOT below'} 0.05)")
+    return off
 
 
 def main():
     print("\nB2 governance-concentration reproduction pipeline (2026-05-29)\n")
-    stage_hhi()
-    frame, v3, new12 = load_frame_and_retention()
+    input_differences.clear()
+    computed = stage_hhi()
+    frame, v3, new12 = load_frame_and_retention(computed)
     stage_models(frame)
+    stage_insider_vectors(frame)
     stage_detautology()
-    stage_distribution(frame)
-    reconcile()
+    stage_distribution(frame, computed)
+    off = reconcile() + len(input_differences)
+    for d in input_differences:
+        print("  DIFFERS " + d)
     out = os.path.join(ADIR, "reproduce_results_2026-05-29.json")
     json.dump(results, open(out, "w"), indent=1)
     print(f"\n[written] {os.path.relpath(out, A)}")
-    print("[done] reproduction complete; no /tmp dependency, no live-API calls.\n")
+    print(f"[done] {off} value(s) differ from the reference file\n" if off else "[done] every value of the reference file comes back, and the committed vector of the sector contrast equals the holder lists; no /tmp dependency, no live-API calls. These are the values of the first publication\n")
+    return 1 if off else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

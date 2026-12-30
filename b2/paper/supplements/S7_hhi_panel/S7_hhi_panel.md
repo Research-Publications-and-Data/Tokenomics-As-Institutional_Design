@@ -7,11 +7,13 @@
 **Files in this supplement:**
 - `S7_hhi_panel.md` (this document)
 - `exhibit_k1_hhi_decay.png` (Exhibit S7, governance HHI trajectories)
-- `exhibit_k1_panel_full.csv` (replication data, 14 protocols × 8 quarters)
+- `exhibit_k1_panel_full.csv` (replication data, 14 series × 2 dates)
 
 ---
 
 **Note added 2026-11-06:** this supplement was written against the April 2026 40-protocol frame, so its references to the main paper's sample and result (Pearson r = 0.19, p = 0.25, N = 37) are to that frame. The of-record allocation null is Pearson r = 0.09, p = 0.55, N = 50 (Supplementary File S0, Section 1).
+
+**Corrected (December 30, 2026).** The data file holds two dates for each series, three and twenty-four months after the token generation event, and not eight quarters. Two of the fourteen series are MakerDAO's, counted from two starting dates. Two dates show whether the HHI is lower or higher at the end, and not how it got there, so nothing here can be called monotonic, and the words in Sections 4 and 6 are changed. The corrected version of the paper withdraws this panel, because of errors in its holder data.
 
 ## 1. Purpose
 
@@ -37,15 +39,15 @@ Quarter 0 (Q0) is defined as the calendar quarter containing each protocol's TGE
 
 ## 4. Findings
 
-Eleven of the fourteen protocols exhibit monotonic governance HHI decay across the observation window, indicating that concentration declines over time as initial token allocations distribute through secondary markets, vesting unlocks, and continued issuance.
+In twelve of the fourteen series the HHI is lower twenty-four months after the token generation event than three months after it. The data file counts eleven of them as decay and sets Curve apart. A lower value at the end is consistent with initial token allocations that distribute through secondary markets, vesting unlocks, and continued issuance.
 
-Three protocols deviate from the monotonic decay pattern, each for a mechanism-specific reason:
+Three protocols are set apart, each with a mechanism of its own:
 
-- **Curve (CRV)** uses a vote-escrow (veCRV) mechanism that locks tokens in exchange for boosted voting power. The lock-duration multiplier concentrates effective voting power among long-duration lockers, producing a non-monotonic trajectory in the holding-based HHI as the underlying CRV distribution and the veCRV claim distribution evolve on different schedules.
-- **Compound (COMP)** distributes tokens through a reservoir-drip mechanism that releases approximately 2,312 COMP per day to suppliers and borrowers proportional to interest accrued. The continuous distribution mechanism produces a slower decay trajectory than allocation-based protocols, with concentration declining steadily but not monotonically as drip rewards offset selling pressure unevenly across quarters.
-- **ENS (ENS)** distributes tokens through a one-time claim window for historical ENS users, after which no further claims occur. The claim-window structure produces a step-function in the holding distribution as new claimants enter the holder population, generating a non-monotonic HHI trajectory.
+- **Curve (CRV)** uses a vote-escrow (veCRV) mechanism that locks tokens in exchange for boosted voting power. The lock-duration multiplier concentrates effective voting power among long-duration lockers. Its holding HHI is lower at the second date (0.249 after 0.556).
+- **Compound (COMP)** distributes tokens through a reservoir-drip mechanism that releases approximately 2,312 COMP per day to suppliers and borrowers proportional to interest accrued. Its HHI is higher at the second date (0.049 after 0.033).
+- **ENS (ENS)** distributes tokens through a one-time claim window for historical ENS users, after which no further claims occur. Its HHI is higher at the second date (0.025 after 0.007).
 
-The eleven monotonic-decay protocols span multiple sectors (DePIN, DeFi, infrastructure) and multiple distribution mechanisms (airdrops, liquidity mining, public sale, hybrid). The shared trajectory pattern is consistent with the cross-sectional finding that initial allocation design does not predict steady-state concentration: protocols with very different launch allocations converge toward similar concentration levels through post-distribution market dynamics.
+The eleven protocols counted as decay span multiple sectors (DePIN, DeFi, infrastructure) and multiple distribution mechanisms (airdrops, liquidity mining, public sale, hybrid). The shared direction is consistent with the cross-sectional finding that initial allocation design does not predict steady-state concentration: protocols with very different launch allocations converge toward similar concentration levels through post-distribution market dynamics.
 
 ## 5. Caveats
 
@@ -68,12 +70,12 @@ The CSV file `exhibit_k1_panel_full.csv` contains the underlying data with the f
 | top10_share | Combined balance share of the top 10 holders |
 | n_holders | Total holder count for that protocol-quarter |
 
-The exhibit `exhibit_k1_hhi_decay.png` plots the fourteen HHI trajectories across the eight-quarter window, with the three non-monotonic protocols (Curve, Compound, ENS) highlighted in distinct colors.
+The exhibit `exhibit_k1_hhi_decay.png` plots the two dates of the fourteen series, with the three that are set apart (Curve, Compound, ENS) highlighted in distinct colors.
 
 Replication of the panel from raw on-chain data requires the Dune Analytics queries and Helius DAS API calls documented in Supplementary File S5 (Empirical Pipeline Specification) and Supplementary File S6 (Data Sources and Exclusion Methodology).
 
 ## 7. Cross-references in the main paper
 
-§4.9 Future Research describes longitudinal governance tracking as a research priority and references this supplementary file: "A companion panel analysis of quarterly HHI trajectories for 14 governance tokens (Supplementary File S7) documents that 11 of 14 protocols exhibit monotonic governance HHI decay over 24 months post-token-generation event, with vote-escrow (CRV), reservoir-drip (COMP), and claim-window (ENS) designs as exceptions; this longitudinal pattern is consistent with the cross-sectional allocation null reported in Section 3.4."
+§4.9 Future Research describes longitudinal governance tracking as a research priority and references this supplementary file: "A companion panel analysis of quarterly HHI trajectories for 14 governance tokens (Supplementary File S7) documents that 11 of 14 protocols exhibit monotonic governance HHI decay over 24 months post-token-generation event, with vote-escrow (CRV), reservoir-drip (COMP), and claim-window (ENS) designs as exceptions; this longitudinal pattern is consistent with the cross-sectional allocation null reported in Section 3.4." (The word "monotonic" in that sentence has no basis in the data, which hold two dates.)
 
 The longitudinal pattern complements the cross-sectional null (Pearson r = 0.19, p = 0.25, N = 37) by indicating that the absence of an allocation-concentration relationship in the cross-section is not an artifact of measurement at a single point in time. The same null relationship holds when concentration is observed across multiple quarters of post-launch evolution.

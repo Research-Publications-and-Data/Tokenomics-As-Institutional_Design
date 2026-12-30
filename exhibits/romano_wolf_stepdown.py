@@ -2,8 +2,8 @@
 
 A step-down Romano-Wolf family-wise correction with a reusable permutation core.
 
-Applies a family-wise correction across the four battery tests the paper reports, under a
-single coordinated protocol-permutation null that preserves cross-test dependence:
+Applies a family-wise correction across the four battery tests the paper reports, each
+calibrated against its own permutation null, with the random keys shared by the tests:
 
   allocation : Pearson(insider_pct, hhi)                  [of-record null, r approx 0.09, N approx 50]
   retention  : Spearman(insider_count_frac, full_hhi)     [of-record rho 0.44, p 0.005, N 39]
@@ -12,8 +12,10 @@ single coordinated protocol-permutation null that preserves cross-test dependenc
 
 Heterogeneous frames: retention uses the v3 frame's own
 `full_hhi` (exhibits/romano_wolf_frames/insider_analysis_results_v3.csv); the other
-three use the price-dataset `hhi`. A single per-draw protocol key u, shared across
-members, coordinates the permutation so a protocol moves consistently in every test.
+three use the price-dataset `hhi`. A per-draw protocol key u is shared across
+members and sorted inside the sample of each, so a protocol that is in several tests can
+receive the values of different protocols in them. romano_wolf_whole_rows.py permutes the
+protocols once per draw and keeps each one together.
 
 Step-down form: the p-value-based (Westfall-Young minP) realization of Romano-Wolf. Each
 member is calibrated against its OWN permutation null (a right-tail rank), so heterogeneous
@@ -172,6 +174,20 @@ def perm_stat(s, conc, cov, kind, order):
 
 
 # ===================== main =====================
+# adjusted p-value and decision of each member, as Supplementary File S26 prints them (variant A)
+REGISTERED = {"allocation": (0.5431, False), "retention": (0.0180, True), "subsidy": (0.0340, True), "sector": (0.0180, True)}
+
+
+def gate_on_registered(members, registered):
+    """The adjusted p-values and the decisions, not only the statistics behind them. A gate that leaves them out passes when a
+    changed input turns a decision (one changed Hyperliquid cell moved the sector member from 0.0513 to below 0.05 and every
+    other line of the gate still passed)."""
+    return {
+        'adjusted_p_as_registered': all(abs(members[k]['p_romano_wolf_minP'] - p) < 5e-4 for k, (p, _) in registered.items()),
+        'decisions_as_registered': all(members[k]['survives_fwer_0.05'] == d for k, (_, d) in registered.items()),
+    }
+
+
 def main():
     rng = np.random.default_rng(SEED)
     master = build_master()
@@ -227,6 +243,7 @@ def main():
     g['rw_le_holm'] = bool(np.all(rw <= hlm + 1e-9))
     g['rw_le_bonferroni'] = bool(np.all(rw <= bonf + 1e-9))
     g['rw_monotone'] = bool(np.all(np.diff(rw[np.argsort(p_obs)]) >= -1e-12))
+    g.update(gate_on_registered(out['members'], REGISTERED))
     g['ALL_PASS'] = all(g.values())
     out['acceptance_gate'] = g
 
@@ -240,7 +257,8 @@ def main():
     json.dump(out, open(HERE / "romano_wolf_results.json", "w"), indent=1, default=str)
     print("\nromano_wolf_results.json written; ALL_PASS =", g['ALL_PASS'],
           "; HALT-2 triggered =", out['halt2']['triggered'])
+    return 0 if g['ALL_PASS'] else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

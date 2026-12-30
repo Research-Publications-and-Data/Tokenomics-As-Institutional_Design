@@ -141,7 +141,7 @@ The verified-operator stake share for DOT is **29.25% of bonded stake**, includi
 
 ### F.10 (new): Institutional staking provider concentration on Polkadot
 
-Blockdaemon (NYC institutional) is now the **second-largest single operator** on Polkadot at 2.63% of bonded stake (after Binance 3.72%). Combined with KILN (Paris institutional 1.45%), pos.dog (1.58%), Figment (1.36%), and Iceberg Nodes (0.88%), the top-5 institutional staking providers control **7.9% of total bonded stake** — comparable to total CEX stake (3.90%) plus another 4% margin.
+By the names of the funding accounts alone, Blockdaemon (NYC institutional) is second on Polkadot at 2.63% of bonded stake (after Binance 3.72%). With Polkawatch's operator list added, pos.dog is the **largest single operator** (35 validators, 6.14%), followed by Binance (15, 3.72%), P2P.ORG (19, 3.34%), and Blockdaemon (16, 2.81%). By the funding accounts and the names on the chain alone, the five largest institutional providers (Blockdaemon, pos.dog, KILN, Figment, and Iceberg Nodes) hold 7.9% of the bonded stake. With Polkawatch's list the five largest (pos.dog, P2P.ORG, Blockdaemon, Iceberg Nodes, and KILN) hold **15.3%**, about four times the 3.90% that the chain alone shows for exchanges.
 
 This is structurally significant for B2 §4.5.5 framing: Polkadot's "decentralized validator set" hosts substantial institutional concentration when measured at operator level (vs per-validator slot level).
 

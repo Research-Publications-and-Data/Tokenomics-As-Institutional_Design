@@ -23,6 +23,8 @@ Sections 2 through 4 document each in turn, with derivation provenance and repro
 
 The TT robustness sample is: **all protocols in the regression frame with a non-null Token Terminal subsidy_ratio (equivalently, non-null TT revenue and incentives data), including protocols whose measured TT subsidy is exactly zero, and a non-null post-exclusion holding HHI.** Subsidy_ratio is defined as annual token incentives divided by annual protocol revenue (incentives_annual_usd / revenue_annual_usd). The statistic is the cross-sector Pearson correlation of subsidy_ratio with post-exclusion holding HHI.
 
+**The 20 are not from Token Terminal alone.** Seventeen have Token Terminal as the source of their revenue. The other three take their revenue from another source: Hivemapper, io.net, and Hyperliquid (named below). Hyperliquid has no incentives on record, and its ratio of 0.001 is a placeholder. So this check is a second sample from mixed sources, and no test of one source. With the 17 rows that Token Terminal alone covers the result is the same (r = 0.13, p = 0.62 on the HHI of the first publication). Hivemapper's stored ratio of 5.46 is the on-chain one; its dollar columns for this source give 5.37.
+
 Two rules that look similar do NOT produce this sample:
 
 - Filtering on `revenue_source` containing `token_terminal` gives N = 17 (recomputed this revision: r = 0.1303, p = 0.6181). That filter wrongly drops protocols whose subsidy_ratio is populated but whose revenue figure was sourced elsewhere (in the current frame: Hivemapper `b3_s2r_derived`, io.net `io_net_blog_estimate`, Hyperliquid `public_buyback_data_jan_2026`).

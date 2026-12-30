@@ -2,6 +2,10 @@
 
 **Cycle anchor:** GC-2 from `/tmp/b2_table7_cascade_handoff_back_to_canonical.md`. The previous "up to 7x" anchor was preserved as an empirically anchored upper bound (per `CHANGELOG.md` 2026-05-19 entry) pending separate recompute. This supplement closes that recompute.
 
+## From the saved raw lists (December 29, 2026)
+
+The table below takes the HHI before the exclusions from the exclusions log. For seven protocols with several logged steps (UNI, AXL, OP, IOTX, ENS, ZRO, MOR) that is the value before the last step, on a list that was partly cleaned already, and six protocols without logged values are left out, Hyperliquid among them. `hhi_factors_from_raw_lists.py` divides the HHI of every saved raw list by the published HHI: over the 49 lists with an exclusion the median is 3.2, the maximum 42 (Hyperliquid), and the next factors are 21 (Render), 13 (Optimism), and 12 (Curve). One is below 1 (Balancer, 0.95). `hhi_factors_from_raw_lists.csv` has every list. On the corrected lists of December 2026 the median is 3.4 and the maximum 48.
+
 ## Methodology
 
 The PCA exclusion methodology applies 133 address exclusions across 38 protocols (125 unique addresses; five recur across multiple protocols, e.g., Binance 8 hot wallet `0xf977...` excluded for four tokens; burn address `0x000...dead` for three) from the top-1000 holder list before computing HHI (see Section 2.10.10 of PAPER.md). The inflation factor per protocol is defined as:

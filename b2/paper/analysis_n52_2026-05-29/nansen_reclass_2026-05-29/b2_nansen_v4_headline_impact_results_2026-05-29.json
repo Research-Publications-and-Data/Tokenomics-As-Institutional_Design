@@ -46,6 +46,13 @@
    "depin_p": 0.005,
    "ret_b": 0.7828,
    "ret_p": 0.3283
+  },
+  "of_record_by_the_signers": {
+   "N": 50,
+   "depin_b": 0.7187,
+   "depin_p": 0.0083,
+   "ret_b": 0.5439,
+   "ret_p": 0.383
   }
  }
 }

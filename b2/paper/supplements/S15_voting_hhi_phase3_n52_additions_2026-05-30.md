@@ -9,7 +9,7 @@ addendum adds five protocols that entered the holdings sample with the expansion
 voting-HHI coverage: Frax (FXS), Synthetix (SNX), Gnosis (GNO), Bittensor (TAO), and Polkadot (DOT).
 
 **Method (unchanged from S12):** voting-HHI is the Herfindahl index over the top-100 realized voter pool,
-shares normalized within the top-N sample; top1/top5/top10 are cumulative within-sample; gini is reported
+shares normalized within the top-N sample (TAO excepted, see its note); top1/top5/top10 are cumulative within-sample; gini is reported
 under the positive convention. Each protocol's amplification ratio is its voting-HHI divided by the
 holdings-HHI of record for the same protocol (the reconciled N=52 frame values shown in Table 3).
 
@@ -49,7 +49,7 @@ upward outlier, so the median is the more representative central value alongside
   caveat: the level is high-variance at this turnout (the prior cycle, n=44, gives approximately 17x; the
   union of the last two cycles, n=65, gives approximately 13.6x); the direction (amplify) is robust across
   windows, the level is reported with this sensitivity.
-- **TAO (validator stake).** Validator-stake share over the full 75-validator set (Senate seats are
+- **TAO (validator stake).** (Its shares are shares of the network's stake, and the 75 add up to 99.6 percent; divided by their own sum they give 0.0727 and 9.70x.) Validator-stake share over the full 75-validator set (Senate seats are
   allocated by stake rank). The value is a standing-power stake snapshot, consistent with the stake-weighted
   convention used for validator-set protocols; the snapshot date is documented. A separate qualitative point:
   a three-member foundation Triumvirate holds proposal drafting and closing power that a stake index does
@@ -57,7 +57,10 @@ upward outlier, so the median is the more representative central value alongside
 - **DOT (conviction-weighted).** Conviction-weighted realized-vote concentration, pooled over 20 recent
   decided referenda (multi-track), with delegated power attributed to the delegate who wields it. The pooled
   measure is 0.1334; the per-referendum index has a median of 0.250 and a range of 0.151 to 0.450. The most
-  influential effective voter is a delegate aggregator (ChaosDAO OpenGov).
+  influential effective voter is a delegate aggregator (ChaosDAO OpenGov). The saved file
+  (`data/raw/voting_hhi_phase3_dot_raw.csv`) has one row for each effective voter. It does not have the accounts that only
+  delegated, with 37.7 percent of the counted weight, and it marks 33 of the 41 delegates. The index does not depend on
+  either. The program writes both since December 29, 2026, but the file needs a new fetch from Subscan (with a key).
 
 ## The deviations and the participation reading
 
@@ -84,4 +87,4 @@ natural next test and is noted as future work.
 This addendum raises voting-HHI coverage to eighteen protocols and closes the voting-coverage gap recorded
 in the gap inventory. The expanded evidence strengthens rather than weakens the amplification finding: every
 one of the five additions amplifies, including the linear control, and the predominant-amplification reading
-holds at 76.5 percent of the main cross-section.
+holds at 72.2 percent (thirteen of eighteen) of the main cross-section.

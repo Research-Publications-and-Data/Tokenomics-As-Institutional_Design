@@ -11,7 +11,7 @@
 
 All three run from in-repo data with no `/tmp` and no external dependency.
 
-**Romano-Wolf family-wise-correction robustness exhibit (v1.0.2, 2026-06-15).** `exhibits/romano_wolf_stepdown.py` applies a step-down Romano-Wolf (Westfall-Young minP) family-wise correction across the four-test bivariate battery (allocation, insider retention, subsidy, sector) under a single coordinated protocol-permutation null (B = 20,000); run from `exhibits/`. It reads `exhibits/romano_wolf_frames/insider_analysis_results_v3.csv` (the N = 39 insider-retention cohort; the retention member correlates `insider_count_frac` against this frame's `full_hhi`) and `exhibits/price_performance_audit/b2_price_performance_dataset.csv` (the 52-protocol frame supplying the allocation, the N = 23 Livepeer-inclusive subsidy subsample, and the sector members), and writes `exhibits/romano_wolf_results.json` (acceptance gate ALL_PASS; byte-identical on re-run). The discoveries survive at FWER 0.05 (retention and sector Romano-Wolf p = 0.018; subsidy p = 0.034; allocation null unaffected at p = 0.54); no discovery flips across its threshold under the correction.
+**Romano-Wolf family-wise-correction robustness exhibit (v1.0.2, 2026-06-15).** `exhibits/romano_wolf_stepdown.py` applies a step-down Romano-Wolf (Westfall-Young minP) family-wise correction across the four-test bivariate battery (allocation, insider retention, subsidy, sector), each calibrated against its own permutation null with random keys that the tests share (B = 20,000); run from `exhibits/`. `exhibits/romano_wolf_whole_rows.py` gives the same family with one permutation of whole rows per draw (Supplementary File S26, Part 2). It reads `exhibits/romano_wolf_frames/insider_analysis_results_v3.csv` (the N = 39 insider-retention cohort; the retention member correlates `insider_count_frac` against this frame's `full_hhi`) and `exhibits/price_performance_audit/b2_price_performance_dataset.csv` (the 52-protocol frame supplying the allocation, the N = 23 Livepeer-inclusive subsidy subsample, and the sector members), and writes `exhibits/romano_wolf_results.json` (acceptance gate ALL_PASS; byte-identical on re-run). The discoveries survive at FWER 0.05 (retention and sector Romano-Wolf p = 0.018; subsidy p = 0.034; allocation null unaffected at p = 0.54); no discovery flips across its threshold under the correction.
 
 **Sector-member variant B (v1.0.3, 2026-07-01).** `exhibits/romano_wolf_stepdown_sector_mw.py` re-runs the same family-wise correction with the sector member set to the paper's headline balanced DePIN-versus-DeFi Mann-Whitney on the pass-through HHI (Cohen's d = 0.65, p = 0.028, N = 15 and 15; reads `../b2/paper/analysis_n52_2026-05-29/sector_contrast_hhi_vectors_2026-06-02.csv`), and writes `exhibits/romano_wolf_results_sector_mw.json`. It imports the variant-A core so the two cannot drift. Under variant B the sector contrast sits just above the family-wise threshold (Romano-Wolf p approximately 0.05; HALT-2 flags it as crossing 0.05 under correction, by design), insider retention carries the correction cleanly (p = 0.019), and the Livepeer-inclusive subsidy is at the boundary (p = 0.049). Variant A (the omnibus Kruskal-Wallis above) and variant B together support the of-record reading: insider retention survives a joint four-test family-wise correction under either sector specification; the sector contrast is a marginal, specification-dependent medium effect.
 
@@ -28,12 +28,12 @@ All three run from in-repo data with no `/tmp` and no external dependency.
 | token | str | Governance token ticker (e.g., "AAVE", "HNT") | Manual |
 | category | str | Sector: DePIN / DeFi / L1_L2_Infra | Manual |
 | chain | str | Primary blockchain for holder data | Manual |
-| measurement_type | str | Method: dune_erc20 / helius_das / hypurrscan / filfox / poktscan | Derived |
+| measurement_type | str | governance_token (46 rows) or holder (WLFI, ENA, PUMP, JTO, BONK, KMNO, which stay out of the balanced sector contrast) | Derived |
 | hhi | float | Post-exclusion HHI (top-1000 holders, rescaled to total supply) | Computed |
 | gini | float | Post-exclusion Gini coefficient (corrected: `−query_gini − 1/n`) | Computed |
-| top1_pct | float | Post-exclusion top-1 holder share (0–1) | Computed |
-| top5_pct | float | Post-exclusion top-5 holder share (0–1) | Computed |
-| top10_pct | float | Post-exclusion top-10 holder share (0–1) | Computed |
+| top1_pct | float | Post-exclusion top-1 holder share, in percent (0 to 100) | Computed |
+| top5_pct | float | Post-exclusion top-5 holder share, in percent (0 to 100) | Computed |
+| top10_pct | float | Post-exclusion top-10 holder share, in percent (0 to 100) | Computed |
 | n_holders | int | Number of holders indexed in the snapshot | Dune/Helius |
 | total_balance_top1000 | float | Sum of top-1000 holder balances (raw token units) | Dune/Helius |
 | source | str | Data source identifier | Derived |
@@ -46,27 +46,33 @@ All three run from in-repo data with no `/tmp` and no external dependency.
 | other_pct | float | Other allocation (0–100) | Project docs / Tokenomist |
 | insider_pct | float | team_pct + investor_pct (total insider allocation) | Derived |
 | revenue_annual_usd | float | Annualized protocol revenue (trailing 30d × 12, USD) | Token Terminal |
-| revenue_source | str | Revenue data source identifier | Derived |
+| revenue_source | str | Revenue data source identifier. It is "missing" or empty although a revenue stands beside it for DIMO (300,000), WXM (50,000), RENDER (2,700,000), ALGO (6,072), and DOT (95,381): no source of these five is on record. If each is wrong by any factor up to ten, the p-value of the DePIN coefficient of Model 4 stays between 0.08 and 0.10 on the corrected data | Derived |
 | fdv_usd | float | Fully diluted valuation (USD) | CoinGecko |
 | market_cap_usd | float | Market capitalization (USD) | CoinGecko |
 | incentives_annual_usd | float | Annualized token emissions (trailing 30d × 12, USD) | Token Terminal |
-| subsidy_ratio | float | **LEGACY — DO NOT USE.** Old emissions/(rev+emissions) formula | Deprecated |
+| subsidy_ratio | float | incentives_annual_usd / revenue_annual_usd. The paper uses it where it is positive (17 protocols). `revenue_source` names the source of each row: not all are Token Terminal. Two stored values are not the quotient: HYPE has 0.001, a placeholder (no incentives on record, revenue 780 million), and HONEY has 5.46, the on-chain ratio (its dollar columns give 5.37). WLFI and FXS have 0, although their revenue is 0 as well | Computed, with the exceptions named |
 | treasury_usd | float | Treasury AUM (USD); NaN for DePIN protocols | DeepDAO / project docs |
 | active_devices | int | Active hardware devices (DePIN only); NaN otherwise | DePINScan |
 | maturity_years | float | Years since token launch (as of April 2026) | Manual |
-| log_revenue | float | log(revenue_annual_usd + 1) | Derived |
+| log_revenue | float | natural logarithm of revenue_annual_usd where it is positive; empty where it is zero or missing | Derived |
 | log_fdv | float | log(fdv_usd) | Derived |
-| log_treasury | float | log(treasury_usd + 1) | Derived |
-| log_incentives | float | log(incentives_annual_usd + 1) | Derived |
+| log_treasury | float | natural logarithm of treasury_usd where it is positive; empty where it is zero or missing | Derived |
+| log_incentives | float | natural logarithm of incentives_annual_usd where it is positive; empty where it is zero or missing | Derived |
 | regression_ready | bool | True if all required covariates are non-null | Derived |
-| subsidy_ratio_onchain | float | **AUTHORITATIVE.** emissions_onchain_usd / revenue_onchain_usd | Computed |
-| revenue_onchain_usd | float | On-chain revenue (Dune / Token Terminal verified), annualized | Dune / TT |
+| subsidy_ratio_onchain | float | emissions_onchain_usd / revenue_onchain_usd (HYPE has the placeholder 0.001 here, too). The paper uses it where subsidy_ratio is empty or zero (DIMO, LPT, HNT, GEOD, RENDER, MOR) | Computed |
+| revenue_onchain_usd | float | On-chain revenue (Dune / Token Terminal verified), annualized. It counts every payment, whoever pays. For DIMO 98.7 percent of the 510,045 came from three wallets tied to the project; others paid 7,368 (read in December 2026). For HNT and GEOD a few accounts burn for the customers, and what these paid is not on the chain. MOR is the yield on deposited stETH and no payment by a customer. The payers of LPT and RENDER were not identified | Dune / TT |
 | emissions_onchain_usd | float | On-chain token emissions (USD), annualized | Dune / TT |
 | revenue_source_onchain | str | Source for onchain revenue (dune_onchain / token_terminal / etc.) | Derived |
 
-> **IMPORTANT:** Use `subsidy_ratio_onchain` for all subsidy analyses. The legacy
-> `subsidy_ratio` column uses a different denominator and was replaced after the
-> April 2026 recomputation. See `paper/supplements/S6_revenue_standardization.md`.
+> **The revenue term of Model 4** is built in `reproduce.py` and is no column here: log10(revenue_annual_usd / fdv_usd + 0.0000001), with market_cap_usd
+> where fdv_usd is empty. A revenue of zero gives -7. Six rows of this dataset have a revenue of zero: GRASS, ANYONE, and TAO, for which none is on record;
+> WLFI, whose income does not go to the token; and LPT and FXS, whose revenue the corrected version fills in (838,701 and 917,221 US dollars).
+> A row without a record is not a row without revenue. The corrected version gives its result without these rows, too.
+
+> **The subsidy ratio of the paper (N = 23)** is `subsidy_ratio` where it is positive, and
+> `subsidy_ratio_onchain` where the first is empty or zero and the second is positive
+> (Supplementary File S8; `analysis/05_09_regressions.py`). It gives r = 0.62 with the HHI, and 0.07
+> without Livepeer. `subsidy_ratio_onchain` alone gives 0.55 and -0.05.
 
 ---
 
@@ -84,7 +90,7 @@ total_balance_top1000, source, query_id, notes.
 
 ## exclusions_log.csv
 **Location:** `data/processed/exclusions_log.csv`
-**Rows:** 69 (one per excluded address)
+**Rows:** 231 (one per token and excluded address)
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -97,14 +103,22 @@ total_balance_top1000, source, query_id, notes.
 | hhi_after | float | HHI after excluding this address |
 | source | str | Evidence source: CONFIRMED_DOCS / CONFIRMED_PATTERN / HIGH_ALLOCATION_MATH / tier2_blockscout / tier1_eoa |
 
-**Coverage:** 69 exclusions across 17 protocols. 65% cross-validated via Blockscout
-and Nansen. See `data/processed/exclusion_crossvalidation.csv` for validation details.
+**Coverage:** 231 exclusions on 44 protocols, 207 different addresses (counted on December 29, 2026).
+The other two exclusion files are named in `analysis/holder_hhi.py`.
+`data/processed/exclusion_crossvalidation.csv` holds a cross-check of April 2026 (12 rows).
 
 ---
 
 ## insider_classification.csv
 **Location:** `data/processed/insider_classification.csv`
-**Rows:** 390 (10 top-holders × 39 tokens; HONEY excluded from top-holder classification)
+**Rows:** 380 (10 top-holders × 38 tokens). This is the list of April 2026 for coding by hand; 10 rows have a
+class. The classification of record is `b2_nansen_insider_classification_v4_TRACED_2026-05-30.csv` in
+`b2/paper/analysis_n52_2026-05-29/nansen_reclass_2026-05-29/` (350 rows, 35 protocols).
+Its folder `safe_signers_2026-12-29/` holds the signers of every Safe among the ten largest holders and of the
+projects' own Safes, read from the chains at May 29, 2026, 03:00 UTC (`safe_signers.json`), the program that read them
+and draws the verdicts (`safe_signers.py`, with `--check` offline), and the insiders of ten by protocol that follow
+(`insider_retention_vector_by_signers_2026-12-29.csv`). S22 has the rule. Seven protocols differ from the vector of
+May 30, 2026.
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -112,7 +126,7 @@ and Nansen. See `data/processed/exclusion_crossvalidation.csv` for validation de
 | chain | str | Blockchain |
 | address | str | Holder address |
 | balance | float | Token balance at April 2026 snapshot |
-| share | float | Share of post-exclusion total supply (0–1) |
+| share | float | Share of the balance of the whole saved list (0 to 1), not of the balance after exclusions |
 | post_exclusion_rank | int | Rank among non-excluded holders (1 = largest) |
 | tier1_label | str | Label from Tier 1 (Blockscout tags / well-known labels) |
 | tier2_label | str | Label from Tier 2 (secondary cross-reference) |

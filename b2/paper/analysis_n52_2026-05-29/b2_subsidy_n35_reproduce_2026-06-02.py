@@ -12,9 +12,10 @@ DePIN outlier (Livepeer), with no /tmp dependency and no live-API call:
   - N=23 OF-RECORD: subsidy_ratio non-null AND non-zero (sub_TT primary, sub_OC
     fallback for DePIN). This is the F-B2-4 of-record sample.
   - N=35 SAMPLE-SIZE-ROBUSTNESS: the non-zero filter relaxed to include the 12
-    protocols with a genuine measured zero subsidy (revenue present, token
-    incentives = 0: mature / buyback-only / no-fee-accrual tokens). Their zero is a
-    substantive economic observation, not a data gap.
+    protocols whose token incentives are zero. Ten of them have revenue on record, so
+    their zero is a measured ratio (mature / buyback-only / no-fee-accrual tokens).
+    World Liberty Financial and Frax have a revenue of zero in this dataset too: 0/0 is
+    set to 0 by convention. The program prints the result without these two as well.
 
 The point: the apparent positive subsidy-concentration correlation is single-outlier
 (Livepeer) driven at BOTH sample sizes and collapses to a null when Livepeer is
@@ -83,11 +84,16 @@ def main():
     print("=" * 78)
     print("B2 subsidy-to-concentration: N=23 of-record vs N=35 sample-size-robustness")
     print("=" * 78)
-    battery(load(include_zero=False), "OF-RECORD (non-zero subsidy filter; F-B2-4)")
+    n23 = load(include_zero=False)
+    battery(n23, "OF-RECORD (non-zero subsidy filter; F-B2-4)")
+    # DIMO's stored revenue is almost all the project paying itself: 542,632 of 549,999 US dollars came from three wallets tied to it (read in December 2026).
+    # With the 7,368 dollars that others paid, its ratio is 2,570,643 / 7,368 = 349
+    battery([dict(r, sub=2570643.27 / 7368.0) if r["protocol"] == "DIMO" else r for r in n23], "WITH DIMO'S PAYMENTS FROM OUTSIDE THE PROJECT ALONE (ratio 349)")
     n35 = load(include_zero=True)
     battery(n35, "SAMPLE-SIZE-ROBUSTNESS (include 12 genuine-zero protocols)")
     zeros = [r["protocol"] for r in n35 if r["sub"] == 0]
-    print(f"\n  12 genuine-zero protocols added (revenue present, incentives = 0): {zeros}")
+    print(f"\n  12 protocols with a ratio of zero added: {zeros}")
+    battery([r for r in n35 if r["protocol"] not in ("World Liberty Financial", "Frax Finance", "Frax")], "WITHOUT THE TWO WHOSE REVENUE IS ZERO TOO")
     print("\n[done] subsidy N=23 vs N=35 reproduced; no /tmp, no live-API.")
 
 

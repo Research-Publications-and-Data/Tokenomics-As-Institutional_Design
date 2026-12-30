@@ -50,7 +50,7 @@ The hypothesis specifications, statistical tests, and falsification thresholds b
 
 **Operationalization.** Panel measurement of the insider-fraction-of-top-10-holders variable and holding HHI at quarterly intervals.
 
-**Falsification threshold.** The prediction is falsified if the cross-protocol within-protocol correlation between insider-fraction change and HHI change is not statistically distinguishable from zero (Spearman rho < 0.20 with 95% CI including zero).
+**Falsification threshold.** The prediction is falsified if the cross-protocol within-protocol correlation between insider-fraction change and HHI change is zero or negative, or if it is not statistically distinguishable from zero (Spearman rho < 0.20 with 95% CI including zero).
 
 ## Prediction 4 (delegate-program design as moderator)
 
@@ -58,17 +58,17 @@ The hypothesis specifications, statistical tests, and falsification thresholds b
 
 **Operationalization.** Code each post-launch protocol on a binary indicator for broad-community-delegate-distribution design; test whether the indicator predicts amplification ratio.
 
-**Falsification threshold.** Falsified if the design-indicator coefficient does not differ from zero at p < 0.10 in a regression of amplification ratio on design choice, sector dummies, and protocol-age control.
+**Falsification threshold.** Falsified if the design-indicator coefficient is zero or positive (the indicator is 1 for the broad-community-delegate design, so the claim is a negative coefficient), or if it does not differ from zero at p < 0.10, in a regression of amplification ratio on design choice, sector dummies, and protocol-age control.
 
 ## Prediction 5 (chain-architecture as trajectory moderator)
 
-**Claim.** An age-balanced extended cohort, matching Solana and EVM DeFi protocols on distribution-phase maturity, will discriminate among three outcomes for the chain-architecture trajectory difference observed descriptively in Section 4.3.1. If the matched cohort sustains a higher post-distribution deconcentration rate for EVM than for Solana DeFi protocols at conventional significance, chain ecosystem operates as a trajectory moderator independent of maturity. If the difference attenuates below significance, the descriptive difference is attributable to the maturity imbalance rather than to chain architecture. If the difference inverts, an alternative mechanism is required.
+**Claim.** In an age-balanced extended cohort, matching Solana and EVM DeFi protocols on distribution-phase maturity, the EVM protocols will deconcentrate at a higher rate after distribution than the Solana ones. (Until December 30, 2026 the claim only named three outcomes, which between them cover every result. It now says which one is predicted. No such difference is established in Section 4.3.1.)
 
 **Operationalization.** Construct an entry-cohort of Solana and EVM DeFi protocols matched on launch-era distribution-phase maturity (so that chain ecosystem is not collinear with protocol age, the confound that holds Section 4.3.1 at the descriptive layer). For each protocol, compute the post-distribution deconcentration rate (holding-HHI change under the Section 3.8 PCA-symmetric exclusion methodology) at the T+12-month and T+24-month marks.
 
 **Test.** Mann-Whitney and Fisher exact tests on the entry-cohort deconcentration rates at T+12 and T+24 months, comparing the EVM and Solana DeFi sub-cohorts on the age-balanced cohort.
 
-**Falsification thresholds.** The prediction is operationalized as a three-outcome discrimination rather than a single null: (a) chain-architecture moderates trajectory (EVM deconcentration rate exceeds Solana at conventional significance on the matched cohort); (b) the descriptive difference is a maturity artifact (the difference attenuates below significance once maturity is balanced); (c) an alternative mechanism is required (the difference inverts). The prediction that chain architecture is a trajectory moderator is falsified under outcomes (b) and (c).
+**Falsification thresholds.** There are three outcomes: (a) the prediction holds (the EVM deconcentration rate exceeds Solana's at conventional significance on the matched cohort); (b) no difference reaches significance (the data give no support for a chain-architecture effect; since significance depends on the size of the cohort, the interval of the difference is reported with it, and a wide one is inconclusive); (c) the difference inverts, and a different mechanism would need to be considered. The prediction that chain architecture is a trajectory moderator is falsified under outcome (c), and it is not supported under outcome (b).
 
 ---
 

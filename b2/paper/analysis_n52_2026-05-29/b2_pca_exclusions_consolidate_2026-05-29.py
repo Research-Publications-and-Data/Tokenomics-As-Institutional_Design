@@ -14,7 +14,7 @@ import csv, os, math, re, json
 from collections import defaultdict
 
 A = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-B = "/Users/zach/b2-governance-data"
+B = A          # the files of the former second clone are in this package
 HERE = os.path.dirname(os.path.abspath(__file__))
 HL = [f"{A}/data/raw/holder_lists", f"{B}/data/raw/holder_lists"]
 BAL = ["balance", "amount_algo", "amount", "value"]

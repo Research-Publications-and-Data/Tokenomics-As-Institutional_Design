@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """
-Insider Classification — Steps 1 & 2 (Automated Tiers)
-Build post-exclusion top-10 holder lists and classify via cross-reference.
+Step 3: the list of each protocol's ten largest kept holders, for coding by hand.
+
+Builds the post-exclusion top-10 lists of the 52 protocols and labels the addresses that a cross-reference can tell. The share
+of a holder is its share of the balance that is left after the exclusions, the basis of the HHI. The list goes to
+outputs/top10_for_coding.csv. data/processed/insider_classification.csv, the list of April 2026 with shares of the whole saved
+list, is not touched, and the classification of record is
+b2/paper/analysis_n52_2026-05-29/nansen_reclass_2026-05-29/b2_nansen_insider_classification_v4_TRACED_2026-05-30.csv.
 """
 import pandas as pd
 import os
@@ -14,17 +19,18 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import os
 from pathlib import Path
 _PROJ = Path(__file__).parent.parent
-gov = pd.read_csv(_PROJ / 'data' / 'processed' / 'governance_concentration_april2026.csv')
+import sys
+sys.path.insert(0, str(_PROJ / 'analysis'))
+import holder_hhi
+gov = pd.read_csv(_PROJ / 'data' / 'processed' / 'regression_data_april2026.csv')
 token_chain_map = dict(zip(gov['token'], gov['chain']))
 gov_tokens = set(gov['token'])
 
 exclusions = pd.read_csv(_PROJ / 'data' / 'processed' / 'exclusions_log.csv')
-excluded_addrs_by_token = {}
-for token, group in exclusions.groupby('token'):
-    excluded_addrs_by_token[token] = set(group['address'].str.lower())
+excluded_addrs_by_token = holder_hhi.exclusions()
 
 # Map governance tokens to holder files
-TOKEN_FILE_MAP = {t: str(_PROJ / 'data' / 'raw' / 'holder_lists' / f'{t}_holders.csv') for t in gov_tokens}
+TOKEN_FILE_MAP = {t: str(holder_hhi.OTHER_LIST.get(t, _PROJ / 'data' / 'raw' / 'holder_lists' / f'{t}_holders.csv')) for t in gov_tokens}          # the list behind the HHI (Polkadot's is beside its exhibit)
 # Verify files exist and warn if not
 for t, fp in list(TOKEN_FILE_MAP.items()):
     if not os.path.exists(fp):
@@ -33,23 +39,18 @@ for t, fp in list(TOKEN_FILE_MAP.items()):
 
 results = []
 for token, filepath in sorted(TOKEN_FILE_MAP.items()):
-    holders = pd.read_csv(filepath)
+    if token == 'HYPE':
+        print("NOTE: HYPE's published HHI comes from a rebuilt ledger that is not in this package; the ten below are from the earlier list")
+    holders = pd.DataFrame(list(holder_hhi.holder_list(token).items()), columns=['address', 'balance'])          # one row per owner, in the spelling of the chain
 
     # Add token column if missing
     if 'token' not in holders.columns:
         holders['token'] = token
 
-    # Normalize address column to lowercase
-    holders['address'] = holders['address'].str.lower()
-
-    # Compute share if missing
-    if 'share' not in holders.columns:
-        total = holders['balance'].sum()
-        holders['share'] = holders['balance'] / total if total > 0 else 0
-
     # Remove excluded addresses
     excluded = excluded_addrs_by_token.get(token, set())
-    clean = holders[~holders['address'].isin(excluded)].copy()
+    clean = holders[~holders['address'].str.lower().isin(excluded)].copy()          # Solana, Polkadot, and Bittensor addresses are case sensitive: they are compared in lower case and written as they are
+    clean['share'] = clean['balance'] / clean['balance'].sum()          # of the kept balance, the basis of the HHI
     clean = clean.sort_values('balance', ascending=False).head(10)
     clean['post_exclusion_rank'] = range(1, len(clean) + 1)
 
@@ -146,8 +147,8 @@ print(f"Step 2: Tier 1 classified {classified_t1} / {len(top10_df)} ({100*classi
 
 # ── Save intermediate results ─────────────────────────────────────────────
 
-top10_df.to_csv(_PROJ / 'data' / 'processed' / 'insider_classification.csv', index=False)
-print(f"\nSaved: data/processed/insider_classification.csv")
+top10_df.to_csv(_PROJ / 'outputs' / 'top10_for_coding.csv', index=False)
+print(f"\nSaved: outputs/top10_for_coding.csv")
 
 # Summary by token
 print(f"\n{'Token':<12} {'Chain':<16} {'Classified':<12} {'Remaining'}")
@@ -161,8 +162,9 @@ for token in sorted(top10_df['token'].unique()):
 
 # List unclassified addresses for Tier 2
 unclassified = top10_df[top10_df['final_classification'] == '']
-evm_unclassified = unclassified[~unclassified['chain'].isin(['solana', 'filecoin_native', 'pokt_native'])]
-non_evm = unclassified[unclassified['chain'].isin(['solana', 'filecoin_native', 'pokt_native'])]
+EVM = ['ethereum', 'arbitrum', 'polygon', 'optimism', 'gnosis']
+evm_unclassified = unclassified[unclassified['chain'].isin(EVM)]
+non_evm = unclassified[~unclassified['chain'].isin(EVM)]
 
 print(f"\n=== TIER 2 QUEUE ===")
 print(f"EVM addresses for Blockscout lookup: {len(evm_unclassified)}")

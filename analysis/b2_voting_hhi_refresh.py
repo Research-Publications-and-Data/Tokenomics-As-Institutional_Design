@@ -15,6 +15,7 @@ Methodology:
 """
 import os
 import sys
+import calendar
 import time
 import json
 import csv
@@ -34,8 +35,8 @@ OUT_CSV = Path("/tmp/b2_voting_hhi_refresh_results.csv")
 OUT_MD = Path("/tmp/b2_voting_hhi_refresh_comparison.md")
 
 # 12-month rolling window (start = 2025-05-22; end = 2026-05-22)
-WINDOW_START = int(time.mktime(time.strptime("2025-05-22", "%Y-%m-%d")))
-WINDOW_END = int(time.mktime(time.strptime("2026-05-22", "%Y-%m-%d")))
+WINDOW_START = calendar.timegm(time.strptime("2025-05-22", "%Y-%m-%d"))          # midnight UTC on every computer; until December 30, 2026 it was midnight of the computer's own zone
+WINDOW_END = calendar.timegm(time.strptime("2026-05-22", "%Y-%m-%d"))          # not included. A proposal is in the window by its creation time, and all of its votes count
 
 SNAPSHOT_SPACES = {
     "UNI":   "uniswapgovernance.eth",
@@ -70,6 +71,16 @@ def compute_hhi(values):
     return hhi, gini, top1, top5, top10
 
 
+def page(response, field):
+    """One page of an answer, or an error. An answer without data is not an empty last page: a lost page would give a smaller electorate."""
+    if response.status_code != 200:
+        raise RuntimeError(f"{field}: HTTP status {response.status_code}")
+    d = response.json()
+    if d.get("errors") or not isinstance((d.get("data") or {}).get(field), list):
+        raise RuntimeError(f"{field}: no list in the answer: {str(d.get('errors') or d)[:200]}")
+    return d["data"][field]
+
+
 def snapshot_pull_proposals(space):
     """Pull all proposals from 12-month rolling window."""
     proposals = []
@@ -80,7 +91,7 @@ def snapshot_pull_proposals(space):
         query ($space: String!, $start: Int!, $end: Int!, $skip: Int!) {
             proposals(
                 first: 100, skip: $skip,
-                where: { space: $space, created_gte: $start, created_lte: $end, state: "closed" },
+                where: { space: $space, created_gte: $start, created_lt: $end, state: "closed" },
                 orderBy: "created", orderDirection: desc
             ) {
                 id
@@ -92,7 +103,7 @@ def snapshot_pull_proposals(space):
         """
         vars = {"space": space, "start": WINDOW_START, "end": WINDOW_END, "skip": skip}
         r = requests.post(SNAPSHOT_API, json={"query": query, "variables": vars}, timeout=30)
-        data = r.json().get("data", {}).get("proposals", [])
+        data = page(r, "proposals")
         if not data:
             break
         proposals.extend(data)
@@ -124,7 +135,7 @@ def snapshot_pull_votes(proposal_id):
         """
         vars = {"proposal": proposal_id, "skip": skip}
         r = requests.post(SNAPSHOT_API, json={"query": query, "variables": vars}, timeout=30)
-        data = r.json().get("data", {}).get("votes", [])
+        data = page(r, "votes")
         if not data:
             break
         votes.extend(data)

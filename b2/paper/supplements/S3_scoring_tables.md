@@ -1,6 +1,6 @@
 # S3: Scoring Tables
 
-Protocol-by-criterion scores for all 40 protocols in the cross-section. Twelve protocols (Uniswap, Compound, Aave, MakerDAO, Lido, Helium, DIMO, Anyone Protocol, Optimism, Arbitrum, ENS, GEODNET) carry full 20-cell criterion-by-criterion evidence tables (240 cells); the remaining 28 protocols carry 5-lens summary scores with evidence notes per lens, added 2026-05-19 to enable full-sample Synergy Index analysis. Wayru carries 5-lens abbreviated scores as a degenerate-case reference. Scores assigned by a single coder (ZZ); inter-rater reliability testing specified as future work. Evidence gathered from governance documentation, on-chain proposal records, and protocol forum activity as of March to May 2026.
+Protocol-by-criterion scores for all 40 protocols in the cross-section. Eleven protocols (Uniswap, Compound, Aave, MakerDAO, Lido, Helium, DIMO, Anyone Protocol, Optimism, Arbitrum, ENS) carry full 20-cell criterion-by-criterion evidence tables in this file (220 cells), and 28 more in `S3_scoring_tables_20cell_extension_2026-05-19.md`, added 2026-05-19 to enable full-sample Synergy Index analysis. GEODNET has its five lens scores only, because its criteria were not recorded. So 39 of the 40 protocols have criteria behind their scores. Wayru carries 5-lens abbreviated scores as a degenerate-case reference. Scores assigned by a single coder (ZZ); inter-rater reliability testing specified as future work. Evidence gathered from governance documentation, on-chain proposal records, and protocol forum activity as of March to May 2026.
 
 Scoring scale: 0 = absent, 1 = minimal, 2 = partial, 3 = exemplary. See S2 for full criterion definitions. Synergy Index reported as arithmetic mean (paper-canonical) and geometric mean (weakest-link robustness check); arith vs geom rank-order Spearman rho = 0.98 across the full 40-protocol sample.
 
@@ -13,23 +13,23 @@ Note: the 28-protocol lens means below are derived from the per-criterion 20-cel
 | Protocol | Category | HHI | Publicity | Fairness | Non-Dom. | Polycentric | Knowledge | Syn. (arith) | Syn. (geom) |
 |----------|----------|-----|-----------|----------|----------|-------------|-----------|--------------|-------------|
 | Filecoin | DePIN | 0.022 | 2.50 | 1.25 | 2.00 | 2.50 | 2.00 | 2.05 | 1.99 |
-| Gitcoin | Social_Dead | 0.022 | 2.25 | 2.25 | 1.75 | 2.00 | 1.50 | 1.95 | 1.93 |
+| Gitcoin | Social_Dead | 0.021 | 2.25 | 2.25 | 1.75 | 2.00 | 1.50 | 1.95 | 1.93 |
 | Optimism | L1_L2_Infra | 0.009 | 2.25 | 1.75 | 2.25 | 2.00 | 1.25 | 1.90 | 1.86 |
-| Helium | DePIN | 0.074 | 2.00 | 1.00 | 2.00 | 2.00 | 2.00 | 1.80 | 1.74 |
-| The Graph | L1_L2_Infra | 0.033 | 2.25 | 1.50 | 1.75 | 2.00 | 1.50 | 1.80 | 1.78 |
-| Rocket Pool | DeFi | 0.039 | 2.50 | 1.50 | 1.75 | 2.00 | 1.00 | 1.75 | 1.67 |
+| Helium | DePIN | 0.099 | 2.00 | 1.00 | 2.00 | 2.00 | 2.00 | 1.80 | 1.74 |
+| The Graph | L1_L2_Infra | 0.021 | 2.25 | 1.50 | 1.75 | 2.00 | 1.50 | 1.80 | 1.78 |
+| Rocket Pool | DeFi | 0.041 | 2.50 | 1.50 | 1.75 | 2.00 | 1.00 | 1.75 | 1.67 |
 | Arbitrum | L1_L2_Infra | 0.012 | 2.00 | 1.50 | 2.00 | 1.75 | 1.25 | 1.70 | 1.67 |
-| Aave | DeFi | 0.013 | 2.25 | 1.50 | 2.00 | 1.25 | 1.25 | 1.65 | 1.60 |
+| Aave | DeFi | 0.013 | 2.25 | 1.75 | 2.00 | 1.25 | 1.25 | 1.70 | 1.65 |
 | MetaDAO | DeFi | 0.015 | 2.00 | 1.00 | 2.25 | 0.50 | 2.50 | 1.65 | 1.41 |
 | MakerDAO | DeFi | 0.040 | 2.00 | 0.75 | 1.75 | 2.00 | 1.50 | 1.60 | 1.51 |
 | Balancer | DeFi | 0.029 | 2.00 | 1.00 | 1.50 | 1.50 | 2.00 | 1.60 | 1.55 |
 | Token Engineering Commons | Social_Dead | 0.028 | 2.00 | 1.50 | 1.50 | 1.50 | 1.50 | 1.60 | 1.59 |
-| Polygon | L1_L2_Infra | 0.035 | 2.25 | 1.25 | 1.75 | 1.50 | 1.00 | 1.55 | 1.49 |
+| Polygon | L1_L2_Infra | 0.036 | 2.25 | 1.25 | 1.75 | 1.50 | 1.00 | 1.55 | 1.49 |
 | Pokt Network | DePIN | 0.090 | 2.25 | 1.00 | 1.50 | 1.50 | 1.50 | 1.55 | 1.50 |
-| Hivemapper | DePIN | 0.018 | 1.50 | 1.50 | 1.25 | 1.00 | 2.50 | 1.55 | 1.48 |
+| Hivemapper | DePIN | 0.020 | 1.50 | 1.50 | 1.25 | 1.00 | 2.50 | 1.55 | 1.48 |
 | DIMO | DePIN | 0.025 | 1.50 | 1.25 | 1.75 | 1.50 | 1.50 | 1.50 | 1.49 |
-| Curve | DeFi | 0.014 | 2.00 | 0.75 | 1.25 | 1.50 | 2.00 | 1.50 | 1.41 |
-| Drift | DeFi | 0.053 | 1.75 | 1.00 | 1.50 | 1.75 | 1.50 | 1.50 | 1.47 |
+| Curve | DeFi | 0.015 | 2.00 | 0.75 | 1.25 | 1.50 | 2.00 | 1.50 | 1.41 |
+| Drift | DeFi | 0.026 | 1.75 | 1.00 | 1.50 | 1.75 | 1.50 | 1.50 | 1.47 |
 | Wormhole | L1_L2_Infra | 0.012 | 2.25 | 1.00 | 1.75 | 1.50 | 1.00 | 1.50 | 1.43 |
 | Compound | DeFi | 0.009 | 2.00 | 1.25 | 2.00 | 1.00 | 1.00 | 1.45 | 1.38 |
 | Uniswap | DeFi | 0.010 | 2.00 | 1.00 | 2.00 | 1.00 | 1.00 | 1.40 | 1.32 |
@@ -37,8 +37,8 @@ Note: the 28-protocol lens means below are derived from the per-criterion 20-cel
 | GEODNET | DePIN | 0.060 | 2.00 | 1.00 | 1.00 | 1.00 | 2.00 | 1.40 | 1.32 |
 | GMX | DeFi | 0.065 | 2.00 | 1.00 | 1.50 | 1.00 | 1.50 | 1.40 | 1.35 |
 | WeatherXM | DePIN | 0.148 | 1.50 | 1.00 | 1.25 | 1.25 | 2.00 | 1.40 | 1.36 |
-| Axelar | L1_L2_Infra | 0.027 | 2.25 | 1.00 | 1.50 | 1.25 | 1.00 | 1.40 | 1.33 |
-| ENS | L1_L2_Infra | 0.049 | 1.75 | 1.00 | 1.75 | 1.25 | 1.00 | 1.35 | 1.31 |
+| Axelar | L1_L2_Infra | 0.023 | 2.25 | 1.00 | 1.50 | 1.25 | 1.00 | 1.40 | 1.33 |
+| ENS | L1_L2_Infra | 0.046 | 1.75 | 1.00 | 1.75 | 1.25 | 1.00 | 1.35 | 1.31 |
 | LayerZero | L1_L2_Infra | 0.014 | 1.75 | 1.00 | 1.50 | 1.25 | 1.25 | 1.35 | 1.33 |
 | Hyperliquid | DeFi | 0.005 | 2.00 | 1.00 | 1.50 | 0.00 | 2.00 | 1.30 | 0.57 |
 | IoTeX | DePIN | 0.081 | 1.75 | 0.75 | 1.00 | 1.50 | 1.50 | 1.30 | 1.24 |
@@ -48,17 +48,17 @@ Note: the 28-protocol lens means below are derived from the per-criterion 20-cel
 | Render | DePIN | 0.027 | 1.50 | 1.00 | 1.25 | 1.00 | 1.50 | 1.25 | 1.23 |
 | Ether.Fi | DeFi | 0.042 | 1.75 | 1.00 | 1.00 | 1.00 | 1.00 | 1.15 | 1.12 |
 | Grass | DePIN | 0.035 | 1.50 | 1.00 | 1.25 | 0.50 | 1.50 | 1.15 | 1.07 |
-| Aethir | DePIN | 0.095 | 1.50 | 0.50 | 1.25 | 1.00 | 1.50 | 1.15 | 1.07 |
-| Jupiter | DeFi | 0.096 | 1.50 | 0.75 | 1.25 | 1.00 | 1.00 | 1.10 | 1.07 |
-| io.net | DePIN | 0.125 | 1.00 | 1.00 | 1.25 | 0.50 | 1.50 | 1.05 | 0.99 |
+| Aethir | DePIN | 0.100 | 1.50 | 0.50 | 1.25 | 1.00 | 1.50 | 1.15 | 1.07 |
+| Jupiter | DeFi | 0.045 | 1.50 | 0.75 | 1.25 | 1.00 | 1.00 | 1.10 | 1.07 |
+| io.net | DePIN | 0.040 | 1.00 | 1.00 | 1.25 | 0.50 | 1.50 | 1.05 | 0.99 |
 | Anyone Protocol | DePIN | 0.013 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | Wayru (degenerate reference) | DePIN | N/A | 1.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.60 | 0.01 |
 
 ## Full-sample correlations (N = 40)
 
-- **Synergy (arith) vs HHI:** Spearman rho = -0.284 (p = 0.076); Pearson r = -0.319 (p = 0.045, statistically significant at conventional alpha). Direction: higher concentration predicts lower institutional-design quality across the five lenses.
-- **Synergy (geom) vs HHI:** Spearman rho = -0.229 (p = 0.155). Weakest-link aggregation preserves the negative direction at attenuated magnitude.
-- **Arith vs geom Synergy:** Spearman rho = 0.974 (p < 0.001) on rank ordering. Operationalization-of-aggregation choice does not materially change protocol rank ordering across the 40-protocol sample, addressing one operationalization-dependency concern raised in Section 4.8.
+- **Synergy (arith) vs HHI:** Spearman rho = -0.246 (p = 0.126); Pearson r = -0.187 (p = 0.247), with the HHIs of the published dataset. The direction is negative, and neither correlation is statistically significant.
+- **Synergy (geom) vs HHI:** Spearman rho = -0.192 (p = 0.236). Weakest-link aggregation preserves the negative direction at attenuated magnitude.
+- **Arith vs geom Synergy:** Spearman rho = 0.975 (p < 0.001) on rank ordering. Operationalization-of-aggregation choice does not materially change protocol rank ordering across the 40-protocol sample, addressing one operationalization-dependency concern raised in Section 4.8.
 - **Sector mean Synergy:** DeFi 1.45 (N = 15); DePIN 1.38 (N = 15); L1_L2_Infra 1.57 (N = 8); Social_Dead 1.77 (N = 2). DePIN-vs-DeFi Synergy contrast: Mann-Whitney U = 86, p = 0.279 (not significant; sector signal in HHI does not translate symmetrically to Synergy Index, indicating that the five-lens framework captures dimensions orthogonal to raw holding concentration).
 
 ---
@@ -372,13 +372,13 @@ Note: Anyone scores uniformly at 1 due to early-stage maturity, not poor design 
 
 4. **HHI in NDOM-2.** Scores use post-exclusion holding HHI from Table 4. Voting HHI (Table 6) referenced in evidence but does not set the score directly, as voting data covers only 8 of 11 protocols.
 
-5. **Synergy Index range.** 1.00 (Anyone) to 1.90 (Optimism). Compressed because no protocol scores 0 on any full lens and no protocol scores 3 on more than one criterion. The Index is ordinal; 1.90 is not "twice as legitimate" as 1.00.
+5. **Synergy Index range.** 1.00 (Anyone) to 2.05 (Filecoin) in the full sample; 1.90 (Optimism) is the highest of the eleven protocols with their tables in this file. Compressed because no protocol scores 0 on any full lens and no protocol scores 3 on more than one criterion. The Index is ordinal; 1.90 is not "twice as legitimate" as 1.00.
 
 6. **Helium Knowledge score.** Only protocol scoring 2 on all four Knowledge criteria, reflecting proof-of-coverage, location pricing, competitive hardware deployment, and oracle verification. Consistent with Hayekian emphasis on distributed knowledge through sensing and pricing.
 
 7. **MakerDAO FAIR-3 = 0.** Only zero score in the dataset. 100% insider genesis with no community distribution mechanism. Does not determine governance quality: HHI 0.045 (moderate) shows secondary markets partially decompressed initial concentration over 9 years.
 
-8. **Optimism highest Synergy (1.90).** Driven by two-chamber governance (only protocol with 3 on any criterion: NDOM-1 and PUB-1), compensated delegation, RetroPGF, and constitutional structure. Also the only protocol where delegation distributes rather than concentrates power (0.79x ratio).
+8. **Optimism has the highest Synergy of these eleven (1.90), the third of all forty.** Driven by two-chamber governance (only protocol with 3 on any criterion: NDOM-1 and PUB-1), compensated delegation, RetroPGF, and constitutional structure. Also the only protocol where delegation distributes rather than concentrates power (0.79x ratio).
 
 9. **Post-exclusion HHI shifts.** AAVE (0.059 to 0.020), UNI (0.101 to 0.032), ARB (0.097 to 0.012) shifted substantially after excluding stkAAVE, Timelock, and FixedDelegateWallet respectively. NDOM-2 scores reflect post-exclusion values; the exclusions themselves are documented in S1.
 

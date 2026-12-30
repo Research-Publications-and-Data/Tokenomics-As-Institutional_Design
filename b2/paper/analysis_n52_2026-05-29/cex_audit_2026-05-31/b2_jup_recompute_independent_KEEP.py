@@ -1,9 +1,13 @@
 import csv, os
 
+ROOT = os.path.abspath(__file__)          # the folder with reproduce.py
+while ROOT != os.path.dirname(ROOT) and not os.path.exists(os.path.join(ROOT, "reproduce.py")):
+    ROOT = os.path.dirname(ROOT)
+
 # Locate JUP_holders.csv across clones
 candidates = [
     "data/raw/holder_lists/JUP_holders.csv",
-    "/Users/zach/b2-governance-data/data/raw/holder_lists/JUP_holders.csv",
+    os.path.join(ROOT, "data/raw/holder_lists/JUP_holders.csv"),
 ]
 holders_path = next((p for p in candidates if os.path.exists(p)), None)
 print("holders_path:", holders_path)

@@ -2,6 +2,7 @@
 
 **Companion to:** `S14_power_indices_extension.md` (cycle 1) + `S14_power_indices_extension_addendum_2026-05-27.md` (cycle 2 GMX + ENS).
 **Generated:** 2026-05-27 (PID 4300; B2 R3 omnibus Phase 1 final closure cycle).
+**Note (December 30, 2026).** WeatherXM's largest voter cast votes on one of the three proposals in the paper's window and none on the other two. Its 74 percent are a share of the pooled votes, so "structural majority" describes these pooled votes and no standing veto.
 **Data sources:**
 - `jupiter_solana.govern_call_setvote` (Dune query 7585115; 100 voters; 12-month window)
 - `data/raw/holder_lists/HNT_holders.csv` + `DRIFT_holders.csv` (top-100 holder balance; VSR-unmultiplied proxy)
@@ -78,24 +79,24 @@ Author-provided Helius API key (2026-05-27) enables next-cycle refinement: query
 
 | Protocol | Source | N | Share-HHI | SS-HHI | BZ-HHI | SS top-1 | Share top-1 | SS-share pp | Class |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| WXM | Snapshot | 100 | 0.4861 | **1.0000** | 1.0000 | 100.0% | 74.0% | **+30.85** | Structural-majority |
+| WXM | Snapshot | 100 | 0.4861 | **1.0000** | 1.0000 | 100.0% | 69.1% | **+30.85** | Structural-majority |
 | DRIFT | Solana | 100 | 0.1228 | 0.1738 | 0.2492 | 38.3% | 29.8% | +8.52 | Coordinated-amplification |
 | HNT | Solana | 100 | 0.1040 | 0.1302 | 0.1441 | 30.1% | 24.7% | +5.45 | Coordinated-amplification |
 | AAVE | Tally | 100 | 0.0756 | 0.0978 | 0.1268 | 26.7% | 21.9% | +4.80 | Coordinated-amplification |
 | GMX | Tally | 100 | 0.0768 | 0.0914 | 0.0865 | 22.4% | 19.5% | +2.93 | Coordinated-amplification |
-| COMP | Snapshot | 100 | 0.0531 | 0.0606 | 0.0639 | 18.0% | 25.0% | +2.25 | Coordinated-amplification |
-| LDO | Snapshot | 100 | 0.0880 | 0.0969 | 0.0950 | 20.1% | 11.4% | +2.20 | Coordinated-amplification |
-| ARB | Snapshot | 100 | 0.0523 | 0.0549 | 0.0549 | 12.5% | 9.9% | +1.00 | Track-share |
+| COMP | Snapshot | 100 | 0.0531 | 0.0606 | 0.0639 | 18.0% | 15.8% | +2.25 | Coordinated-amplification |
+| LDO | Snapshot | 100 | 0.0880 | 0.0969 | 0.0950 | 20.1% | 17.9% | +2.20 | Coordinated-amplification |
+| ARB | Snapshot | 100 | 0.0523 | 0.0549 | 0.0549 | 12.5% | 11.5% | +1.00 | Track-share |
 | COMP | Tally | 100 | 0.0387 | 0.0431 | 0.0410 | 12.8% | 11.8% | +0.95 | Track-share |
 | ARB | Tally | 100 | 0.0355 | 0.0375 | 0.0383 | 11.4% | 10.4% | +0.95 | Track-share |
-| UNI | Snapshot | 100 | 0.0677 | 0.0698 | 0.0701 | 12.8% | 17.2% | +0.82 | Track-share |
+| UNI | Snapshot | 100 | 0.0677 | 0.0698 | 0.0701 | 12.8% | 12.0% | +0.82 | Track-share |
 | OP | Tally | 100 | 0.0330 | 0.0347 | 0.0341 | 10.6% | 10.0% | +0.56 | Track-share |
 | DIMO | Snapshot | 10 | 0.2280 | 0.2326 | 0.2252 | 30.1% | 29.5% | +0.56 | Track-share |
 | JUP | Solana | 100 | 0.0343 | 0.0364 | 0.0387 | 8.8% | 8.4% | **+0.35** | Track-share |
 | ENS | Tally | 100 | 0.0283 | 0.0291 | 0.0282 | 8.0% | 7.7% | +0.29 | Track-share |
 | UNI | Tally | 100 | 0.0271 | 0.0279 | 0.0278 | 7.0% | 6.8% | +0.20 | Track-share |
 
-(Sorted by SS-share divergence descending; 3-class amplification typology per S14 cycle 2 addendum.)
+(Sorted by SS-share divergence descending; 3-class amplification typology per S14 cycle 2 addendum. The column "Share top-1" was corrected on December 30, 2026 for five Snapshot rows (WXM, COMP, LDO, ARB, UNI), which showed the largest voter of another pool, that of the twelve-month window. It now has the shares of the 100 largest voters on which the power index was computed (`power_indices_n14_full_2026-05-27.csv`). The other columns did not change.)
 
 **Cross-source correlation (N=16):**
 
@@ -147,7 +148,7 @@ Top-4 are absolutely stable (WXM, DIMO, DRIFT, HNT) across all quorums. Rank-5 a
 - Most protocols: <10% relative variation (track-share class is most stable; ENS varies <3%)
 - HNT, DRIFT, AAVE: ~10-15% variation (coordinated-amplification class shows quorum-sensitive pivotal-power)
 - WXM: 39% drop at q=0.75 (structural-majority class is highly quorum-sensitive at supermajority threshold)
-- DIMO: 18% increase at q=0.75 (small-sample N=10 amplifies stochastic Monte Carlo variation)
+- DIMO: 18% increase at q=0.75. This is no sampling error: with ten voters every order can be counted, and the exact SS-HHI is 0.2333 for every threshold from 0.33 to 0.67 and 0.2750 at 0.75. The largest voter then has 35 percent of the pivotal power on 29.5 percent of the weight
 
 ---
 

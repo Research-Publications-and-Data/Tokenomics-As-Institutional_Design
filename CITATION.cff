@@ -30,9 +30,8 @@ abstract: >-
   identifies 133 address exclusions across 38 protocols (125 unique
   addresses; five recur across multiple protocols) controlled by
   protocols themselves that appear on holder lists but cannot vote;
-  correcting for these changes affected protocols' HHI by up to 18x
-  (RENDER at 17.9x; median 2.3x across 32 protocols with complete
-  pre-exclusion and post-exclusion HHI logged).
+  raw holder lists overstate the HHI by a factor of 3.2 at the median
+  and 42 at most (Hyperliquid) over the 49 lists with an exclusion.
 keywords:
   - tokenomics
   - institutional design

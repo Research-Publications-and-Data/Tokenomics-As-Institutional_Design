@@ -28,7 +28,7 @@ META,,0,0,HIGH,none,"MetaDAO futarchy execution fees, no burns"
 MOR,,0,0,HIGH,none,Morpheus AI no burn mechanism documented
 OP,0.128,0,0,HIGH,none,Optimism no OP burns; sequencer fees to DAO
 POKT,0.0106,9540,0,HIGH,true_burn,900K POKT/yr burned (Shannon mint ratio 97.5%; PIP-41 Jan 2026) x $0.0106
-POL,0.0902,90200000,0,HIGH,true_burn,EIP-1559 base fee burns ~1M POL/day = 365M POL/yr x $0.0902
+POL,0.0902,32923000,0,HIGH,true_burn,EIP-1559 base fee burns ~1M POL/day = 365M POL/yr x $0.0902
 RENDER,1.8,1272600,0,HIGH,true_burn,707K RENDER/yr burned (Jan-Sep 2025 annualized from 530K) x $1.80; BME 95% of revenue
 RPL,1.72,0,0,HIGH,none,Rocket Pool no RPL burns; 5% RPL inflation per year
 SYRUP,0.21,0,2200000,MEDIUM,buyback_redist,"Maple Finance ~2% of supply/yr buyback at $0.21 x ~22M SYRUP = ~$4.6M/yr; alternate estimate ~$2.2M/yr at lower buyback frequency; tokens removed from circulation (buyback-treasury, not destroyed)"

@@ -4,8 +4,10 @@ Pulls delegated voting power, proposal activity, voter participation.
 Computes voting HHI alongside holding HHI.
 
 Usage:
-    python3 collect_governance.py
-    TALLY_KEY=your_key python3 collect_governance.py  # also runs Tally
+    python3 analysis/10_delegation_analysis.py
+    TALLY_KEY=your_key python3 analysis/10_delegation_analysis.py  # also runs Tally
+It asks live services and writes its files into data/ (snapshot_*.csv, tally_*.csv, voting_hhi.csv,
+governance_participation.csv). None of them is a committed file.
 """
 
 import os
@@ -503,7 +505,7 @@ def merge_holding_voting(voting_hhi_df):
     print("\n=== Part 7: Merge Holding HHI + Voting HHI ===")
 
     # Load our computed holding HHI
-    conc_path = PROJECT_DIR / "governance_concentration_april2026.csv"
+    conc_path = DATA_DIR / "processed" / "governance_concentration_april2026.csv"
     conc = pd.read_csv(conc_path)[["token", "hhi", "gini", "top1_pct", "top10_pct", "n_holders"]]
     conc_lookup = dict(zip(conc["token"], conc.to_dict("records")))
 

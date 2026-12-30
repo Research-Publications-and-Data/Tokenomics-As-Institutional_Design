@@ -63,6 +63,8 @@
   "rw_le_holm": true,
   "rw_le_bonferroni": true,
   "rw_monotone": true,
+  "adjusted_p_as_registered": true,
+  "decisions_as_registered": true,
   "ALL_PASS": true
  },
  "halt2": {

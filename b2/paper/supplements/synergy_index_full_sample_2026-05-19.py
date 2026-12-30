@@ -10,7 +10,9 @@ Scoring scale: 0 = absent, 1 = minimal, 2 = partial, 3 = exemplary. See S2 for
 full criterion definitions. Single coder (ZZ); inter-rater reliability deferred
 to future work per S2 + Section 4.8.
 
-Output: Synergy Index (arithmetic mean + geometric mean) and HHI correlation.
+Output: Synergy Index (arithmetic mean + geometric mean) and HHI correlation. The HHI of each protocol comes from
+data/processed/regression_data_april2026.csv. GEODNET's lens scores are the coder's; its twenty criteria were not recorded, so 39 of
+the 40 protocols have a criterion table in S3.
 
 Run: python3 synergy_index_full_sample_2026-05-19.py
 """
@@ -20,13 +22,14 @@ from scipy import stats
 import csv
 from pathlib import Path
 
-# All 40 protocols; format: (Protocol, category, HHI, [Pub, Fair, Non-Dom, Poly, Know], evidence)
+# All 40 protocols; format: (Protocol, category, HHI as typed on 2026-05-19, [Pub, Fair, Non-Dom, Poly, Know], evidence).
+# The typed HHI is not used any more: twelve of them are not those of the dataset. main() reads the dataset.
 # Categories: DeFi, DePIN, L1_L2_Infra, Social_Dead
 PROTOCOLS = [
     # Original 12 anchors (from S3_scoring_tables.md)
     ("Uniswap", "DeFi", 0.010, [2.00, 1.00, 2.00, 1.00, 1.00], "Original S3 anchor"),
     ("Compound", "DeFi", 0.009, [2.00, 1.25, 2.00, 1.00, 1.00], "Original S3 anchor"),
-    ("Aave", "DeFi", 0.013, [2.25, 1.50, 2.00, 1.25, 1.25], "Original S3 anchor"),
+    ("Aave", "DeFi", 0.013, [2.25, 1.75, 2.00, 1.25, 1.25], "Original S3 anchor"),          # fairness: the mean of its four criteria in S3
     ("MakerDAO", "DeFi", 0.040, [2.00, 0.75, 1.75, 2.00, 1.50], "Original S3 anchor"),
     ("Lido", "DeFi", 0.008, [1.75, 1.25, 1.75, 1.25, 1.00], "Original S3 anchor"),
     ("Helium", "DePIN", 0.074, [2.00, 1.00, 2.00, 2.00, 2.00], "Original S3 anchor"),
@@ -101,8 +104,12 @@ PROTOCOLS = [
 def main():
     print(f"Total scored: {len(PROTOCOLS)}/40")
 
+    root = Path(__file__).resolve().parents[3]
+    with (root / "data/processed/regression_data_april2026.csv").open() as f:
+        dataset = {r["protocol"]: float(r["hhi"]) for r in csv.DictReader(f)}
     results = []
-    for name, cat, hhi, scores, _ in PROTOCOLS:
+    for name, cat, _typed, scores, _ in PROTOCOLS:
+        hhi = dataset[name]
         arith = float(np.mean(scores))
         s_clipped = [max(v, 0.01) for v in scores]
         geom = float(stats.gmean(s_clipped))
@@ -150,7 +157,7 @@ def main():
             arith = float(np.mean(scores))
             s_clipped = [max(v, 0.01) for v in scores]
             geom = float(stats.gmean(s_clipped))
-            w.writerow([name, cat, f"{hhi:.4f}"] +
+            w.writerow([name, cat, f"{dataset[name]:.4f}"] +
                        [f"{s:.2f}" for s in scores] +
                        [f"{arith:.4f}", f"{geom:.4f}", ev])
     print(f"\nWrote: {out_csv}")

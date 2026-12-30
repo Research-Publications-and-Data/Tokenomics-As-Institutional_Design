@@ -3,8 +3,10 @@
  "finding": "address-level holding-HHI effect is < 1% and dilutive (downward); the substantive A2 output is the insider-share visibility finding, not an HHI change",
  "AAVE": {
   "stkAAVE_contract_AAVE": 3005689.0,
-  "insider_AAVE_clear_pct_of_supply": 4.43,
-  "insider_AAVE_with_ambiguous_pct_of_supply": 6.29,
+  "insider_AAVE_clear_pct_of_listed_balance": 4.43,
+  "insider_AAVE_with_ambiguous_pct_of_listed_balance": 6.29,
+  "insider_AAVE_clear_pct_of_supply": 3.84,
+  "insider_AAVE_with_ambiguous_pct_of_supply": 5.45,
   "clear_insider_share_of_stkAAVE_pct": 20.46,
   "baseline": {
    "hhi": 0.01279,

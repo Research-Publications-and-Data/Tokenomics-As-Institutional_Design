@@ -18,7 +18,7 @@ CoinGecko daily series; no /tmp, no live-API). Fetch step: `coingecko_fetch_new1
 
 ## HONEST RESULT: the supply-delta proxy measures new-supply value, NOT clean incentives
 
-The calibration is decisive and negative. Constructed trailing-12-month new-supply value vs
+The calibration is decisive and negative. Constructed new-supply value (May 2025 to April 2026) vs
 Token Terminal annual incentives (the 9 calibration coins):
 
 | coin | constructed ttm | Token Terminal annual | ratio |
@@ -56,13 +56,14 @@ reward value. It should be reported as new-supply value, never as audited incent
   scope memo (`b2_incentive_value_timeseries_SCOPE_2026-05-29.md`, method 2), now motivated by
   the calibration evidence here.
 
-## Descriptive (new-supply value by sector, trailing 12 months, positive only)
+## Descriptive (new-supply value by sector, May 2025 to April 2026, positive only)
 
-DeFi $3.91B, L1 $2.30B, DePIN $0.80B. Driven by vesting-unlock magnitude and token count,
+DeFi $2.80B, L1 $2.34B, DePIN $0.80B, over the 46 series that have all twelve months (MakerDAO's ends in June 2025;
+World Liberty Financial has seven of the twelve months and Pump.fun nine). Driven by vesting-unlock magnitude and token count,
 not incentive design; interpret with the unlock-dominance caveat.
 
 ## Caveats
 
 Net new-supply value conflates emissions, scheduled unlocks, and burns. Implied circulating
 supply = market_cap/price inherits CoinGecko's circulating-supply methodology (step-changes on
-relisting add noise). Trailing-12-month window. Exploratory; not a primary result.
+relisting add noise). One common year for all series, May 2025 to April 2026. Exploratory; not a primary result.

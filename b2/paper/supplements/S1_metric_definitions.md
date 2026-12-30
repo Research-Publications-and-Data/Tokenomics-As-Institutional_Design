@@ -46,11 +46,9 @@ For tokens with 1,000 holders in the holder list (Dune query limit), shares are 
 
 s_i = balance_i / sum(balance_j for j = 1 to N)
 
-This normalizes within the observed top-1,000. For tokens with known total supply corrections (ZRO, AXL, MOR, which returned fewer than 100 holders in Dune), the corrected total supply is used as the denominator:
+The sum runs over the holders that are left after the exclusions, so the shares of a list add up to one. This holds for every token.
 
-s_i = balance_i / total_supply_corrected
-
-Corrected total supply values are stored in `holder_lists/total_supply_corrections.json`.
+An earlier version of this file told the reader to divide the balances of ZRO, AXL, and MOR by a corrected total supply. That rule belonged to lists that had been cut off at 100 holders. They were drawn again at 1,000 holders in May 2026, and since then these three follow the rule above. With the old divisor their HHI would be 0.0098, 0.0027, and 0.0652 instead of 0.0143, 0.0231, and 0.0464, and the kept shares of MOR would add up to 119 percent.
 
 ## Exclusion Methodology
 

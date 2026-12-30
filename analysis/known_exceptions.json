@@ -1,0 +1,56 @@
+{
+ "insider_pct": {
+  "ALGO": 25.0,
+  "DOT": 11.4,
+  "HNT": 0.0,
+  "META": 0.0,
+  "TAO": 0.0,
+  "PUMP": 66.0
+ },
+ "log_revenue": {
+  "DIMO": null,
+  "WXM": null,
+  "RENDER": null,
+  "BONK": null,
+  "ALGO": null,
+  "DOT": null
+ },
+ "log_fdv": {
+  "META": null,
+  "HONEY": null,
+  "IO": null,
+  "ALGO": null,
+  "DOT": null,
+  "TAO": null
+ },
+ "log_treasury": {},
+ "log_incentives": {},
+ "subsidy_ratio": {
+  "LPT": null,
+  "WLFI": 0.0,
+  "FXS": 0.0,
+  "HYPE": 0.001
+ },
+ "subsidy_ratio_onchain": {
+  "WLFI": 0.0,
+  "BONK": 0.0,
+  "FXS": 0.0,
+  "HYPE": 0.001
+ },
+ "top5_pct": {
+  "FXS": 35.79,
+  "SNX": 26.16,
+  "GNO": 36.95,
+  "DOT": 8.38
+ },
+ "top10_pct": {
+  "FXS": 50.32,
+  "SNX": 36.5,
+  "GNO": 51.74,
+  "DOT": 13.0
+ },
+ "top1_pct": {
+  "DOT": 3.09
+ },
+ "hhi": {}
+}

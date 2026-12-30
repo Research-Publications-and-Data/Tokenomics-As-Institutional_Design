@@ -25,7 +25,7 @@ _RR = _os_anchor.path.dirname(_os_anchor.path.abspath(__file__))
 while _RR != _os_anchor.path.dirname(_RR) and not _os_anchor.path.exists(_os_anchor.path.join(_RR, "reproduce.py")):
     _RR = _os_anchor.path.dirname(_RR)
 A = _RR
-HLD = [os.path.join(A, "data/raw/holder_lists"), "/Users/zach/b2-governance-data/data/raw/holder_lists"]
+HLD = [os.path.join(A, "data/raw/holder_lists")]
 
 
 def load(tok):
@@ -76,9 +76,11 @@ pool_amb = dict(pool)
 for k, p in ambig.items():
     pool_amb[f"__{k}__"] = p / 100 * stk_bal
 amb = dist(list(pool_amb.values()))
+AAVE_LISTED = sum(float(r["balance"]) for r in load("AAVE"))          # the balance of the 1,000 listed holders
 out["AAVE"] = {
     "stkAAVE_contract_AAVE": round(stk_bal, 1),
-    "insider_AAVE_clear_pct_of_supply": 4.43, "insider_AAVE_with_ambiguous_pct_of_supply": 6.29,
+    "insider_AAVE_clear_pct_of_listed_balance": round(20.46 * stk_bal / AAVE_LISTED, 2), "insider_AAVE_with_ambiguous_pct_of_listed_balance": round(29.02 * stk_bal / AAVE_LISTED, 2),
+    "insider_AAVE_clear_pct_of_supply": round(20.46 * stk_bal / 16e6, 2), "insider_AAVE_with_ambiguous_pct_of_supply": round(29.02 * stk_bal / 16e6, 2),          # until December 30, 2026 the two shares of the listed balance stood here under this name
     "clear_insider_share_of_stkAAVE_pct": 20.46,
     "baseline": base, "attributed_clear": clr, "attributed_with_ambiguous": amb,
     "hhi_delta_clear": round(clr["hhi"] - base["hhi"], 6),

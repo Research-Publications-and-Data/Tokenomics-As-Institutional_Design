@@ -6,6 +6,8 @@ Kruskal-Wallis omnibus + Dunn (Holm) pairwise. Two-tier result: DePIN >> {DeFi ~
 The published balanced-30 DePIN-vs-DeFi binary (fig4) remains the of-record primary;
 this figure is the N=52 extension. Styling matches regenerate_b2_figures.py.
 """
+import matplotlib
+matplotlib.use("Agg")          # the program only writes files, so it needs no display
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -26,15 +28,28 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False,
 })
 
-reg = pd.read_csv(REG_CSV)
-gov = reg[reg["measurement_type"] == "governance_token"]
+# The six protocols that are measured by their holders only (measurement_type "holder"). They belong in the distribution
+# figure, NEVER in the sector contrast: mixing them in is the measurement-type conflation that weakens the headline.
+HOLDER_MEASURED = {"WLFI", "ENA", "PUMP", "JTO", "BONK", "KMNO"}
+CLASS_SIZES = {"DePIN": 15, "DeFi": 18, "L1_L2_Infra": 11, "Social_Dead": 2}
 
-# GUARD (load-bearing; the silent-conflation vector): the sector contrast uses
-# governance-token measurement ONLY. Holder-measurement tokens (the phase6 additions
-# WLFI/ENA/PUMP/JTO/BONK/KMNO) belong in the distribution figure, NEVER the sector
-# contrast; mixing them is the measurement-type conflation that weakens the headline.
-assert (gov["measurement_type"] == "governance_token").all(), "measurement-type conflation in sector contrast"
-assert (reg["measurement_type"] == "holder").any(), "holder-measurement rows must exist (and stay out of the contrast)"
+
+def governance_rows(reg):
+    """The rows of the sector contrast. Raises ValueError unless exactly the six holder-measured tokens are marked as such
+    and every class has its published size. Asking only whether some holder row is left would pass a file in which five of the
+    six had been marked as governance tokens."""
+    holder = set(reg.loc[reg["measurement_type"] == "holder", "token"])
+    if holder != HOLDER_MEASURED:
+        raise ValueError("holder-measured tokens are %s, expected %s" % (sorted(holder), sorted(HOLDER_MEASURED)))
+    gov = reg[reg["measurement_type"] == "governance_token"]
+    sizes = gov["category"].value_counts().to_dict()
+    if sizes != CLASS_SIZES or len(gov) + len(HOLDER_MEASURED) != len(reg):
+        raise ValueError("class sizes are %s, expected %s" % (sizes, CLASS_SIZES))
+    return gov
+
+
+reg = pd.read_csv(REG_CSV)
+gov = governance_rows(reg)
 
 groups = {
     "DePIN": gov[gov["category"] == "DePIN"]["hhi"].values,
@@ -114,7 +129,7 @@ fig.text(0.5, -0.02,
          ha="center", fontsize=8, style="italic", color="gray", wrap=True)
 
 for ext in ("png", "pdf"):
-    fig.savefig(f(_RR + "/b2/paper/figures/fig_sector_3class_n52.{ext}"),
+    fig.savefig(_RR + "/b2/paper/figures/fig_sector_3class_n52." + ext,
                 dpi=300, bbox_inches="tight")
 plt.close(fig)
 print("wrote fig_sector_3class_n52.{png,pdf}")

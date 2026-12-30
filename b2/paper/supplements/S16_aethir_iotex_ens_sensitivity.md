@@ -41,8 +41,8 @@ The Aethir holding HHI was revised in the R2 cascade via a supplementary verific
 **Sensitivity scenarios:**
 
 - If 0x33548... is also classified as a PCA: Aethir HHI shifts to 0.104.
-- If 0xaf8d... is reclassified: Aethir HHI shifts downward to 0.028 (indeterminate is a downward-leverage exclusion).
-- All sensitivity scenarios preserve Aethir's rank ordering within the DePIN sector and the DePIN-vs-DeFi sector contrast direction.
+- If 0xaf8d... is reclassified: Aethir HHI shifts downward to 0.087. If 0x5a4a... is: to 0.091. If all three open candidates (0x33548..., 0x5a4a..., and 0xaf8d...) are: to 0.028.
+- Each scenario for one wallet keeps Aethir among the five highest DePIN values. With all three left out it falls to tenth of fifteen on the data of the first publication. The direction of the sector contrast holds in all of them.
 
 The 8-PCA value of 0.095 was the canonical value at this cycle, pending inter-rater reliability review of the three remaining candidates. Vintage note (2026-07-10): after the Supplementary File S13 exchange-custody completion audit, the of-record Table 3 Aethir value is 0.1001 (0.100 in the Figure 1 caption); 0.095 is retained here as the cycle-13 point-in-time 8-PCA value.
 

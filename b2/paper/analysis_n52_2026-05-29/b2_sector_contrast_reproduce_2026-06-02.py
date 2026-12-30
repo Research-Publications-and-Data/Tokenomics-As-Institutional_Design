@@ -35,9 +35,11 @@ INPUT (committed; no /tmp, no Nansen label list):
     and Supplementary File S13; this script reproduces the sector-level statistics
     from the per-protocol HHIs.
 
-Outputs a reconciliation table against the of-record values.
+Compares p, d, the significant leave-one-out folds and the permutation p of each treatment with
+reference_values.json beside this file, and ends with exit code 1 when one of them differs.
 """
 import csv
+import json
 import math
 import os
 
@@ -47,10 +49,12 @@ from scipy import stats as ss
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSV = os.path.join(HERE, "sector_contrast_hhi_vectors_2026-06-02.csv")
 
+REFERENCE = os.path.join(HERE, "reference_values.json")
+
 TREATMENTS = [
-    ("hhi_passthrough", "HEADLINE  voter-inclusive pass-through", "d=0.65 p=0.028 perm~0.08"),
-    ("hhi_uniform_exclusion", "ROBUSTNESS uniform staking-agg exclusion", "d=0.75 p=0.020 perm=0.009"),
-    ("hhi_inflated_completecex", "INFLATED  complete-CEX (not the headline)", "d=1.05 p=0.011"),
+    ("hhi_passthrough", "HEADLINE  voter-inclusive pass-through"),
+    ("hhi_uniform_exclusion", "ROBUSTNESS uniform staking-agg exclusion"),
+    ("hhi_inflated_completecex", "INFLATED  complete-CEX (not the headline)"),
 ]
 
 
@@ -108,17 +112,24 @@ def main():
     print("=" * 78)
     print("B2 sector contrast (balanced 15 DePIN vs 15 DeFi) reproduced from committed HHI vectors")
     print("=" * 78)
-    for col, label, expect in TREATMENTS:
+    ref = json.load(open(REFERENCE))["sector_contrast_battery"]
+    off = 0
+    for col, label in TREATMENTS:
         r = battery(depin, defi, col)
-        print(f"\n{label}   (expect {expect})")
+        print(f"\n{label}")
         print(f"  DePIN mean={r['depin_mean']:.4f}  DeFi mean={r['defi_mean']:.4f}  ratio={r['depin_mean']/r['defi_mean']:.2f}")
         print(f"  Mann-Whitney p={r['p']:.4f}   Cohen d={r['d']:+.3f}")
         print(f"  LOO: {r['loo_sig']}/{r['loo_n']} significant at p<0.05; "
               f"p range [{r['loo_p'][0]:.4f}, {r['loo_p'][1]:.4f}]; d range [{r['loo_d'][0]:.3f}, {r['loo_d'][1]:.3f}]")
         print(f"  label-permutation p (mean diff, 100k) = {r['perm']:.4f}")
         print(f"  bootstrap d 95% interval (10k) = [{r['boot'][0]:.3f}, {r['boot'][1]:.3f}]")
-    print("\n[done] sector-contrast triple reproduced; no /tmp, no cross-clone, no live-API.")
+        for k, (value, tolerance) in ref[col].items():
+            ok = abs(r[k] - value) <= tolerance + 1e-12
+            off += not ok
+            print(f"  {k:8} computed {r[k]:.4f}, reference {value}: {'OK' if ok else 'DIFFERS'}")
+    print(f"\n[done] {off} value(s) differ from the reference file" if off else "\n[done] sector-contrast triple equals the reference file; no /tmp, no cross-clone, no live-API.")
+    return 1 if off else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

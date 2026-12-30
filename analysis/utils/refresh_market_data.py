@@ -3,6 +3,8 @@ refresh_market_data.py
 Live CoinGecko data refresh for covariates_merged.csv and coingecko_market.csv
 Source: CoinGecko MCP API calls, 2026-03-31
 """
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 
@@ -151,7 +153,7 @@ PROTOCOL_TO_CGID = {
     "Token Engineering Commons": "token-engineering-commons",
 }
 
-DATA_DIR = "/Users/zach/b2-governance-data/data"
+DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 # ── 1. Update coingecko_market.csv ─────────────────────────────────────────
 cg = pd.read_csv(f"{DATA_DIR}/coingecko_market.csv")

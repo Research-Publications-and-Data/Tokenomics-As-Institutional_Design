@@ -15,7 +15,7 @@ _RR = _os_anchor.path.dirname(_os_anchor.path.abspath(__file__))
 while _RR != _os_anchor.path.dirname(_RR) and not _os_anchor.path.exists(_os_anchor.path.join(_RR, "reproduce.py")):
     _RR = _os_anchor.path.dirname(_RR)
 CLONE_A=_RR
-CLONE_B="/Users/zach/b2-governance-data"
+CLONE_B=CLONE_A          # the lists of the former second clone are in this package
 HL=[os.path.join(CLONE_A,"data/raw/holder_lists"), os.path.join(CLONE_B,"data/raw/holder_lists")]
 
 # --- assemble exclusion address sets per symbol from BOTH sources ---

@@ -6,7 +6,7 @@
 
 ## Abstract
 
-This supplement tests whether the predominant-amplification finding in Section 4.5 of the main paper (delegation amplifies voting concentration above holding concentration in thirteen of eighteen protocols sampled) is robust to applying protocol-controlled-address (PCA) exclusion symmetrically, that is, excluding foundation, treasury, and aggregation-contract delegates from voting HHI as the paper excludes them from holding HHI. The asymmetric approach used in Section 4.5 follows established delegation-HHI literature (Fritsch et al., 2024) by including all delegates with non-zero voting power regardless of whether the delegate is a protocol-controlled entity. The symmetric robustness check tests the alternative methodology.
+This supplement tests whether the predominant-amplification finding in Section 4.5 of the main paper (delegation amplifies voting concentration above holding concentration in thirteen of eighteen protocols sampled) is robust to applying protocol-controlled-address (PCA) exclusion symmetrically, that is, excluding foundation, treasury, and aggregation-contract delegates from voting HHI as the paper excludes them from holding HHI. The asymmetric approach used in Section 4.5 includes all delegates with non-zero voting power, whether or not the delegate is a protocol-controlled entity, as Fritsch et al. (2024) do. Feichtinger et al. (2023) remove smart-contract and exchange accounts from their whole data set. The symmetric robustness check tests the alternative methodology.
 
 ## Cross-reference
 
@@ -14,7 +14,7 @@ This supplement supports the Section 4.6 PCA-symmetric voting-HHI sensitivity ch
 
 ## Methodological setup
 
-The Table 6 voting HHI in the main paper follows established delegation-HHI literature (Fritsch et al., 2024) by including all delegates with non-zero voting power, regardless of whether the delegate is a protocol-controlled entity. Applying protocol-controlled-address exclusion symmetrically (excluding foundation, treasury, and aggregation-contract delegates from voting HHI as we exclude them from holding HHI) yields a sensitivity-check result.
+The Table 6 voting HHI in the main paper includes all delegates with non-zero voting power, whether or not the delegate is a protocol-controlled entity, as Fritsch et al. (2024) do. Applying protocol-controlled-address exclusion symmetrically (excluding foundation, treasury, and aggregation-contract delegates from voting HHI as we exclude them from holding HHI) yields a sensitivity-check result.
 
 Among the five Tally-sourced protocols where PCA delegates can be identified from Tally labels (Compound, Aave, Uniswap, Optimism, Arbitrum), three show zero PCA presence in their top-100 delegates because their excluded foundation addresses do not delegate voting power to themselves: Uniswap, Optimism, Arbitrum. The remaining two protocols (Compound, Aave) have a PCA-equivalent delegate in the top-100 sample.
 
@@ -44,12 +44,12 @@ The main paper's voting-HHI methodology uses top-1000 Tally delegate sampling pe
 
 ## Methodological implications
 
-1. **Asymmetric methodology follows established literature.** The paper's Section 4.5 voting-HHI uses the asymmetric approach consistent with Fritsch et al. (2024); this is the literature standard for cross-protocol comparison.
+1. **Both approaches have a precedent.** The paper's Section 4.5 voting-HHI counts every delegate, as Fritsch et al. (2024) do. Feichtinger et al. (2023) remove smart-contract and exchange accounts first. This file gives the first approach and, beside it, an exclusion of protocol-controlled delegates only, which is narrower than theirs.
 
 2. **Symmetric methodology preserves the qualitative finding.** Predominant-amplification holds across all five Tally-sourced protocols under either methodology; the magnitude estimates differ but the directional claim (delegation amplifies above holdings) is robust to methodology choice.
 
-3. **Snapshot-based voting HHI internalizes the PCA-exclusion logic naturally.** Snapshot's broader voter pool (N = 138 for Compound) does not concentrate in a Foundation-style delegate the way Tally's top-100 delegate sampling does. The Snapshot-based voting HHIs in Table 6 are therefore closer to the symmetric-exclusion methodology than the Tally-based voting HHIs, and the Table 6 selection of Snapshot over Tally for protocols where Snapshot data is more comprehensive partially closes the symmetric-asymmetric methodology gap.
+3. **Snapshot needs the same check.** Among Compound's 138 Snapshot voters the Compound Foundation's signing wallet is the largest, with 25.0 percent of the pooled weight. Without it the voting HHI falls from 0.0889 to 0.0468 (`exclusions_log_signer.csv`; Section 4.6.1 of the article), which is still about five times the holding HHI. An earlier version of this file said that the Snapshot pool does not concentrate in such a delegate.
 
 ## Replication
 
-Computational detail and per-protocol stkAAVE / Compound Foundation delegate identification at `b2/paper/supplements/pca_symmetric_robustness_2026-05-22.py` in the replication repository. Inputs: Tally top-100 delegate sample per protocol (May 2026 pull); Tally delegate labels for PCA identification.
+Computational detail and per-protocol stkAAVE / Compound Foundation delegate identification at `b2/paper/supplements/pca_symmetric_robustness_2026-05-22.py` in the replication repository. Inputs: Tally top-100 delegate sample per protocol (May 2026 pull); Tally delegate labels for PCA identification. That pull is not the file `data/raw/tally_delegates.csv` of the package, which has another date: there Compound's largest delegate has 11.8 percent of the 100 listed, and the 1,000 largest of `data/raw/voting_hhi.csv` give 25.2 percent. So the five rows above cannot be computed again from the package.

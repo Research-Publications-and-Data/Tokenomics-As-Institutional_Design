@@ -25,6 +25,7 @@ from scipy import stats as sps
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+BURN_NAME = {"MPL_SYRUP": "SYRUP"}          # the burn table calls Maple's token by its present name
 
 
 def load_burn_data():
@@ -84,14 +85,15 @@ def main():
             rev_oc = _f(r.get("revenue_onchain_usd"))
             inc_tt = _f(r.get("incentives_annual_usd"))
             emit_oc = _f(r.get("emissions_onchain_usd"))
-            # Revenue: prefer TT
-            rev = rev_tt if not np.isnan(rev_tt) and rev_tt > 0 else (rev_oc if not np.isnan(rev_oc) and rev_oc > 0 else float("nan"))
-            # Emissions: prefer TT
-            emit = inc_tt if not np.isnan(inc_tt) else (emit_oc if not np.isnan(emit_oc) else float("nan"))
             sub_tt = _f(r.get("subsidy_ratio"))
             sub_oc = _f(r.get("subsidy_ratio_onchain"))
-            sub_gross = sub_tt if not np.isnan(sub_tt) else (sub_oc if not np.isnan(sub_oc) else float("nan"))
-            b = burns.get(tok, {})
+            # The ratio, its revenue and its emissions come from one source: Token Terminal where it has a ratio, otherwise the
+            # chain. Taking each of the three from the first source that has it would set the on-chain ratio of DIMO, Helium,
+            # GEODNET, Render and Morpheus AI on Token Terminal's revenue.
+            rev, emit, sub_gross = (rev_oc, emit_oc, sub_oc) if np.isnan(sub_tt) and not np.isnan(sub_oc) else (rev_tt, inc_tt, sub_tt)
+            if not rev > 0:
+                rev = float("nan")
+            b = burns.get(BURN_NAME.get(tok, tok), {})
             true_burn = b.get("true_burn_usd_annual", 0)
             buyback = b.get("buyback_redist_usd_annual", 0)
             ins = insider.get(tok)

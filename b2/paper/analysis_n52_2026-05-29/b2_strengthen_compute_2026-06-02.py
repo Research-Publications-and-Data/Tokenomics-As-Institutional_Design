@@ -128,15 +128,17 @@ rx=rank(x); ry=rank(y)
 Dmat=np.column_stack([np.ones(N)]+[[1.0 if s==u else 0.0 for s in secs] for u in usec[1:]])
 def resid(v):
     b,_,_,_=np.linalg.lstsq(Dmat,v,rcond=None); return v-Dmat@b
-rxr=resid(rx); ryr=resid(ry); pr_,pp_=ss.pearsonr(rxr,ryr)
-print(f"  sector-partial rank corr (control sector one-hot) r={pr_:.4f} p={pp_:.4f} N={N} sectors={usec}")
+rxr=resid(rx); ryr=resid(ry); pr_,_=ss.pearsonr(rxr,ryr)
+df_=N-Dmat.shape[1]-1          # the sector dummies and the intercept use degrees of freedom, too. Until December 30, 2026 this took N - 2 (p = 0.005)
+t_=pr_*math.sqrt(df_/(1-pr_*pr_)); pp_=2*ss.t.sf(abs(t_),df_)
+print(f"  sector-partial rank corr (control sector one-hot) r={pr_:.4f} p={pp_:.4f} (t with {df_} degrees of freedom) N={N} sectors={usec}")
 
 print(); print("="*78); print("ROB-5: Model 4 influence diagnostics (maturity-spec + retention-spec)"); print("="*78)
 sys.path.insert(0,SIB)
 import importlib.util
 spec=importlib.util.spec_from_file_location("rep",SIB+"/reproduce.py")
 rep=importlib.util.module_from_spec(spec); spec.loader.exec_module(rep)
-frame, _v3, _n12 = rep.load_frame_and_retention()
+frame, _v3, _n12 = rep.load_frame_and_retention(rep.stage_hhi())
 def spec_loo(D, cols, label):
     b,se,p,r2=rep.ols_hc3(D,cols); base_p=p[1]
     worst=0; worst_tok=None; best=1; best_tok=None
@@ -153,7 +155,7 @@ print(f"  (maturity-spec N={len(Dm)}; retention-spec N={len(Dr)}; keys={list(fra
 spec_loo(Dm,[("sec","DePIN"),("sec","L1"),"ri","mat"],"maturity-spec")
 spec_loo(Dr,[("sec","DePIN"),("sec","L1"),"ri","ret"],"retention-spec")
 
-print(); print("="*78); print("NE-1: temporal endpoint null (launch insider_pct vs panel HHI)"); print("="*78)
+print(); print("="*78); print("NE-1 (WITHDRAWN, kept for the record): temporal endpoint (launch insider_pct vs panel HHI). The panel left out tokens that moved before launch, and which series fall depends on which contracts count as holders."); print("="*78)
 panel=list(csv.DictReader(open(PANEL)))
 # map panel protocol -> frame token
 pmap={"MKR (MCD)":"MKR","MKR (TGE)":"MKR"}

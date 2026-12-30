@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "B": 1000000,
+  "seed": 2026,
+  "permutation": "one permutation of the rows per draw, shared by the four tests"
+ },
+ "variant_A": {
+  "allocation": {
+   "n": 50,
+   "p_perm_calibrated": 0.5492,
+   "p_bonferroni": 1.0,
+   "p_holm": 0.5492,
+   "p_romano_wolf_minP": 0.5492,
+   "survives_fwer_0.05": false
+  },
+  "retention": {
+   "n": 39,
+   "p_perm_calibrated": 0.0051,
+   "p_bonferroni": 0.0206,
+   "p_holm": 0.0193,
+   "p_romano_wolf_minP": 0.0192,
+   "survives_fwer_0.05": true
+  },
+  "subsidy": {
+   "n": 23,
+   "p_perm_calibrated": 0.0157,
+   "p_bonferroni": 0.0629,
+   "p_holm": 0.0314,
+   "p_romano_wolf_minP": 0.0314,
+   "survives_fwer_0.05": true
+  },
+  "sector": {
+   "n": 50,
+   "p_perm_calibrated": 0.0048,
+   "p_bonferroni": 0.0193,
+   "p_holm": 0.0193,
+   "p_romano_wolf_minP": 0.0192,
+   "survives_fwer_0.05": true
+  }
+ },
+ "variant_B": {
+  "allocation": {
+   "n": 50,
+   "p_perm_calibrated": 0.5492,
+   "p_bonferroni": 1.0,
+   "p_holm": 0.5492,
+   "p_romano_wolf_minP": 0.5492,
+   "survives_fwer_0.05": false
+  },
+  "retention": {
+   "n": 39,
+   "p_perm_calibrated": 0.0051,
+   "p_bonferroni": 0.0206,
+   "p_holm": 0.0206,
+   "p_romano_wolf_minP": 0.0202,
+   "survives_fwer_0.05": true
+  },
+  "subsidy": {
+   "n": 23,
+   "p_perm_calibrated": 0.0157,
+   "p_bonferroni": 0.0629,
+   "p_holm": 0.0472,
+   "p_romano_wolf_minP": 0.0453,
+   "survives_fwer_0.05": true
+  },
+  "sector": {
+   "n": 30,
+   "p_perm_calibrated": 0.0261,
+   "p_bonferroni": 0.1045,
+   "p_holm": 0.0522,
+   "p_romano_wolf_minP": 0.0516,
+   "survives_fwer_0.05": false
+  }
+ },
+ "second_seed": {
+  "seed": 1,
+  "variant_A": {
+   "allocation": 0.5485,
+   "retention": 0.0193,
+   "subsidy": 0.0318,
+   "sector": 0.0193
+  },
+  "variant_B": {
+   "allocation": 0.5485,
+   "retention": 0.0202,
+   "subsidy": 0.0457,
+   "sector": 0.0517
+  }
+ }
+}

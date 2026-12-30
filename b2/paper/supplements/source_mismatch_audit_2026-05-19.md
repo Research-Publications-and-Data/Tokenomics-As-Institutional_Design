@@ -85,4 +85,4 @@ This is a methodological refinement, not a data correction; both values are defe
 
 ## Audit verification
 
-The script `net_subsidy_analysis_2026-05-19.py` now uses `gross_subsidy` as the single source of truth, eliminating cross-source mixing. The `net_flow_burn_data_2026-05-19.csv` data is independent and was not affected by this bug (burn USD values are computed from raw burn-side data with explicit price multiplication).
+The script `net_subsidy_analysis_2026-05-19.py` takes a protocol's ratio, its revenue, and its emissions from one source: Token Terminal where it has a ratio, otherwise the chain (since December 29, 2026; the table beside it is written again). The `net_flow_burn_data_2026-05-19.csv` data is independent and was not affected by this bug (burn USD values are computed from raw burn-side data with explicit price multiplication).

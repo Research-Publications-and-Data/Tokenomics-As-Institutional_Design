@@ -53,7 +53,7 @@ share=9.92%
 
 The parallel session (S19; commit `11f738a`) shipped substantial Phase 4 work that supersedes/extends Phase 4 mini-batch direction this session shipped:
 
-1. **Universal CEX-sweep (5 hot wallets × N=40)**: 89 cross-protocol hits across 21 protocols; 8 with material HHI shifts (>0.0005); ATH +0.0033 largest. Bitpanda 18 most widespread CEX hot wallet (20 of 40 protocols).
+1. **Universal CEX-sweep (5 hot wallets × N=40)**: 68 cross-protocol hits across 20 protocols; 8 with material HHI shifts (>0.0005); ATH +0.0033 largest. Bitpanda 18 most widespread CEX hot wallet (19 of 40 protocols).
 2. **CEX cross-protocol overlap structurally amplified**: sister to S13 Solana finding (cross-protocol holder pattern = mechanical CEX-custody overlap per F-B2-16).
 3. **DOT NPoS stake-concentration**: 600 validators; stake-HHI 0.0017; Binance 15 of 600 slots = 2.5% slot share + 3.72% stake share. HALT-4.1 methodology-innovation case.
 4. **FXS/SNX/GNO/DOT regression rows** shipped (regression_ready=False); 4 protocols added to regression dataset (HHI + Gini + top-N + tokenomics-best-effort populated).

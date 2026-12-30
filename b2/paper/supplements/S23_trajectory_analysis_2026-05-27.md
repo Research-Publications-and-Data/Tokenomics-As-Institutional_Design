@@ -6,11 +6,13 @@
 
 **Data source:** `S7_hhi_panel/exhibit_k1_panel_full.csv` (14 protocols by 2 time-points: Q1 = three-months-post-token-generation-event; Q8 = twenty-four-months-post-token-generation-event).
 
+**Corrected (December 30, 2026).** Two dates for each protocol show a change and not its path, so this file no longer calls the decay monotonic. The corrected version of the paper withdraws the panel, because of errors in its holder data.
+
 ---
 
 ## Summary
 
-This trajectory analysis uses the existing 14-protocol Q1-vs-Q8 panel without new data collection. The finding: 12 of 14 protocols (85.7 percent) exhibit monotonic holding-HHI decay from Q1 to Q8; the 2 exceptions (ENS and COMP) have documented institutional mechanisms (claim window for ENS; reservoir drip for COMP). The longitudinal evidence is consistent with the cross-sectional findings; there is no direction-of-effect reversal.
+This trajectory analysis uses the existing 14-protocol Q1-vs-Q8 panel without new data collection. The finding: 12 of 14 protocols (85.7 percent) have a lower holding HHI at Q8 than at Q1; the 2 exceptions (ENS and COMP) have documented institutional mechanisms (claim window for ENS; reservoir drip for COMP). The longitudinal evidence is consistent with the cross-sectional findings; there is no direction-of-effect reversal.
 
 ---
 
@@ -38,7 +40,7 @@ This trajectory analysis uses the existing 14-protocol Q1-vs-Q8 panel without ne
 - Exception: 2 protocols (14.3 percent; ENS and COMP)
 - Structural: 1 protocol (7.1 percent; CRV)
 
-**Monotonic-decay rate: 12 of 14 = 85.7 percent** (counting MKR-MCD at -11.7 percent as decay; alternatively 11 of 14 = 78.6 percent under a -15 percent decay threshold).
+**Share with a lower HHI at Q8: 12 of 14 = 85.7 percent** (counting MKR-MCD at -11.7 percent as decay; alternatively 11 of 14 = 78.6 percent under a -15 percent decay threshold).
 
 ---
 
@@ -84,7 +86,7 @@ DeFi protocols show consistent strong decay; infrastructure protocols decay more
 ## Relation to the cross-sectional findings
 
 The 14-protocol panel trajectory analysis is consistent with the cross-sectional results:
-- Cross-sectional concentration decay over time (12 of 14 monotonic decay).
+- Cross-sectional concentration decay over time (12 of 14 lower at Q8 than at Q1).
 - Documented exception mechanisms (reservoir drip; claim window; vote-escrow) explain the non-decay cases.
 - The single DePIN observation (DIMO, -97.2 percent) is consistent with the broader DePIN cross-section pattern.
 

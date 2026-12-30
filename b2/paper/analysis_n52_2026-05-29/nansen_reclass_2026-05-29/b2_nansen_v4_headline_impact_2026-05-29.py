@@ -65,7 +65,9 @@ def load():
     v4res = {r["token"]: f(r["insider_count_frac"]) for r in csv.DictReader(open(rp))} if os.path.exists(rp) else {}
     tp = os.path.join(HERE, "insider_retention_vector_v4_traced_2026-05-30.csv")
     v4trc = {r["token"]: f(r["insider_count_frac"]) for r in csv.DictReader(open(tp))} if os.path.exists(tp) else {}
-    return v3, new12, v4kw, v4rev, match, v4res, v4trc
+    # the classification of record with every Safe judged by its signers (December 29, 2026)
+    sgn = {r["token"]: f(r["insider_count_frac"]) for r in csv.DictReader(open(os.path.join(HERE, "safe_signers_2026-12-29", "insider_retention_vector_by_signers_2026-12-29.csv")))}
+    return v3, new12, v4kw, v4rev, match, v4res, v4trc, sgn
 
 
 def build(retfn):
@@ -90,7 +92,7 @@ def retspec(frame):
 
 
 def main():
-    v3, new12, v4kw, v4rev, match, v4res, v4trc = load()
+    v3, new12, v4kw, v4rev, match, v4res, v4trc, sgn = load()
 
     def base(t): return new12.get(t, v3.get(t))
     def kw(t): return v4kw[t] if t in v4kw else base(t)
@@ -101,6 +103,7 @@ def main():
         return base(t)
     def res(t): return v4res[t] if t in v4res else base(t)
     def trc(t): return v4trc[t] if t in v4trc else base(t)
+    def sig_(t): return sgn[t] if t in sgn else base(t)
 
     specs = {
         "baseline_v3": retspec(build(base)),
@@ -109,6 +112,7 @@ def main():
         "v4_reviewed_safe": retspec(build(rev_safe)),
         "v4_resolved_gapfill": retspec(build(res)),
         "v4_traced_evidence": retspec(build(trc)),
+        "of_record_by_the_signers": retspec(build(sig_)),
     }
     # maturity-spec invariant anchor
     Fm = build(base)
@@ -120,13 +124,13 @@ def main():
 
     print("MATURITY-spec anchor (retention-independent; reproduce.py = 0.0395):"
           f"  DePIN p={maturity['depin_p']}  N={maturity['N']}")
-    print("\nRETENTION-spec DePIN coefficient under four insider-retention vectors:")
-    print(f"  {'vector':20}{'N':>4}{'DePIN_b':>10}{'DePIN_p':>10}{'sig?':>6}{'ret_p':>9}")
+    print("\nRETENTION-spec DePIN coefficient under seven insider-retention vectors:")
+    print(f"  {'vector':25}{'N':>4}{'DePIN_b':>10}{'DePIN_p':>10}{'sig?':>6}{'ret_p':>9}")
     for name, s in specs.items():
         sig = 'YES' if s["depin_p"] < 0.05 else 'NO'
-        print(f"  {name:20}{s['N']:>4}{s['depin_b']:>10}{s['depin_p']:>10}{sig:>6}{s['ret_p']:>9}")
+        print(f"  {name:25}{s['N']:>4}{s['depin_b']:>10}{s['depin_p']:>10}{sig:>6}{s['ret_p']:>9}")
     allsig = all(s["depin_p"] < 0.05 for s in specs.values())
-    print("\n  => DePIN significant under ALL four vectors: finding ROBUST to the Nansen re-classification."
+    print("\n  => DePIN significant under ALL seven vectors: finding ROBUST to the Nansen re-classification."
           if allsig else
           "\n  => DePIN significance is NOT uniform across vectors -> SURFACE: headline is sensitive to the insider vector.")
 

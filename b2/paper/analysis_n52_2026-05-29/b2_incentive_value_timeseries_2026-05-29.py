@@ -7,7 +7,7 @@ KEY identity: implied circulating supply = market_cap / price; monthly new suppl
 circ minus prior month-end circ; new-supply value = new_supply * mean monthly price.
 
 Coverage: 40 protocols from the pre-existing 59-coin daily set
-(/Users/zach/b2-governance-data/data/coingecko/<id>.csv) + 10 newly fetched (the new cohort)
+(data/coingecko/<id>.csv, not in this package) + 10 newly fetched (the new cohort)
 in ./coingecko_new10/<id>.csv. Full 50/50.
 
 Calibration anchors (annual): Token Terminal incentives_annual_usd (token_terminal_metrics.csv,
@@ -19,17 +19,19 @@ burns. It is an UPPER-bound proxy for emission/incentive value, not audited mini
 Reads persisted data only; no /tmp, no live-API (the CoinGecko fetch is a separate step).
 
 Outputs: incentive_value_monthly_2026-05-29.csv (panel) + incentive_value_annual_2026-05-29.csv
-(per-protocol trailing-12-month value, which populates the sparse Token Terminal coverage) +
+(per-protocol value of one common year, May 2025 to April 2026, for the 46 series that have all of its months) +
 b2_incentive_value_results_2026-05-29.json.
+
+The daily CoinGecko series are not in this package. Where they are missing the program reads the committed monthly panel and
+computes the yearly values from it.
 """
 import csv, os, glob, json, re
 from collections import defaultdict
 
 A = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-B = "/Users/zach/b2-governance-data"
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEW10 = os.path.join(HERE, "coingecko_new10")
-EXIST = os.path.join(B, "data/coingecko")
+EXIST = os.path.join(A, "data/coingecko")
 SEC = {"DePIN": "DePIN", "DeFi": "DeFi", "L1_L2_Infra": "L1"}
 
 
@@ -86,35 +88,48 @@ def monthly_value(path):
     return out
 
 
+YEAR = ["2025-%02d" % m for m in range(5, 13)] + ["2026-%02d" % m for m in range(1, 5)]
+
+
+def year_value(rows):
+    """The new-supply value over YEAR, or None when the series lacks one of its months. The last twelve months of each series
+    are not one year: MakerDAO's ends in June 2025, and ten series go on to May 2026."""
+    v = {r["month"]: float(r["new_supply_value_usd"]) for r in rows}
+    return round(sum(v[m] for m in YEAR), 2) if all(m in v for m in YEAR) else None
+
+
 def main():
     frame = [(r["token"], r["protocol"], SEC[r["category"]], f(r.get("fdv_usd")))
              for r in csv.DictReader(open(os.path.join(A, "data/processed/regression_data_april2026.csv")))
              if r.get("category") in SEC]
     tt = {r["token"]: f(r.get("incentives_annual_usd")) for r in csv.DictReader(open(os.path.join(A, "data/raw/token_terminal_metrics.csv")))}
 
+    with open(os.path.join(HERE, "incentive_value_monthly_2026-05-29.csv")) as fh:
+        kept = list(csv.DictReader(fh))
     panel = []          # (token, sector, month, new_supply_value_usd)
-    annual = []         # per-protocol trailing-12-month new-supply value
+    annual = []         # per-protocol new-supply value over YEAR
     covered = 0
     for tok, proto, sec, fdv in frame:
         path = find_daily(tok, proto)
-        if not path:
+        mine = [r for r in kept if r["token"] == tok]
+        if not path and not mine:
             annual.append({"token": tok, "sector": sec, "covered": False, "ttm_newsupply_value_usd": "", "tt_incentives_annual_usd": tt.get(tok)})
             continue
         covered += 1
-        mv = monthly_value(path)
-        last12_val = 0.0
-        for i in range(1, len(mv)):
-            (m0, c0, _), (m1, c1, p1) = mv[i - 1], mv[i]
-            val = (c1 - c0) * p1
-            panel.append({"token": tok, "sector": sec, "month": m1, "new_supply": round(c1 - c0, 2),
-                          "mean_price_usd": round(p1, 6), "new_supply_value_usd": round(val, 2)})
-        for rec in panel[-12:]:
-            if rec["token"] == tok:
-                last12_val += rec["new_supply_value_usd"]
+        if path:
+            mv = monthly_value(path)
+            mine = []
+            for i in range(1, len(mv)):
+                (m0, c0, _), (m1, c1, p1) = mv[i - 1], mv[i]
+                val = (c1 - c0) * p1
+                mine.append({"token": tok, "sector": sec, "month": m1, "new_supply": round(c1 - c0, 2),
+                             "mean_price_usd": round(p1, 6), "new_supply_value_usd": round(val, 2)})
+        panel += mine
+        value = year_value(mine)
         annual.append({"token": tok, "sector": sec, "covered": True,
-                       "ttm_newsupply_value_usd": round(last12_val, 2),
+                       "ttm_newsupply_value_usd": "" if value is None else value,
                        "tt_incentives_annual_usd": tt.get(tok),
-                       "calib_ratio": (round(last12_val / tt[tok], 2) if tt.get(tok) and tt[tok] > 0 else "")})
+                       "calib_ratio": (round(value / tt[tok], 2) if value is not None and tt.get(tok) and tt[tok] > 0 else "")})
 
     # write panel + annual
     with open(os.path.join(HERE, "incentive_value_monthly_2026-05-29.csv"), "w", newline="") as fh:
@@ -130,12 +145,12 @@ def main():
     print(f"incentive coverage BEFORE (Token Terminal non-zero): {n_tt_before} | AFTER (constructed): {n_after}")
     print(f"panel rows: {len(panel)} monthly observations\n")
 
-    print("=== calibration (constructed trailing-12mo vs Token Terminal annual) ===")
+    print("=== calibration (constructed May 2025 to April 2026 vs Token Terminal annual) ===")
     for r in annual:
         if r.get("calib_ratio") not in ("", None):
             print(f"  {r['token']:10} constructed=${r['ttm_newsupply_value_usd']:>16,.0f}  TT=${r['tt_incentives_annual_usd']:>14,.0f}  ratio={r['calib_ratio']}")
 
-    print("\n=== trailing-12-month new-supply value by sector (sum, descriptive) ===")
+    print("\n=== new-supply value by sector, May 2025 to April 2026 (sum over the full series, descriptive) ===")
     bysec = defaultdict(float); cnt = defaultdict(int)
     for r in annual:
         if r.get("covered") and isinstance(r.get("ttm_newsupply_value_usd"), (int, float)):

@@ -1,0 +1,389 @@
+{
+ "what": "The reference values of the first publication that reproduce.py and b2_sector_contrast_reproduce_2026-06-02.py compare their results with. A computed value may differ by the tolerance, or has to lie above the bound. The scripts hold none of these values themselves. b2_explanatory_model_VERIFIED_NUMBERS_2026-05-29.md is the record of how the model values came about in May 2026.",
+ "values": [
+  {
+   "quantity": "HHIs computed from a committed list",
+   "path": [
+    "hhi_from_lists",
+    "from_a_list"
+   ],
+   "reference": 50,
+   "tolerance": 0
+  },
+  {
+   "quantity": "of these, equal to the published dataset to 1e-4",
+   "path": [
+    "hhi_from_lists",
+    "matching"
+   ],
+   "reference": 50,
+   "tolerance": 0
+  },
+  {
+   "quantity": "maturity-spec N",
+   "path": [
+    "maturity_spec",
+    "N"
+   ],
+   "reference": 50,
+   "tolerance": 0
+  },
+  {
+   "quantity": "maturity-spec DePIN coefficient",
+   "path": [
+    "maturity_spec",
+    "depin_b"
+   ],
+   "reference": 0.7325,
+   "tolerance": 0.002
+  },
+  {
+   "quantity": "maturity-spec DePIN p",
+   "path": [
+    "maturity_spec",
+    "depin_p"
+   ],
+   "reference": 0.0107,
+   "tolerance": 0.0005
+  },
+  {
+   "quantity": "retention-spec N",
+   "path": [
+    "retention_spec",
+    "N"
+   ],
+   "reference": 50,
+   "tolerance": 0
+  },
+  {
+   "quantity": "retention-spec DePIN coefficient",
+   "path": [
+    "retention_spec",
+    "depin_b"
+   ],
+   "reference": 0.7679,
+   "tolerance": 0.002
+  },
+  {
+   "quantity": "retention-spec DePIN p (vector v4 traced)",
+   "path": [
+    "retention_spec",
+    "depin_p"
+   ],
+   "reference": 0.005,
+   "tolerance": 0.0005
+  },
+  {
+   "quantity": "retention-spec insider-retention p",
+   "path": [
+    "retention_spec",
+    "retention_p"
+   ],
+   "above": 0.1
+  },
+  {
+   "quantity": "largest DePIN p under the six insider vectors",
+   "path": [
+    "insider_vectors_summary",
+    "largest_depin_p"
+   ],
+   "reference": 0.0082,
+   "tolerance": 0.0005
+  },
+  {
+   "quantity": "smallest DePIN coefficient under the six vectors",
+   "path": [
+    "insider_vectors_summary",
+    "smallest_depin_b"
+   ],
+   "reference": 0.7139,
+   "tolerance": 0.002
+  },
+  {
+   "quantity": "insider-retention vs full HHI, Spearman rho (N 39)",
+   "path": [
+    "de_tautology",
+    "full_hhi_rho"
+   ],
+   "reference": 0.441,
+   "tolerance": 0.0005
+  },
+  {
+   "quantity": "insider-retention vs non-insider HHI, rho (N 34)",
+   "path": [
+    "de_tautology",
+    "deTautology_spearman_rho"
+   ],
+   "reference": 0.544,
+   "tolerance": 0.0005
+  },
+  {
+   "quantity": "the same, OLS p with HC3 errors",
+   "path": [
+    "de_tautology",
+    "deTautology_ols_p"
+   ],
+   "reference": 0.0024,
+   "tolerance": 0.0002
+  },
+  {
+   "quantity": "the same, OLS p with plain errors",
+   "path": [
+    "de_tautology",
+    "deTautology_ols_p_plain_errors"
+   ],
+   "reference": 0.0028,
+   "tolerance": 0.0002
+  },
+  {
+   "quantity": "by balance, stored shares: rho",
+   "path": [
+    "de_tautology_by_share_basis",
+    "stored",
+    "balance_rho"
+   ],
+   "reference": 0.326,
+   "tolerance": 0.0005
+  },
+  {
+   "quantity": "by balance, stored shares: p",
+   "path": [
+    "de_tautology_by_share_basis",
+    "stored",
+    "balance_p"
+   ],
+   "reference": 0.0596,
+   "tolerance": 0.0002
+  },
+  {
+   "quantity": "by count, shares of the kept balance: rho",
+   "path": [
+    "de_tautology_by_share_basis",
+    "kept_balance",
+    "count_rho"
+   ],
+   "reference": 0.53,
+   "tolerance": 0.0005
+  },
+  {
+   "quantity": "by balance, shares of the kept balance: rho",
+   "path": [
+    "de_tautology_by_share_basis",
+    "kept_balance",
+    "balance_rho"
+   ],
+   "reference": 0.465,
+   "tolerance": 0.0005
+  },
+  {
+   "quantity": "by balance, shares of the kept balance: p",
+   "path": [
+    "de_tautology_by_share_basis",
+    "kept_balance",
+    "balance_p"
+   ],
+   "reference": 0.0056,
+   "tolerance": 0.0002
+  },
+  {
+   "quantity": "sector contrast, pass-through: Mann-Whitney p",
+   "path": [
+    "sector_contrast_of_record",
+    "hhi_passthrough",
+    "mann_whitney_p"
+   ],
+   "reference": 0.0279,
+   "tolerance": 0.0002
+  },
+  {
+   "quantity": "sector contrast, pass-through: Cohen's d",
+   "path": [
+    "sector_contrast_of_record",
+    "hhi_passthrough",
+    "cohens_d"
+   ],
+   "reference": 0.653,
+   "tolerance": 0.002
+  },
+  {
+   "quantity": "sector contrast, uniform exclusion: Mann-Whitney p",
+   "path": [
+    "sector_contrast_of_record",
+    "hhi_uniform_exclusion",
+    "mann_whitney_p"
+   ],
+   "reference": 0.0202,
+   "tolerance": 0.0002
+  },
+  {
+   "quantity": "sector contrast, uniform exclusion: Cohen's d",
+   "path": [
+    "sector_contrast_of_record",
+    "hhi_uniform_exclusion",
+    "cohens_d"
+   ],
+   "reference": 0.748,
+   "tolerance": 0.002
+  },
+  {
+   "quantity": "sector contrast, complete-CEX: Mann-Whitney p",
+   "path": [
+    "sector_contrast_of_record",
+    "hhi_inflated_completecex",
+    "mann_whitney_p"
+   ],
+   "reference": 0.0114,
+   "tolerance": 0.0002
+  },
+  {
+   "quantity": "sector contrast, complete-CEX: Cohen's d",
+   "path": [
+    "sector_contrast_of_record",
+    "hhi_inflated_completecex",
+    "cohens_d"
+   ],
+   "reference": 1.048,
+   "tolerance": 0.002
+  },
+  {
+   "quantity": "full frame (15 and 24), complete-CEX: Mann-Whitney p",
+   "path": [
+    "depin_defi_contrast_fullframe_diagnostic",
+    "p"
+   ],
+   "reference": 0.0172,
+   "tolerance": 0.0002
+  },
+  {
+   "quantity": "full frame (15 and 24), complete-CEX: Cohen's d",
+   "path": [
+    "depin_defi_contrast_fullframe_diagnostic",
+    "cohens_d"
+   ],
+   "reference": 1.052,
+   "tolerance": 0.002
+  }
+ ],
+ "sector_contrast_battery": {
+  "hhi_passthrough": {
+   "p": [
+    0.0279,
+    0.0002
+   ],
+   "d": [
+    0.653,
+    0.002
+   ],
+   "loo_sig": [
+    30,
+    0
+   ],
+   "perm": [
+    0.079,
+    0.0005
+   ]
+  },
+  "hhi_uniform_exclusion": {
+   "p": [
+    0.0202,
+    0.0002
+   ],
+   "d": [
+    0.748,
+    0.002
+   ],
+   "loo_sig": [
+    30,
+    0
+   ],
+   "perm": [
+    0.0096,
+    0.0005
+   ]
+  },
+  "hhi_inflated_completecex": {
+   "p": [
+    0.0114,
+    0.0002
+   ],
+   "d": [
+    1.048,
+    0.002
+   ],
+   "loo_sig": [
+    30,
+    0
+   ],
+   "perm": [
+    0.0035,
+    0.0005
+   ]
+  }
+ },
+ "bivariate": {
+  "sector": {
+   "n_depin": [
+    15,
+    0
+   ],
+   "n_defi": [
+    24,
+    0
+   ],
+   "mann_whitney_p": [
+    0.0172,
+    0.0002
+   ],
+   "cohens_d": [
+    1.052,
+    0.002
+   ]
+  },
+  "allocation": {
+   "N": [
+    50,
+    0
+   ],
+   "r": [
+    0.0862,
+    0.001
+   ],
+   "p": [
+    0.5517,
+    0.002
+   ],
+   "rho": [
+    0.1934,
+    0.002
+   ]
+  },
+  "subsidy": {
+   "N": [
+    23,
+    0
+   ],
+   "r": [
+    0.6203,
+    0.001
+   ],
+   "p": [
+    0.0016,
+    0.0002
+   ]
+  },
+  "subsidy_without_livepeer": {
+   "N": [
+    22,
+    0
+   ],
+   "r": [
+    0.0676,
+    0.001
+   ],
+   "p": [
+    0.7649,
+    0.002
+   ]
+  }
+ }
+}

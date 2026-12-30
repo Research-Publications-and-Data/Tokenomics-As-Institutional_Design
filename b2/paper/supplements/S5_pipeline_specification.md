@@ -2,7 +2,9 @@
 
 ## Overview
 
-The data collection pipeline produces governance concentration metrics for 52 protocols across 8 blockchains using 10 data sources. The pipeline is designed for single-snapshot cross-sectional analysis (March 2026) with reproducibility as a first-class requirement.
+The paths below are those of the replication repository (corrected on December 29, 2026). The collection scripts in `analysis/utils/` ask live services and need keys; they document how the data were collected in March to May 2026 and are not needed to compute the paper's statistics. `reproduce.py` and the numbered steps in `analysis/` run on the committed data.
+
+The data collection pipeline produces governance concentration metrics for 52 protocols on twelve chain labels (Ethereum 25 rows, Solana 13, Arbitrum 4, Polygon 2, and one row each on Optimism, Gnosis Chain, Filecoin, Pocket Network, Hyperliquid, Algorand, Polkadot AssetHub, and Bittensor) using 10 data sources. The pipeline is designed for single-snapshot cross-sectional analysis (holder lists of March to May 2026) with reproducibility as a first-class requirement.
 
 ## Pipeline Architecture
 
@@ -65,7 +67,7 @@ Snapshot GQL ──→ collect_governance.py ──→ snapshot_*.csv ──┤
 - Solana holder counts are systematically undercounted (see Helius correction).
 - Query execution costs credits; query creation (via MCP) is free.
 
-**Script:** `scripts/run_dune_queries.py`, `scripts/fetch_dune_results.py`
+**Script:** `analysis/utils/run_dune_queries.py`, `analysis/utils/fetch_dune_results.py`
 
 ### 2. Helius DAS API
 
@@ -83,7 +85,7 @@ Snapshot GQL ──→ collect_governance.py ──→ snapshot_*.csv ──┤
 | GRASS | Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs | 46,607 |
 | W | 85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ | 99,980 |
 
-**Script:** `scripts/update_holder_lists.py`
+**Script:** `analysis/utils/update_holder_lists.py`
 
 ### 3. Filfox API
 
@@ -91,21 +93,21 @@ Snapshot GQL ──→ collect_governance.py ──→ snapshot_*.csv ──┤
 **API:** `https://filfox.info/api/v1/`
 **Endpoint:** `/rich-list?pageSize=1000`
 **Purpose:** Filecoin rich list (native chain, not queryable via Dune)
-**Script:** `scripts/filfox_richlist.py`
+**Script:** `analysis/utils/filfox_richlist.py`
 
 ### 4. POKTscan API
 
 **Access:** Free, no authentication
 **API:** `https://poktscan.com/api/`
 **Purpose:** Pocket Network rich list (native chain)
-**Script:** `scripts/poktscan_richlist.py`
+**Script:** `analysis/utils/poktscan_richlist.py`
 
 ### 5. CoinGecko API
 
 **Access:** Free tier (rate-limited)
 **API:** `https://api.coingecko.com/api/v3/`
 **Endpoints:** `/coins/{id}` for market cap, FDV, price, circulating supply, total supply
-**Script:** `scripts/refresh_market_data.py`
+**Script:** `analysis/utils/refresh_market_data.py`
 **Output:** `data/coingecko_market.csv`
 
 ### 6. Token Terminal API
@@ -113,7 +115,7 @@ Snapshot GQL ──→ collect_governance.py ──→ snapshot_*.csv ──┤
 **Access:** Subscription (unlimited tier)
 **API:** `https://api.tokenterminal.com/v2/`
 **Endpoints:** `/projects/{id}/metrics` for revenue, fees, token incentives, TVL
-**Script:** `scripts/tokenterminal_collect.py`
+**Script:** `analysis/utils/tokenterminal_collect.py`
 **Output:** `data/tokenterminal_financials.csv`
 
 ### 7. DeFiLlama API
@@ -122,15 +124,15 @@ Snapshot GQL ──→ collect_governance.py ──→ snapshot_*.csv ──┤
 **API:** `https://api.llama.fi/`
 **Endpoints:** `/protocol/{name}` for TVL; `/fees/{name}` for fees/revenue
 **Purpose:** Fallback for protocols not covered by Token Terminal; primary source for stablecoin supply data
-**Script:** `scripts/defillama_fallback.py`
+**Script:** `analysis/utils/defillama_fallback.py`
 
 ### 8. Tally API
 
 **Access:** Free tier
 **API:** GraphQL at `https://api.tally.xyz/query`
-**Purpose:** On-chain governance delegate data for EVM protocols
+**Purpose:** On-chain governance delegate data for EVM protocols (a small collector of the top 100 delegates; the values of the article come from `analysis/b2_voting_hhi_refresh.py` and the exhibits that the README names)
 **Protocols queried:** Compound, Aave, Uniswap, Optimism, Arbitrum (top 100 delegates each)
-**Script:** `scripts/collect_governance.py`
+**Script:** `analysis/10_delegation_analysis.py`
 **Output:** `data/tally_delegates.csv`
 
 ### 9. Snapshot GraphQL
@@ -139,7 +141,7 @@ Snapshot GQL ──→ collect_governance.py ──→ snapshot_*.csv ──┤
 **API:** `https://hub.snapshot.org/graphql`
 **Purpose:** Off-chain governance voting data
 **Spaces queried:** DIMO, WeatherXM, Lido, Compound, Aave, MakerDAO, Uniswap, ENS, Arbitrum, Optimism
-**Script:** `scripts/collect_governance.py`
+**Script:** `analysis/10_delegation_analysis.py`
 **Output:** `data/snapshot_proposals.csv`, `data/snapshot_spaces.csv`, `data/snapshot_votes.csv`
 
 ### 10. Manual Sources
@@ -166,21 +168,21 @@ Snapshot GQL ──→ collect_governance.py ──→ snapshot_*.csv ──┤
 
 ```bash
 # EVM tokens (via Dune)
-python scripts/run_dune_queries.py          # Creates/executes Dune queries
-python scripts/fetch_dune_results.py        # Downloads results to holder_lists/
+python analysis/utils/run_dune_queries.py          # Creates/executes Dune queries
+python analysis/utils/fetch_dune_results.py        # Downloads results to holder_lists/
 
 # Solana tokens (via Helius)
-python scripts/update_holder_lists.py       # Helius getTokenAccounts → holder_lists/
+python analysis/utils/update_holder_lists.py       # Helius getTokenAccounts → holder_lists/
 
 # Native chain tokens
-python scripts/filfox_richlist.py           # Filecoin → holder_lists/holders_FIL.csv
-python scripts/poktscan_richlist.py         # POKT → holder_lists/holders_POKT.csv
+python analysis/utils/filfox_richlist.py           # Filecoin → holder_lists/holders_FIL.csv
+python analysis/utils/poktscan_richlist.py         # POKT → holder_lists/holders_POKT.csv
 ```
 
 ### Step 2: Multi-Chain Merge
 
 ```bash
-python scripts/merge_multichain.py
+python analysis/utils/merge_multichain.py
 # RENDER: combines holders_RNDR_ETH.csv + holders_RENDER_SOL.csv
 #         excludes Wormhole bridge address to prevent double-counting
 # Maple: combines holders_MPL.csv + holders_SYRUP.csv
@@ -190,49 +192,48 @@ python scripts/merge_multichain.py
 ### Step 3: Compute Concentration
 
 ```bash
-python scripts/compute_concentration.py
-# Input: holder_lists/*.csv + exclusions from PROTOCOL_EXCLUSIONS dict
-# Output: governance_concentration_april2026.csv
+python analysis/01_compute_hhi.py
+# Input: data/raw/holder_lists/*.csv + the committed exclusion files (analysis/holder_hhi.py)
+# Output: a table; compares the HHI with regression_data_april2026.csv; --write puts it into a new file
 # Process:
 #   For each token:
-#     1. Load holder CSV
-#     2. Exclude protocol-controlled addresses (PROTOCOL_EXCLUSIONS)
-#     3. Take top 1000 holders
-#     4. Compute HHI, Gini, Top-1/5/10, N
-#     5. Apply total_supply_corrections.json for ZRO/AXL/MOR
+#     1. Load holder CSV (rows of one owner are added up)
+#     2. Exclude the addresses of the exclusion files
+#     3. Compute HHI, Gini, Top-1/5/10, N
 ```
 
 ### Step 4: Collect Market and Financial Data
 
 ```bash
-python scripts/refresh_market_data.py       # CoinGecko → coingecko_market.csv
-python scripts/tokenterminal_collect.py     # Token Terminal → tokenterminal_financials.csv
-python scripts/defillama_fallback.py        # DeFiLlama → defillama_fees_raw.json
+python analysis/utils/refresh_market_data.py       # CoinGecko → coingecko_market.csv
+python analysis/utils/tokenterminal_collect.py     # Token Terminal → tokenterminal_financials.csv
+python analysis/utils/defillama_fallback.py        # DeFiLlama → defillama_fees_raw.json
 ```
 
 ### Step 5: Assemble Regression Dataset
 
 ```bash
-python scripts/assemble_regression_data.py
-# Merges: governance_concentration + coingecko_market + tokenterminal
-#         + tokenomist_allocations + depinscan_devices + deepdao_treasury
-# Output: regression_data_april2026.csv (40 × 34)
-#         covariates_merged.csv (40 × 46)
+python analysis/04_assemble_dataset.py
+# Computes the HHI columns, the insider share, the logarithms and the subsidy ratios of
+# regression_data_april2026.csv (52 × 39) from their inputs and compares them with the file;
+# --write puts the result into a new file
 ```
 
 ### Step 6: Collect Voting Data
 
+This step is the small collector of April 2026. The voting HHIs of the article come from later and larger pulls: every proposal of the twelve-month window for the Snapshot rows and the 1,000 largest delegates for the Tally rows. `data/raw/voting_hhi.csv` has their results. Their single votes are not in this package.
+
 ```bash
-python scripts/collect_governance.py
+python analysis/10_delegation_analysis.py
 # Tally: top 100 delegates for 5 protocols
-# Snapshot: all proposals and votes for 10 spaces
+# Snapshot: the five proposals with the most votes for each of 10 spaces, HHI over the 100 largest voters
 # Output: tally_delegates.csv, snapshot_*.csv, voting_hhi.csv
 ```
 
 ### Step 7: Generate Figures
 
 ```bash
-python scripts/generate_figure3.py
+python analysis/utils/generate_figure3.py
 # Output: figures/figure3_governance_hhi_34protocol.png
 # Horizontal bar chart, 52 protocols, colored by category
 ```
@@ -245,8 +246,8 @@ After running the pipeline, verify:
 2. All HHI values are between 0 and 1
 3. No protocol has N < 50 holders (minimum for inclusion)
 4. Exclusions applied: check that excluded addresses do not appear in top-10 for affected tokens
-5. Multi-chain merge: RENDER total holders > max(ETH holders, SOL holders)
-6. Helius correction: META, DRIFT, GRASS, W have >1000 holders
+5. Multi-chain merge: RENDER is the merged list of both chains, cut at 1,000 rows (the Ethereum list has 1,000 rows and the Solana list 549)
+6. Helius correction: META, DRIFT, GRASS, and W have 1,000 saved rows each (999 owners for META, DRIFT, and W, because one owner has two token accounts)
 7. Regression dataset: `regression_ready` column is True for 42/52 protocols at this snapshot (the published covariate-complete powered model runs at N = 50; note added 2026-07-10)
 8. Insider correlation: `pearsonr(insider_pct, hhi)` returns the of-record allocation null r = 0.09, p = 0.55 on the N = 50 covariate-complete sample (expected-value corrected 2026-07-10; the +0.08 / 0.64 pair was a pre-of-record vintage)
 
@@ -281,7 +282,7 @@ Two ancillary visualizations supporting Section 3.7 robustness discussion are pr
 
 Governance concentration (HHI) vs. average unique voters per proposal (an absolute participation count, log-transformed for the correlation, not a turnout rate) for 13 protocols with Snapshot or Governor governance data. Pearson r = -0.10, N = 13. The slope is approximately flat, indicating that voter participation does not predict concentration in this 13-protocol sample; participation and concentration are largely independent dimensions of governance health (Olson 1965 collective-action prediction; rational abstention and diffusion of responsibility rather than ownership structure drive participation decisions).
 
-Five protocols (GMX, ENS, Rocket Pool, Gitcoin, Balancer) enter the sample via Snapshot API queries; four Tier 1 spaces (CRV, GRT, IOTX, OP) had zero proposals in the trailing 12 months and are excluded. Per-protocol participation data (proposal counts, unique voter counts, average participation rates) available in the canonical regression dataset and the Snapshot data collection scripts described in this S5 pipeline specification.
+Five protocols (GMX, ENS, Rocket Pool, Gitcoin, Balancer) enter the sample via Snapshot API queries; three Tier 1 spaces (CRV, GRT, IOTX) had zero proposals in the trailing 12 months and are excluded. Optimism had none on Snapshot either. It is in the sample with 100 voters per proposal, a value typed into the drawing program (`b2/paper/figures/regenerate_b2_figures.py`) that stands for its top 100 Tally delegates and not for voters. Without Optimism r is still not significant (see the changelog of December 30, 2026). Per-protocol participation data (proposal counts, unique voter counts, average participation rates) stand in the drawing program named above. The regression dataset has no column for them.
 
 ### Figure S5b. Leave-one-out (LOO) sensitivity forest plot for the DePIN-vs-DeFi sector contrast
 

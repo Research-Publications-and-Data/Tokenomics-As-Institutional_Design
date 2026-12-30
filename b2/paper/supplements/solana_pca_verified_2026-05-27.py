@@ -32,7 +32,7 @@ while _RR != _os_anchor.path.dirname(_RR) and not _os_anchor.path.exists(_os_anc
     _RR = _os_anchor.path.dirname(_RR)
 REPO = Path(_RR)
 HOLDERS_DIR = REPO / "data/raw/holder_lists"
-EXCLUSIONS = REPO / "data/processed/exclusions_log.csv"
+EXCLUSIONS = REPO / "b2/paper/supplements/solana_exclusions_before_the_audit_2026-05-27.csv"          # the log holds this audit's results by now
 OUT_DIR = REPO / "b2/paper/supplements"
 
 # Verified CEX-pattern addresses (Class 5)
